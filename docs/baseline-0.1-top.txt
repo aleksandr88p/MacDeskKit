@@ -1,0 +1,2172 @@
+Processes: 897 total, 2 running, 895 sleeping, 4478 threads 
+2026/12/18 12:23:31
+Load Avg: 3.41, 3.18, 2.75 
+CPU usage: 6.2% user, 11.78% sys, 82.19% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 496029 total, 4143M resident, 330M private, 1850M shared.
+PhysMem: 15G used (2479M wired, 3927M compressor), 132M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050500/61G in, 10052245/4158M out.
+Disks: 23402303/691G read, 21460078/486G written.
+
+
+Processes: 898 total, 2 running, 896 sleeping, 4502 threads 
+2026/12/18 12:23:36
+Load Avg: 3.30, 3.16, 2.75 
+CPU usage: 7.19% user, 4.1% sys, 88.78% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 48 total, 1632K resident, 330M private, 1851M shared.
+PhysMem: 15G used (2464M wired, 3926M compressor), 95M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050553/61G in, 10052299/4158M out.
+Disks: 23402324/691G read, 21460098/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4499 threads 
+2026/12/18 12:23:41
+Load Avg: 3.19, 3.14, 2.74 
+CPU usage: 6.60% user, 3.85% sys, 89.53% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2444M wired, 3926M compressor), 133M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050598/61G in, 10052340/4158M out.
+Disks: 23402324/691G read, 21460113/486G written.
+
+
+Processes: 898 total, 4 running, 894 sleeping, 4488 threads 
+2026/12/18 12:23:46
+Load Avg: 3.02, 3.11, 2.73 
+CPU usage: 6.94% user, 3.92% sys, 89.13% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2469M wired, 3925M compressor), 141M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050786/61G in, 10052404/4158M out.
+Disks: 23402375/691G read, 21460235/486G written.
+
+
+Processes: 898 total, 2 running, 896 sleeping, 4478 threads 
+2026/12/18 12:23:51
+Load Avg: 3.02, 3.10, 2.73 
+CPU usage: 6.52% user, 3.83% sys, 89.64% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2485M wired, 3925M compressor), 145M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050825/61G in, 10052445/4158M out.
+Disks: 23402384/691G read, 21460472/486G written.
+
+
+Processes: 897 total, 3 running, 894 sleeping, 4475 threads 
+2026/12/18 12:23:56
+Load Avg: 3.17, 3.14, 2.75 
+CPU usage: 6.23% user, 3.73% sys, 90.2% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2462M wired, 3925M compressor), 164M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050850/61G in, 10052466/4158M out.
+Disks: 23402384/691G read, 21460474/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4458 threads 
+2026/12/18 12:24:01
+Load Avg: 3.24, 3.15, 2.75 
+CPU usage: 6.58% user, 4.29% sys, 89.11% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2468M wired, 3923M compressor), 171M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050902/61G in, 10052513/4158M out.
+Disks: 23402385/691G read, 21460728/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4479 threads 
+2026/12/18 12:24:07
+Load Avg: 3.22, 3.15, 2.75 
+CPU usage: 6.75% user, 3.90% sys, 89.33% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2484M wired, 3923M compressor), 170M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50050971/61G in, 10052582/4158M out.
+Disks: 23402405/691G read, 21460740/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4572 threads 
+2026/12/18 12:24:12
+Load Avg: 3.52, 3.21, 2.78 
+CPU usage: 8.71% user, 4.41% sys, 86.86% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 45 total, 1632K resident, 330M private, 1851M shared.
+PhysMem: 15G used (2467M wired, 3922M compressor), 142M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051152/61G in, 10052759/4158M out.
+Disks: 23402538/691G read, 21460909/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4559 threads 
+2026/12/18 12:24:17
+Load Avg: 3.32, 3.17, 2.77 
+CPU usage: 7.18% user, 4.4% sys, 88.76% idle 
+SharedLibs: 713M resident, 132M data, 123M linkedit.
+MemRegions: 0 total, 0B resident, 330M private, 1851M shared.
+PhysMem: 15G used (2468M wired, 3922M compressor), 156M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051307/61G in, 10052852/4158M out.
+Disks: 23402539/691G read, 21461031/486G written.
+
+
+Processes: 895 total, 2 running, 1 stuck, 892 sleeping, 4498 threads 
+2026/12/18 12:24:22
+Load Avg: 3.29, 3.17, 2.77 
+CPU usage: 7.19% user, 4.11% sys, 88.69% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1851M shared.
+PhysMem: 15G used (2484M wired, 3921M compressor), 153M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051521/61G in, 10053018/4158M out.
+Disks: 23402751/691G read, 21461074/486G written.
+
+
+Processes: 896 total, 2 running, 1 stuck, 893 sleeping, 4576 threads 
+2026/12/18 12:24:27
+Load Avg: 3.11, 3.13, 2.76 
+CPU usage: 7.61% user, 4.40% sys, 87.98% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 11930 total, 10M resident, 0B private, 1854M shared.
+PhysMem: 15G used (2478M wired, 3920M compressor), 120M unused.
+VM: 442T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051820/61G in, 10053293/4158M out.
+Disks: 23403059/691G read, 21461232/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4599 threads 
+2026/12/18 12:24:32
+Load Avg: 3.02, 3.12, 2.75 
+CPU usage: 7.34% user, 4.62% sys, 88.2% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 91 total, 3200K resident, 0B private, 1854M shared.
+PhysMem: 15G used (2465M wired, 3920M compressor), 115M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051910/61G in, 10053386/4158M out.
+Disks: 23403104/691G read, 21461570/486G written.
+
+
+Processes: 898 total, 4 running, 894 sleeping, 4603 threads 
+2026/12/18 12:24:37
+Load Avg: 3.02, 3.11, 2.75 
+CPU usage: 7.25% user, 4.10% sys, 88.64% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2467M wired, 3920M compressor), 105M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50051966/61G in, 10053435/4158M out.
+Disks: 23403239/691G read, 21461716/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4615 threads 
+2026/12/18 12:24:42
+Load Avg: 2.94, 3.10, 2.75 
+CPU usage: 8.19% user, 4.48% sys, 87.32% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 45 total, 1600K resident, 0B private, 1854M shared.
+PhysMem: 15G used (2469M wired, 3922M compressor), 138M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052008/61G in, 10053478/4158M out.
+Disks: 23403244/691G read, 21461872/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4482 threads 
+2026/12/18 12:24:47
+Load Avg: 2.86, 3.08, 2.74 
+CPU usage: 6.39% user, 3.60% sys, 90.0% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2459M wired, 3922M compressor), 187M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052046/61G in, 10053512/4158M out.
+Disks: 23403255/691G read, 21461873/486G written.
+
+
+Processes: 899 total, 2 running, 897 sleeping, 4506 threads 
+2026/12/18 12:24:52
+Load Avg: 2.95, 3.09, 2.75 
+CPU usage: 6.82% user, 3.91% sys, 89.26% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2468M wired, 3922M compressor), 211M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052090/61G in, 10053555/4158M out.
+Disks: 23403255/691G read, 21461874/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4578 threads 
+2026/12/18 12:24:58
+Load Avg: 3.04, 3.11, 2.76 
+CPU usage: 6.81% user, 4.1% sys, 89.17% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2466M wired, 3922M compressor), 209M unused.
+VM: 443T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052154/61G in, 10053621/4158M out.
+Disks: 23403255/691G read, 21461957/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4572 threads 
+2026/12/18 12:25:03
+Load Avg: 3.35, 3.17, 2.78 
+CPU usage: 6.95% user, 4.53% sys, 88.51% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2460M wired, 3922M compressor), 238M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052221/61G in, 10053699/4158M out.
+Disks: 23403263/691G read, 21462287/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4569 threads 
+2026/12/18 12:25:08
+Load Avg: 3.33, 3.17, 2.78 
+CPU usage: 7.23% user, 4.24% sys, 88.51% idle 
+SharedLibs: 713M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2448M wired, 3922M compressor), 228M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052291/61G in, 10053777/4158M out.
+Disks: 23403272/691G read, 21462416/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4576 threads 
+2026/12/18 12:25:13
+Load Avg: 3.06, 3.12, 2.77 
+CPU usage: 7.11% user, 4.12% sys, 88.76% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2459M wired, 3922M compressor), 243M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052367/61G in, 10053865/4158M out.
+Disks: 23403280/691G read, 21462553/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4574 threads 
+2026/12/18 12:25:18
+Load Avg: 2.97, 3.10, 2.76 
+CPU usage: 6.57% user, 3.91% sys, 89.50% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2464M wired, 3920M compressor), 238M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052434/61G in, 10053927/4158M out.
+Disks: 23403297/691G read, 21462605/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4524 threads 
+2026/12/18 12:25:23
+Load Avg: 2.98, 3.09, 2.76 
+CPU usage: 6.67% user, 3.94% sys, 89.37% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2441M wired, 3920M compressor), 265M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052473/61G in, 10053967/4158M out.
+Disks: 23403334/691G read, 21462606/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4586 threads 
+2026/12/18 12:25:28
+Load Avg: 2.98, 3.09, 2.76 
+CPU usage: 8.27% user, 4.85% sys, 86.86% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1854M shared.
+PhysMem: 15G used (2453M wired, 3911M compressor), 214M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052649/61G in, 10054170/4158M out.
+Disks: 23405859/691G read, 21462771/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4586 threads 
+2026/12/18 12:25:33
+Load Avg: 3.22, 3.14, 2.78 
+CPU usage: 8.84% user, 6.22% sys, 84.93% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 57 total, 1888K resident, 0B private, 1854M shared.
+PhysMem: 15G used (2479M wired, 3902M compressor), 135M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052760/61G in, 10054282/4158M out.
+Disks: 23411249/691G read, 21463614/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4476 threads 
+2026/12/18 12:25:38
+Load Avg: 3.20, 3.14, 2.78 
+CPU usage: 6.72% user, 3.97% sys, 89.30% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 45 total, 1632K resident, 0B private, 1854M shared.
+PhysMem: 15G used (2461M wired, 3902M compressor), 152M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052805/61G in, 10054327/4158M out.
+Disks: 23411322/691G read, 21463632/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4495 threads 
+2026/12/18 12:25:44
+Load Avg: 3.10, 3.12, 2.78 
+CPU usage: 7.30% user, 4.15% sys, 88.54% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 332 total, 1536K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2448M wired, 3902M compressor), 91M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052858/61G in, 10054372/4158M out.
+Disks: 23411375/691G read, 21463663/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4470 threads 
+2026/12/18 12:25:49
+Load Avg: 3.18, 3.13, 2.79 
+CPU usage: 6.66% user, 3.89% sys, 89.43% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2479M wired, 3902M compressor), 131M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052910/61G in, 10054423/4158M out.
+Disks: 23411386/691G read, 21463669/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4549 threads 
+2026/12/18 12:25:54
+Load Avg: 3.08, 3.11, 2.78 
+CPU usage: 6.71% user, 3.92% sys, 89.36% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2436M wired, 3902M compressor), 160M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052963/61G in, 10054475/4158M out.
+Disks: 23411387/691G read, 21463868/486G written.
+
+
+Processes: 897 total, 3 running, 894 sleeping, 4550 threads 
+2026/12/18 12:25:59
+Load Avg: 3.08, 3.11, 2.78 
+CPU usage: 6.94% user, 4.3% sys, 89.2% idle 
+SharedLibs: 707M resident, 132M data, 122M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2466M wired, 3902M compressor), 151M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50052999/61G in, 10054506/4158M out.
+Disks: 23411388/691G read, 21463966/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4464 threads 
+2026/12/18 12:26:04
+Load Avg: 3.07, 3.11, 2.78 
+CPU usage: 6.72% user, 4.46% sys, 88.80% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2479M wired, 3902M compressor), 154M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053031/61G in, 10054537/4158M out.
+Disks: 23411394/691G read, 21464241/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4472 threads 
+2026/12/18 12:26:09
+Load Avg: 3.14, 3.12, 2.79 
+CPU usage: 6.69% user, 3.83% sys, 89.46% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2452M wired, 3902M compressor), 151M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053090/61G in, 10054586/4158M out.
+Disks: 23411403/691G read, 21464261/486G written.
+
+
+Processes: 897 total, 3 running, 894 sleeping, 4458 threads 
+2026/12/18 12:26:14
+Load Avg: 2.97, 3.09, 2.78 
+CPU usage: 7.49% user, 3.67% sys, 88.82% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2439M wired, 3902M compressor), 160M unused.
+VM: 441T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053129/61G in, 10054626/4158M out.
+Disks: 23411403/691G read, 21464263/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4452 threads 
+2026/12/18 12:26:19
+Load Avg: 2.97, 3.09, 2.78 
+CPU usage: 6.66% user, 3.93% sys, 89.40% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2446M wired, 3902M compressor), 155M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053179/61G in, 10054669/4158M out.
+Disks: 23411413/691G read, 21464264/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4436 threads 
+2026/12/18 12:26:24
+Load Avg: 3.06, 3.10, 2.79 
+CPU usage: 6.68% user, 3.67% sys, 89.63% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2472M wired, 3902M compressor), 162M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053202/61G in, 10054697/4158M out.
+Disks: 23411415/691G read, 21464393/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4465 threads 
+2026/12/18 12:26:29
+Load Avg: 3.05, 3.10, 2.79 
+CPU usage: 6.68% user, 3.89% sys, 89.41% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 43 total, 1488K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2459M wired, 3902M compressor), 164M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053256/61G in, 10054743/4158M out.
+Disks: 23411420/691G read, 21464397/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4465 threads 
+2026/12/18 12:26:35
+Load Avg: 2.97, 3.08, 2.78 
+CPU usage: 7.1% user, 4.39% sys, 88.59% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2464M wired, 3901M compressor), 179M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053300/61G in, 10054789/4158M out.
+Disks: 23411426/691G read, 21464653/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4468 threads 
+2026/12/18 12:26:40
+Load Avg: 2.97, 3.08, 2.78 
+CPU usage: 6.68% user, 3.77% sys, 89.53% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2472M wired, 3901M compressor), 179M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053360/61G in, 10054842/4158M out.
+Disks: 23411426/691G read, 21464669/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4554 threads 
+2026/12/18 12:26:45
+Load Avg: 3.13, 3.11, 2.80 
+CPU usage: 6.77% user, 4.15% sys, 89.6% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 45 total, 1632K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2436M wired, 3894M compressor), 142M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053381/61G in, 10054860/4158M out.
+Disks: 23411852/691G read, 21464681/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4557 threads 
+2026/12/18 12:26:50
+Load Avg: 3.20, 3.13, 2.80 
+CPU usage: 7.13% user, 4.11% sys, 88.75% idle 
+SharedLibs: 678M resident, 131M data, 113M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2449M wired, 3894M compressor), 121M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053423/61G in, 10054905/4158M out.
+Disks: 23411869/691G read, 21464864/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4549 threads 
+2026/12/18 12:26:55
+Load Avg: 3.02, 3.09, 2.79 
+CPU usage: 7.6% user, 3.91% sys, 89.2% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 306 total, 1424K resident, 832K private, 1855M shared.
+PhysMem: 15G used (2458M wired, 3894M compressor), 140M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053460/61G in, 10054946/4158M out.
+Disks: 23411925/691G read, 21465039/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4528 threads 
+2026/12/18 12:27:00
+Load Avg: 2.94, 3.07, 2.79 
+CPU usage: 6.83% user, 4.62% sys, 88.54% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2461M wired, 3893M compressor), 146M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053495/61G in, 10054981/4158M out.
+Disks: 23411983/691G read, 21465278/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4553 threads 
+2026/12/18 12:27:05
+Load Avg: 2.87, 3.05, 2.78 
+CPU usage: 6.88% user, 3.95% sys, 89.15% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2438M wired, 3893M compressor), 153M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053531/61G in, 10055009/4158M out.
+Disks: 23411989/691G read, 21465386/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4452 threads 
+2026/12/18 12:27:10
+Load Avg: 2.96, 3.07, 2.79 
+CPU usage: 6.75% user, 3.84% sys, 89.39% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2467M wired, 3893M compressor), 152M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053590/61G in, 10055072/4158M out.
+Disks: 23412004/691G read, 21465388/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4538 threads 
+2026/12/18 12:27:15
+Load Avg: 2.96, 3.07, 2.79 
+CPU usage: 6.96% user, 3.90% sys, 89.13% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2479M wired, 3893M compressor), 147M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053670/61G in, 10055138/4158M out.
+Disks: 23412045/691G read, 21465520/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4534 threads 
+2026/12/18 12:27:20
+Load Avg: 3.05, 3.08, 2.80 
+CPU usage: 6.72% user, 3.87% sys, 89.39% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2440M wired, 3893M compressor), 155M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053718/61G in, 10055182/4158M out.
+Disks: 23412045/691G read, 21465608/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4534 threads 
+2026/12/18 12:27:26
+Load Avg: 3.04, 3.08, 2.80 
+CPU usage: 6.88% user, 3.75% sys, 89.35% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2449M wired, 3893M compressor), 153M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053754/61G in, 10055222/4158M out.
+Disks: 23412046/691G read, 21465695/486G written.
+
+
+Processes: 894 total, 4 running, 890 sleeping, 4453 threads 
+2026/12/18 12:27:31
+Load Avg: 3.12, 3.10, 2.81 
+CPU usage: 6.82% user, 4.44% sys, 88.72% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2478M wired, 3892M compressor), 151M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50053940/61G in, 10055310/4158M out.
+Disks: 23412117/691G read, 21465938/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4468 threads 
+2026/12/18 12:27:36
+Load Avg: 2.87, 3.04, 2.79 
+CPU usage: 7.68% user, 3.78% sys, 88.53% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 832K private, 1855M shared.
+PhysMem: 15G used (2439M wired, 3892M compressor), 154M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054015/61G in, 10055381/4158M out.
+Disks: 23412224/691G read, 21466028/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4556 threads 
+2026/12/18 12:27:41
+Load Avg: 2.72, 3.01, 2.78 
+CPU usage: 8.57% user, 4.41% sys, 87.0% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 45 total, 1664K resident, 832K private, 1855M shared.
+PhysMem: 15G used (2479M wired, 3892M compressor), 121M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054087/61G in, 10055445/4158M out.
+Disks: 23412234/691G read, 21466063/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4497 threads 
+2026/12/18 12:27:46
+Load Avg: 2.50, 2.96, 2.76 
+CPU usage: 8.3% user, 4.36% sys, 87.59% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2439M wired, 3892M compressor), 125M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054195/61G in, 10055544/4158M out.
+Disks: 23412464/691G read, 21466208/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4484 threads 
+2026/12/18 12:27:51
+Load Avg: 2.54, 2.96, 2.76 
+CPU usage: 7.8% user, 4.12% sys, 88.78% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2387M wired, 3892M compressor), 106M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054222/61G in, 10055573/4158M out.
+Disks: 23412470/691G read, 21466213/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4483 threads 
+2026/12/18 12:27:56
+Load Avg: 2.50, 2.94, 2.76 
+CPU usage: 6.51% user, 3.91% sys, 89.56% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2340M wired, 3892M compressor), 151M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054259/61G in, 10055606/4158M out.
+Disks: 23412482/691G read, 21466216/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4455 threads 
+2026/12/18 12:28:01
+Load Avg: 2.46, 2.93, 2.75 
+CPU usage: 6.50% user, 4.47% sys, 89.2% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2449M wired, 3892M compressor), 159M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054283/61G in, 10055624/4158M out.
+Disks: 23412482/691G read, 21466545/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4455 threads 
+2026/12/18 12:28:06
+Load Avg: 2.42, 2.91, 2.75 
+CPU usage: 6.40% user, 3.94% sys, 89.65% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2460M wired, 3892M compressor), 159M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054326/61G in, 10055663/4158M out.
+Disks: 23412482/691G read, 21466563/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4451 threads 
+2026/12/18 12:28:11
+Load Avg: 2.39, 2.90, 2.74 
+CPU usage: 6.42% user, 3.90% sys, 89.67% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2317M wired, 3892M compressor), 178M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054374/61G in, 10055718/4158M out.
+Disks: 23412486/691G read, 21466582/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4474 threads 
+2026/12/18 12:28:17
+Load Avg: 2.36, 2.88, 2.74 
+CPU usage: 7.46% user, 4.37% sys, 88.16% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2449M wired, 3892M compressor), 156M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054551/61G in, 10055781/4158M out.
+Disks: 23412493/691G read, 21466598/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4448 threads 
+2026/12/18 12:28:22
+Load Avg: 2.49, 2.90, 2.75 
+CPU usage: 6.39% user, 3.79% sys, 89.80% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2460M wired, 3892M compressor), 157M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054572/61G in, 10055801/4158M out.
+Disks: 23412500/691G read, 21466600/486G written.
+
+
+Processes: 893 total, 3 running, 890 sleeping, 4453 threads 
+2026/12/18 12:28:27
+Load Avg: 2.53, 2.90, 2.75 
+CPU usage: 6.36% user, 3.86% sys, 89.77% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2335M wired, 3892M compressor), 182M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054620/61G in, 10055847/4158M out.
+Disks: 23412501/691G read, 21466603/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4441 threads 
+2026/12/18 12:28:32
+Load Avg: 2.57, 2.90, 2.75 
+CPU usage: 6.51% user, 4.46% sys, 89.1% idle 
+SharedLibs: 682M resident, 131M data, 114M linkedit.
+MemRegions: 43 total, 1456K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2449M wired, 3892M compressor), 154M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054686/61G in, 10055901/4158M out.
+Disks: 23412560/691G read, 21466929/486G written.
+
+
+Processes: 894 total, 4 running, 890 sleeping, 4446 threads 
+2026/12/18 12:28:37
+Load Avg: 2.68, 2.92, 2.76 
+CPU usage: 6.51% user, 3.83% sys, 89.64% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2443M wired, 3892M compressor), 153M unused.
+VM: 439T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054721/61G in, 10055932/4158M out.
+Disks: 23412560/691G read, 21466942/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4466 threads 
+2026/12/18 12:28:42
+Load Avg: 2.63, 2.91, 2.75 
+CPU usage: 6.49% user, 4.2% sys, 89.48% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 392 total, 2112K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2318M wired, 3891M compressor), 160M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054791/61G in, 10055987/4158M out.
+Disks: 23412657/691G read, 21466973/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4468 threads 
+2026/12/18 12:28:47
+Load Avg: 2.66, 2.91, 2.75 
+CPU usage: 6.58% user, 3.78% sys, 89.63% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2447M wired, 3891M compressor), 140M unused.
+VM: 440T vsize, 57G framework vsize, 15755(0) swapins, 54836(0) swapouts.
+Networks: packets: 50054827/61G in, 10056022/4159M out.
+Disks: 23412657/691G read, 21466974/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4859 threads 
+2026/12/18 12:28:52
+Load Avg: 2.60, 2.89, 2.75 
+CPU usage: 11.93% user, 6.0% sys, 82.5% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 61 total, 2272K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2461M wired, 3865M compressor), 96M unused.
+VM: 440T vsize, 57G framework vsize, 15759(4) swapins, 54836(0) swapouts.
+Networks: packets: 50055184/61G in, 10056366/4159M out.
+Disks: 23413379/691G read, 21467001/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4600 threads 
+2026/12/18 12:28:57
+Load Avg: 2.63, 2.89, 2.75 
+CPU usage: 8.13% user, 4.60% sys, 87.26% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2442M wired, 3866M compressor), 96M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055232/61G in, 10056411/4159M out.
+Disks: 23413509/691G read, 21467267/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4492 threads 
+2026/12/18 12:29:02
+Load Avg: 2.58, 2.88, 2.75 
+CPU usage: 6.43% user, 4.40% sys, 89.15% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2335M wired, 3866M compressor), 140M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055252/61G in, 10056427/4159M out.
+Disks: 23413514/691G read, 21467624/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4498 threads 
+2026/12/18 12:29:08
+Load Avg: 2.62, 2.88, 2.75 
+CPU usage: 7.18% user, 4.19% sys, 88.61% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2448M wired, 3866M compressor), 131M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055302/61G in, 10056466/4159M out.
+Disks: 23413607/691G read, 21467640/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4476 threads 
+2026/12/18 12:29:13
+Load Avg: 2.65, 2.88, 2.75 
+CPU usage: 6.56% user, 4.3% sys, 89.40% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 45 total, 1968K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3866M compressor), 130M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055389/61G in, 10056558/4159M out.
+Disks: 23413616/691G read, 21467655/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4446 threads 
+2026/12/18 12:29:18
+Load Avg: 2.59, 2.87, 2.74 
+CPU usage: 6.41% user, 3.70% sys, 89.88% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2335M wired, 3866M compressor), 151M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055410/61G in, 10056576/4159M out.
+Disks: 23413616/691G read, 21467655/486G written.
+
+
+Processes: 896 total, 4 running, 892 sleeping, 4469 threads 
+2026/12/18 12:29:23
+Load Avg: 2.63, 2.87, 2.75 
+CPU usage: 6.33% user, 3.88% sys, 89.78% idle 
+SharedLibs: 680M resident, 131M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2448M wired, 3866M compressor), 129M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055427/61G in, 10056591/4159M out.
+Disks: 23413616/691G read, 21467656/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4452 threads 
+2026/12/18 12:29:28
+Load Avg: 2.66, 2.87, 2.75 
+CPU usage: 6.55% user, 3.93% sys, 89.50% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3866M compressor), 133M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055482/61G in, 10056645/4159M out.
+Disks: 23413625/691G read, 21467659/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4454 threads 
+2026/12/18 12:29:33
+Load Avg: 2.60, 2.86, 2.74 
+CPU usage: 6.97% user, 4.32% sys, 88.70% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2316M wired, 3866M compressor), 154M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055513/61G in, 10056675/4159M out.
+Disks: 23413625/691G read, 21467914/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4482 threads 
+2026/12/18 12:29:38
+Load Avg: 2.72, 2.88, 2.75 
+CPU usage: 6.38% user, 3.82% sys, 89.79% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3866M compressor), 136M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055534/61G in, 10056695/4159M out.
+Disks: 23413662/691G read, 21467923/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4466 threads 
+2026/12/18 12:29:43
+Load Avg: 2.66, 2.86, 2.75 
+CPU usage: 6.87% user, 4.9% sys, 89.3% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2458M wired, 3866M compressor), 105M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055574/61G in, 10056731/4159M out.
+Disks: 23413673/691G read, 21467951/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4440 threads 
+2026/12/18 12:29:48
+Load Avg: 2.60, 2.85, 2.74 
+CPU usage: 6.16% user, 3.72% sys, 90.11% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2458M wired, 3866M compressor), 131M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055609/61G in, 10056764/4159M out.
+Disks: 23413684/691G read, 21467953/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4487 threads 
+2026/12/18 12:29:53
+Load Avg: 2.56, 2.83, 2.74 
+CPU usage: 6.71% user, 4.1% sys, 89.26% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2323M wired, 3865M compressor), 162M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055673/61G in, 10056829/4159M out.
+Disks: 23414242/691G read, 21467956/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4493 threads 
+2026/12/18 12:29:59
+Load Avg: 2.43, 2.80, 2.73 
+CPU usage: 7.6% user, 4.7% sys, 88.85% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2491M wired, 3865M compressor), 88M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055724/61G in, 10056878/4159M out.
+Disks: 23414373/691G read, 21467968/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4492 threads 
+2026/12/18 12:30:04
+Load Avg: 2.48, 2.80, 2.73 
+CPU usage: 6.71% user, 4.53% sys, 88.75% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2438M wired, 3865M compressor), 111M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50055779/61G in, 10056932/4159M out.
+Disks: 23414386/691G read, 21468276/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4460 threads 
+2026/12/18 12:30:09
+Load Avg: 2.52, 2.81, 2.73 
+CPU usage: 6.66% user, 4.2% sys, 89.30% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2331M wired, 3865M compressor), 154M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056048/61G in, 10057108/4159M out.
+Disks: 23414456/691G read, 21468318/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4484 threads 
+2026/12/18 12:30:14
+Load Avg: 2.64, 2.83, 2.74 
+CPU usage: 7.3% user, 4.15% sys, 88.81% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 298 total, 1520K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2436M wired, 3864M compressor), 137M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056120/61G in, 10057165/4159M out.
+Disks: 23414700/691G read, 21468369/486G written.
+
+
+Processes: 896 total, 4 running, 892 sleeping, 4550 threads 
+2026/12/18 12:30:19
+Load Avg: 2.59, 2.81, 2.73 
+CPU usage: 6.66% user, 3.99% sys, 89.33% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2438M wired, 3864M compressor), 135M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056150/61G in, 10057194/4159M out.
+Disks: 23414700/691G read, 21468586/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4515 threads 
+2026/12/18 12:30:24
+Load Avg: 2.54, 2.80, 2.73 
+CPU usage: 6.68% user, 3.97% sys, 89.33% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2304M wired, 3863M compressor), 155M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056189/61G in, 10057236/4159M out.
+Disks: 23414722/691G read, 21468588/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4547 threads 
+2026/12/18 12:30:29
+Load Avg: 2.49, 2.79, 2.72 
+CPU usage: 6.70% user, 4.17% sys, 89.11% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 43 total, 1456K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2443M wired, 3863M compressor), 122M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056227/61G in, 10057265/4159M out.
+Disks: 23414746/691G read, 21468784/486G written.
+
+
+Processes: 897 total, 3 running, 894 sleeping, 4456 threads 
+2026/12/18 12:30:34
+Load Avg: 2.45, 2.77, 2.72 
+CPU usage: 6.42% user, 4.29% sys, 89.28% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2456M wired, 3863M compressor), 124M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056239/61G in, 10057276/4159M out.
+Disks: 23414747/691G read, 21469020/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4455 threads 
+2026/12/18 12:30:39
+Load Avg: 2.74, 2.83, 2.74 
+CPU usage: 6.33% user, 3.84% sys, 89.82% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2456M wired, 3863M compressor), 124M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056277/61G in, 10057306/4159M out.
+Disks: 23414751/691G read, 21469029/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4463 threads 
+2026/12/18 12:30:44
+Load Avg: 3.00, 2.88, 2.76 
+CPU usage: 7.16% user, 3.79% sys, 89.3% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2432M wired, 3863M compressor), 132M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056301/61G in, 10057329/4159M out.
+Disks: 23414751/691G read, 21469033/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4548 threads 
+2026/12/18 12:30:50
+Load Avg: 3.16, 2.91, 2.77 
+CPU usage: 6.67% user, 3.95% sys, 89.36% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3863M compressor), 125M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056331/61G in, 10057358/4159M out.
+Disks: 23414766/691G read, 21469196/486G written.
+
+
+Processes: 900 total, 2 running, 1 stuck, 897 sleeping, 4659 threads 
+2026/12/18 12:30:55
+Load Avg: 3.23, 2.93, 2.78 
+CPU usage: 12.0% user, 12.47% sys, 75.51% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 249 total, 7856K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2471M wired, 3855M compressor), 142M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056424/61G in, 10057444/4159M out.
+Disks: 23435542/691G read, 21469337/486G written.
+
+
+Processes: 900 total, 4 running, 896 sleeping, 4510 threads 
+2026/12/18 12:31:00
+Load Avg: 3.37, 2.96, 2.79 
+CPU usage: 6.71% user, 4.27% sys, 89.1% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2436M wired, 3855M compressor), 147M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056531/61G in, 10057527/4159M out.
+Disks: 23435547/691G read, 21469803/486G written.
+
+
+Processes: 901 total, 4 running, 897 sleeping, 4516 threads 
+2026/12/18 12:31:05
+Load Avg: 3.34, 2.96, 2.79 
+CPU usage: 8.84% user, 4.56% sys, 86.58% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 48 total, 1696K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2430M wired, 3859M compressor), 111M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056628/61G in, 10057600/4159M out.
+Disks: 23435665/691G read, 21470049/486G written.
+
+
+Processes: 895 total, 5 running, 890 sleeping, 4474 threads 
+2026/12/18 12:31:10
+Load Avg: 3.23, 2.95, 2.79 
+CPU usage: 6.48% user, 4.3% sys, 89.47% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3859M compressor), 172M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056689/61G in, 10057659/4159M out.
+Disks: 23435677/691G read, 21470063/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4466 threads 
+2026/12/18 12:31:15
+Load Avg: 3.13, 2.93, 2.78 
+CPU usage: 6.29% user, 3.79% sys, 89.91% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2310M wired, 3859M compressor), 208M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056734/61G in, 10057700/4159M out.
+Disks: 23435681/691G read, 21470071/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4473 threads 
+2026/12/18 12:31:20
+Load Avg: 2.96, 2.90, 2.77 
+CPU usage: 6.77% user, 4.7% sys, 89.14% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2425M wired, 3859M compressor), 187M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056809/61G in, 10057770/4159M out.
+Disks: 23435690/691G read, 21470072/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4445 threads 
+2026/12/18 12:31:25
+Load Avg: 3.04, 2.92, 2.78 
+CPU usage: 6.64% user, 3.97% sys, 89.37% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2459M wired, 3859M compressor), 187M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056853/61G in, 10057827/4159M out.
+Disks: 23435692/691G read, 21470231/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4546 threads 
+2026/12/18 12:31:30
+Load Avg: 2.96, 2.90, 2.77 
+CPU usage: 6.63% user, 4.56% sys, 88.79% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2459M wired, 3859M compressor), 183M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056959/61G in, 10057910/4159M out.
+Disks: 23435708/691G read, 21470513/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4544 threads 
+2026/12/18 12:31:35
+Load Avg: 2.81, 2.87, 2.76 
+CPU usage: 6.62% user, 3.95% sys, 89.41% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2330M wired, 3859M compressor), 191M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50056977/61G in, 10057928/4159M out.
+Disks: 23435709/691G read, 21470580/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4543 threads 
+2026/12/18 12:31:41
+Load Avg: 2.98, 2.91, 2.77 
+CPU usage: 6.70% user, 3.97% sys, 89.31% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2430M wired, 3859M compressor), 182M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057013/61G in, 10057962/4159M out.
+Disks: 23435709/691G read, 21470697/486G written.
+
+
+Processes: 894 total, 4 running, 890 sleeping, 4546 threads 
+2026/12/18 12:31:46
+Load Avg: 3.06, 2.93, 2.78 
+CPU usage: 6.48% user, 3.91% sys, 89.59% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3859M compressor), 192M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057042/61G in, 10057985/4159M out.
+Disks: 23435710/691G read, 21470850/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4464 threads 
+2026/12/18 12:31:51
+Load Avg: 2.98, 2.91, 2.78 
+CPU usage: 6.34% user, 3.80% sys, 89.85% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2302M wired, 3859M compressor), 216M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057076/61G in, 10058013/4159M out.
+Disks: 23435719/691G read, 21470857/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4450 threads 
+2026/12/18 12:31:56
+Load Avg: 2.82, 2.88, 2.77 
+CPU usage: 6.55% user, 3.89% sys, 89.54% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2427M wired, 3859M compressor), 195M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057109/61G in, 10058047/4159M out.
+Disks: 23435721/691G read, 21470857/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4441 threads 
+2026/12/18 12:32:01
+Load Avg: 2.75, 2.86, 2.76 
+CPU usage: 6.43% user, 4.42% sys, 89.14% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2440M wired, 3859M compressor), 196M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057128/61G in, 10058063/4159M out.
+Disks: 23435721/691G read, 21471037/486G written.
+
+
+Processes: 894 total, 5 running, 889 sleeping, 4503 threads 
+2026/12/18 12:32:06
+Load Avg: 2.85, 2.88, 2.77 
+CPU usage: 7.83% user, 4.19% sys, 87.97% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2381M wired, 3851M compressor), 134M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057231/61G in, 10058145/4159M out.
+Disks: 23435812/691G read, 21471227/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4489 threads 
+2026/12/18 12:32:11
+Load Avg: 2.94, 2.90, 2.77 
+CPU usage: 8.18% user, 4.59% sys, 87.22% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2447M wired, 3849M compressor), 141M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057296/61G in, 10058204/4159M out.
+Disks: 23435865/691G read, 21471377/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4457 threads 
+2026/12/18 12:32:16
+Load Avg: 3.11, 2.94, 2.79 
+CPU usage: 6.73% user, 3.95% sys, 89.31% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2459M wired, 3849M compressor), 185M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057315/61G in, 10058220/4159M out.
+Disks: 23435873/691G read, 21471427/486G written.
+
+
+Processes: 894 total, 3 running, 891 sleeping, 4551 threads 
+2026/12/18 12:32:21
+Load Avg: 3.02, 2.92, 2.78 
+CPU usage: 6.17% user, 3.72% sys, 90.10% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2330M wired, 3849M compressor), 238M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057338/61G in, 10058240/4159M out.
+Disks: 23435879/691G read, 21471582/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4551 threads 
+2026/12/18 12:32:26
+Load Avg: 3.18, 2.95, 2.80 
+CPU usage: 7.26% user, 4.17% sys, 88.55% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2355M wired, 3848M compressor), 220M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057437/61G in, 10058321/4159M out.
+Disks: 23435922/691G read, 21471674/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4467 threads 
+2026/12/18 12:32:32
+Load Avg: 3.24, 2.97, 2.80 
+CPU usage: 7.77% user, 4.56% sys, 87.65% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 43 total, 1456K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2448M wired, 3848M compressor), 208M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057498/61G in, 10058372/4159M out.
+Disks: 23435926/691G read, 21471910/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4454 threads 
+2026/12/18 12:32:37
+Load Avg: 3.22, 2.97, 2.80 
+CPU usage: 6.47% user, 3.93% sys, 89.59% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2459M wired, 3848M compressor), 209M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057538/61G in, 10058402/4159M out.
+Disks: 23435926/691G read, 21471913/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4455 threads 
+2026/12/18 12:32:42
+Load Avg: 3.21, 2.97, 2.80 
+CPU usage: 6.56% user, 3.92% sys, 89.51% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2328M wired, 3848M compressor), 214M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057592/61G in, 10058448/4159M out.
+Disks: 23436170/691G read, 21472117/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4558 threads 
+2026/12/18 12:32:47
+Load Avg: 3.11, 2.95, 2.80 
+CPU usage: 6.85% user, 4.10% sys, 89.4% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 45 total, 1632K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2448M wired, 3848M compressor), 196M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057774/61G in, 10058508/4159M out.
+Disks: 23436173/691G read, 21472258/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4619 threads 
+2026/12/18 12:32:52
+Load Avg: 3.18, 2.97, 2.81 
+CPU usage: 6.88% user, 4.5% sys, 89.5% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3848M compressor), 193M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057824/61G in, 10058561/4159M out.
+Disks: 23436199/691G read, 21472397/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4480 threads 
+2026/12/18 12:32:57
+Load Avg: 3.49, 3.04, 2.83 
+CPU usage: 6.42% user, 3.95% sys, 89.61% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2312M wired, 3848M compressor), 217M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057874/61G in, 10058611/4159M out.
+Disks: 23436199/691G read, 21472398/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4545 threads 
+2026/12/18 12:33:02
+Load Avg: 3.37, 3.02, 2.83 
+CPU usage: 6.75% user, 4.44% sys, 88.79% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3848M compressor), 195M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057910/61G in, 10058648/4159M out.
+Disks: 23436204/691G read, 21472697/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4567 threads 
+2026/12/18 12:33:07
+Load Avg: 3.18, 2.99, 2.81 
+CPU usage: 8.3% user, 4.63% sys, 87.33% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2434M wired, 3848M compressor), 193M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50057980/61G in, 10058709/4159M out.
+Disks: 23436204/691G read, 21472819/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4501 threads 
+2026/12/18 12:33:12
+Load Avg: 3.32, 3.02, 2.83 
+CPU usage: 9.4% user, 4.87% sys, 86.7% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2435M wired, 3848M compressor), 151M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058072/61G in, 10058802/4159M out.
+Disks: 23436208/691G read, 21472835/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4599 threads 
+2026/12/18 12:33:17
+Load Avg: 3.22, 3.00, 2.82 
+CPU usage: 8.94% user, 4.27% sys, 86.77% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2413M wired, 3848M compressor), 175M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058106/61G in, 10058830/4159M out.
+Disks: 23436210/691G read, 21473020/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4544 threads 
+2026/12/18 12:33:23
+Load Avg: 3.12, 2.99, 2.82 
+CPU usage: 6.84% user, 4.6% sys, 89.8% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2429M wired, 3848M compressor), 208M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058130/61G in, 10058852/4159M out.
+Disks: 23436210/691G read, 21473164/486G written.
+
+
+Processes: 894 total, 4 running, 890 sleeping, 4442 threads 
+2026/12/18 12:33:28
+Load Avg: 3.03, 2.97, 2.81 
+CPU usage: 6.43% user, 3.83% sys, 89.72% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2440M wired, 3848M compressor), 211M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058208/61G in, 10058910/4159M out.
+Disks: 23436211/691G read, 21473165/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4441 threads 
+2026/12/18 12:33:33
+Load Avg: 3.11, 2.99, 2.82 
+CPU usage: 6.50% user, 4.41% sys, 89.8% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2330M wired, 3847M compressor), 219M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058283/61G in, 10058972/4159M out.
+Disks: 23436221/691G read, 21473404/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4457 threads 
+2026/12/18 12:33:38
+Load Avg: 3.02, 2.97, 2.81 
+CPU usage: 6.75% user, 3.98% sys, 89.26% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 45 total, 1632K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3847M compressor), 203M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058309/61G in, 10058996/4159M out.
+Disks: 23436258/691G read, 21473420/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4455 threads 
+2026/12/18 12:33:43
+Load Avg: 2.86, 2.94, 2.80 
+CPU usage: 6.57% user, 3.89% sys, 89.52% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3847M compressor), 203M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058355/61G in, 10059039/4159M out.
+Disks: 23436258/691G read, 21473442/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4453 threads 
+2026/12/18 12:33:48
+Load Avg: 2.87, 2.94, 2.81 
+CPU usage: 6.65% user, 4.0% sys, 89.34% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2312M wired, 3847M compressor), 222M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058440/61G in, 10059133/4159M out.
+Disks: 23436258/691G read, 21473447/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4551 threads 
+2026/12/18 12:33:53
+Load Avg: 2.80, 2.92, 2.80 
+CPU usage: 7.12% user, 4.15% sys, 88.72% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3847M compressor), 199M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058527/61G in, 10059239/4159M out.
+Disks: 23436258/691G read, 21473610/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4447 threads 
+2026/12/18 12:33:58
+Load Avg: 2.81, 2.92, 2.80 
+CPU usage: 6.57% user, 3.97% sys, 89.44% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2440M wired, 3847M compressor), 203M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058557/61G in, 10059270/4159M out.
+Disks: 23436258/691G read, 21473613/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4534 threads 
+2026/12/18 12:34:03
+Load Avg: 2.91, 2.94, 2.81 
+CPU usage: 6.49% user, 4.39% sys, 89.11% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2330M wired, 3847M compressor), 221M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058569/61G in, 10059282/4159M out.
+Disks: 23436258/691G read, 21473874/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4460 threads 
+2026/12/18 12:34:08
+Load Avg: 2.76, 2.91, 2.80 
+CPU usage: 6.75% user, 4.2% sys, 89.21% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2433M wired, 3847M compressor), 206M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058614/61G in, 10059323/4159M out.
+Disks: 23436258/691G read, 21473884/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4478 threads 
+2026/12/18 12:34:14
+Load Avg: 2.61, 2.88, 2.79 
+CPU usage: 7.38% user, 4.26% sys, 88.34% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2515M wired, 3847M compressor), 135M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058770/61G in, 10059472/4159M out.
+Disks: 23436268/691G read, 21473999/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4507 threads 
+2026/12/18 12:34:19
+Load Avg: 2.57, 2.86, 2.78 
+CPU usage: 7.60% user, 4.27% sys, 88.12% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3846M compressor), 156M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058827/61G in, 10059527/4159M out.
+Disks: 23436400/691G read, 21474007/486G written.
+
+
+Processes: 894 total, 4 running, 890 sleeping, 4483 threads 
+2026/12/18 12:34:24
+Load Avg: 2.68, 2.88, 2.79 
+CPU usage: 6.51% user, 4.1% sys, 89.46% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2302M wired, 3846M compressor), 191M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058855/61G in, 10059551/4159M out.
+Disks: 23436400/691G read, 21474009/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4562 threads 
+2026/12/18 12:34:29
+Load Avg: 2.79, 2.90, 2.80 
+CPU usage: 7.28% user, 4.41% sys, 88.30% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 43 total, 1488K resident, 0B private, 1855M shared.
+PhysMem: 15G used (2427M wired, 3845M compressor), 185M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058952/61G in, 10059641/4159M out.
+Disks: 23436404/691G read, 21474201/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4542 threads 
+2026/12/18 12:34:34
+Load Avg: 2.64, 2.87, 2.78 
+CPU usage: 6.65% user, 4.48% sys, 88.86% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3845M compressor), 186M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50058973/61G in, 10059656/4159M out.
+Disks: 23436404/691G read, 21474487/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4460 threads 
+2026/12/18 12:34:39
+Load Avg: 2.59, 2.85, 2.78 
+CPU usage: 6.33% user, 3.73% sys, 89.92% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2312M wired, 3845M compressor), 209M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059003/61G in, 10059682/4159M out.
+Disks: 23436404/691G read, 21474495/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4448 threads 
+2026/12/18 12:34:44
+Load Avg: 2.70, 2.87, 2.79 
+CPU usage: 6.71% user, 3.97% sys, 89.30% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2425M wired, 3845M compressor), 188M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059039/61G in, 10059715/4160M out.
+Disks: 23436410/691G read, 21474517/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4438 threads 
+2026/12/18 12:34:49
+Load Avg: 2.57, 2.84, 2.78 
+CPU usage: 6.66% user, 3.97% sys, 89.36% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2440M wired, 3845M compressor), 188M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059073/61G in, 10059741/4160M out.
+Disks: 23436430/691G read, 21474537/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4455 threads 
+2026/12/18 12:34:54
+Load Avg: 2.60, 2.84, 2.78 
+CPU usage: 6.32% user, 3.79% sys, 89.87% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2302M wired, 3845M compressor), 207M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059108/61G in, 10059779/4160M out.
+Disks: 23436432/691G read, 21474538/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4437 threads 
+2026/12/18 12:34:59
+Load Avg: 2.55, 2.83, 2.77 
+CPU usage: 6.59% user, 3.92% sys, 89.47% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2445M wired, 3845M compressor), 191M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059132/61G in, 10059802/4160M out.
+Disks: 23436461/691G read, 21474637/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4455 threads 
+2026/12/18 12:35:05
+Load Avg: 2.51, 2.81, 2.77 
+CPU usage: 8.14% user, 6.31% sys, 85.54% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2441M wired, 3844M compressor), 184M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059148/61G in, 10059814/4160M out.
+Disks: 23437446/691G read, 21474850/486G written.
+
+
+Processes: 894 total, 2 running, 892 sleeping, 4447 threads 
+2026/12/18 12:35:10
+Load Avg: 2.47, 2.80, 2.76 
+CPU usage: 6.55% user, 4.1% sys, 89.43% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1855M shared.
+PhysMem: 15G used (2458M wired, 3843M compressor), 188M unused.
+VM: 439T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059205/61G in, 10059876/4160M out.
+Disks: 23437447/691G read, 21474861/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4478 threads 
+2026/12/18 12:35:15
+Load Avg: 2.43, 2.79, 2.76 
+CPU usage: 7.66% user, 3.94% sys, 88.39% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 11927 total, 10M resident, 0B private, 1859M shared.
+PhysMem: 15G used (2312M wired, 3843M compressor), 181M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059374/61G in, 10060015/4160M out.
+Disks: 23437746/691G read, 21474876/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4479 threads 
+2026/12/18 12:35:20
+Load Avg: 2.56, 2.81, 2.76 
+CPU usage: 6.79% user, 3.95% sys, 89.24% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2337M wired, 3843M compressor), 97M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059436/61G in, 10060078/4160M out.
+Disks: 23437746/691G read, 21474880/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4473 threads 
+2026/12/18 12:35:25
+Load Avg: 2.59, 2.81, 2.77 
+CPU usage: 6.43% user, 3.83% sys, 89.72% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2428M wired, 3843M compressor), 145M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059490/61G in, 10060144/4160M out.
+Disks: 23437746/691G read, 21474883/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4463 threads 
+2026/12/18 12:35:30
+Load Avg: 2.54, 2.80, 2.76 
+CPU usage: 6.62% user, 4.53% sys, 88.83% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2431M wired, 3843M compressor), 166M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059528/61G in, 10060178/4160M out.
+Disks: 23437882/691G read, 21475329/486G written.
+
+
+Processes: 895 total, 3 running, 892 sleeping, 4439 threads 
+2026/12/18 12:35:35
+Load Avg: 2.42, 2.77, 2.75 
+CPU usage: 6.47% user, 3.93% sys, 89.58% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2310M wired, 3843M compressor), 182M unused.
+VM: 441T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059547/61G in, 10060208/4160M out.
+Disks: 23437922/691G read, 21475332/486G written.
+
+
+Processes: 897 total, 3 running, 894 sleeping, 4558 threads 
+2026/12/18 12:35:40
+Load Avg: 2.47, 2.77, 2.75 
+CPU usage: 7.4% user, 4.13% sys, 88.82% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 395 total, 3568K resident, 0B private, 1859M shared.
+PhysMem: 15G used (2446M wired, 3843M compressor), 152M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059587/61G in, 10060257/4160M out.
+Disks: 23437927/691G read, 21475456/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4534 threads 
+2026/12/18 12:35:45
+Load Avg: 2.70, 2.81, 2.76 
+CPU usage: 6.66% user, 4.0% sys, 89.32% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2441M wired, 3843M compressor), 152M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059635/61G in, 10060295/4160M out.
+Disks: 23437928/691G read, 21475594/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4461 threads 
+2026/12/18 12:35:51
+Load Avg: 2.73, 2.81, 2.77 
+CPU usage: 6.54% user, 4.1% sys, 89.43% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 12065 total, 32M resident, 0B private, 1859M shared.
+PhysMem: 15G used (2313M wired, 3843M compressor), 195M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059680/61G in, 10060351/4160M out.
+Disks: 23437991/691G read, 21475600/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4452 threads 
+2026/12/18 12:35:56
+Load Avg: 2.75, 2.82, 2.77 
+CPU usage: 6.60% user, 3.99% sys, 89.40% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2446M wired, 3843M compressor), 208M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059721/61G in, 10060392/4160M out.
+Disks: 23437991/691G read, 21475601/486G written.
+
+
+Processes: 897 total, 4 running, 893 sleeping, 4446 threads 
+2026/12/18 12:36:01
+Load Avg: 2.77, 2.82, 2.77 
+CPU usage: 6.51% user, 4.42% sys, 89.5% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2442M wired, 3843M compressor), 233M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059736/61G in, 10060408/4160M out.
+Disks: 23437993/691G read, 21475827/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4471 threads 
+2026/12/18 12:36:06
+Load Avg: 2.71, 2.80, 2.76 
+CPU usage: 6.40% user, 3.85% sys, 89.74% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2441M wired, 3843M compressor), 236M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059770/61G in, 10060439/4160M out.
+Disks: 23437997/691G read, 21475879/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4549 threads 
+2026/12/18 12:36:11
+Load Avg: 2.65, 2.79, 2.76 
+CPU usage: 6.69% user, 4.3% sys, 89.26% idle 
+SharedLibs: 669M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2427M wired, 3843M compressor), 234M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059830/61G in, 10060503/4160M out.
+Disks: 23438013/691G read, 21476070/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4554 threads 
+2026/12/18 12:36:16
+Load Avg: 3.08, 2.88, 2.79 
+CPU usage: 6.74% user, 4.12% sys, 89.12% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2448M wired, 3843M compressor), 234M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059887/61G in, 10060554/4160M out.
+Disks: 23438034/691G read, 21476248/486G written.
+
+
+Processes: 895 total, 2 running, 893 sleeping, 4490 threads 
+2026/12/18 12:36:21
+Load Avg: 2.83, 2.83, 2.77 
+CPU usage: 6.70% user, 4.25% sys, 89.4% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2439M wired, 3842M compressor), 270M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059936/61G in, 10060607/4160M out.
+Disks: 23438132/691G read, 21476600/486G written.
+
+
+Processes: 895 total, 4 running, 891 sleeping, 4471 threads 
+2026/12/18 12:36:26
+Load Avg: 3.08, 2.88, 2.79 
+CPU usage: 6.88% user, 4.10% sys, 89.1% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2330M wired, 3842M compressor), 248M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50059988/61G in, 10060649/4160M out.
+Disks: 23438217/691G read, 21476747/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4537 threads 
+2026/12/18 12:36:31
+Load Avg: 3.00, 2.87, 2.79 
+CPU usage: 6.85% user, 4.62% sys, 88.52% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 43 total, 1456K resident, 0B private, 1859M shared.
+PhysMem: 15G used (2426M wired, 3842M compressor), 249M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060015/61G in, 10060675/4160M out.
+Disks: 23438227/691G read, 21477163/486G written.
+
+
+Processes: 896 total, 2 running, 894 sleeping, 4533 threads 
+2026/12/18 12:36:36
+Load Avg: 3.00, 2.87, 2.79 
+CPU usage: 6.71% user, 4.5% sys, 89.23% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2448M wired, 3842M compressor), 261M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060044/61G in, 10060701/4160M out.
+Disks: 23438227/691G read, 21477238/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4435 threads 
+2026/12/18 12:36:42
+Load Avg: 2.92, 2.85, 2.78 
+CPU usage: 6.36% user, 3.78% sys, 89.85% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2311M wired, 3842M compressor), 285M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060076/61G in, 10060728/4160M out.
+Disks: 23438227/691G read, 21477244/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4443 threads 
+2026/12/18 12:36:47
+Load Avg: 2.84, 2.84, 2.78 
+CPU usage: 6.87% user, 4.5% sys, 89.6% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2429M wired, 3842M compressor), 231M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060124/61G in, 10060772/4160M out.
+Disks: 23438304/691G read, 21477264/486G written.
+
+
+Processes: 896 total, 4 running, 892 sleeping, 4439 threads 
+2026/12/18 12:36:52
+Load Avg: 2.78, 2.83, 2.77 
+CPU usage: 6.52% user, 3.91% sys, 89.55% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2440M wired, 3842M compressor), 247M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060165/61G in, 10060818/4160M out.
+Disks: 23438304/691G read, 21477282/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4452 threads 
+2026/12/18 12:36:57
+Load Avg: 2.71, 2.81, 2.77 
+CPU usage: 7.25% user, 3.86% sys, 88.88% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2437M wired, 3842M compressor), 261M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060195/61G in, 10060846/4160M out.
+Disks: 23438311/691G read, 21477429/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4524 threads 
+2026/12/18 12:37:02
+Load Avg: 2.66, 2.80, 2.76 
+CPU usage: 6.51% user, 4.37% sys, 89.11% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2444M wired, 3842M compressor), 263M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060223/61G in, 10060872/4160M out.
+Disks: 23438323/691G read, 21477710/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4541 threads 
+2026/12/18 12:37:07
+Load Avg: 2.76, 2.82, 2.77 
+CPU usage: 10.19% user, 5.14% sys, 84.65% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2573M wired, 3842M compressor), 115M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060265/61G in, 10060904/4160M out.
+Disks: 23438351/691G read, 21477859/486G written.
+
+
+Processes: 896 total, 3 running, 893 sleeping, 4639 threads 
+2026/12/18 12:37:12
+Load Avg: 2.70, 2.80, 2.76 
+CPU usage: 12.86% user, 6.59% sys, 80.53% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 47 total, 1632K resident, 0B private, 1859M shared.
+PhysMem: 15G used (2626M wired, 3850M compressor), 130M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060533/61G in, 10061177/4160M out.
+Disks: 23439175/691G read, 21478137/486G written.
+
+
+Processes: 896 total, 4 running, 892 sleeping, 4485 threads 
+2026/12/18 12:37:17
+Load Avg: 2.73, 2.81, 2.76 
+CPU usage: 15.67% user, 5.63% sys, 78.69% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1859M shared.
+PhysMem: 15G used (2367M wired, 3848M compressor), 313M unused.
+VM: 440T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060707/61G in, 10061231/4160M out.
+Disks: 23439759/691G read, 21478464/486G written.
+
+
+Processes: 897 total, 2 running, 895 sleeping, 4609 threads 
+2026/12/18 12:37:22
+Load Avg: 2.99, 2.86, 2.78 
+CPU usage: 12.39% user, 5.65% sys, 81.95% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 11936 total, 25M resident, 0B private, 1859M shared.
+PhysMem: 15G used (2542M wired, 3823M compressor), 98M unused.
+VM: 442T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060832/61G in, 10061340/4160M out.
+Disks: 23440463/691G read, 21479269/486G written.
+
+
+Processes: 900 total, 2 running, 898 sleeping, 4589 threads 
+2026/12/18 12:37:27
+Load Avg: 2.75, 2.81, 2.77 
+CPU usage: 9.11% user, 4.96% sys, 85.91% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 138 total, 5008K resident, 0B private, 1860M shared.
+PhysMem: 15G used (2401M wired, 3824M compressor), 170M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060950/61G in, 10061440/4160M out.
+Disks: 23440993/691G read, 21479536/486G written.
+
+
+Processes: 900 total, 3 running, 897 sleeping, 4492 threads 
+2026/12/18 12:37:33
+Load Avg: 2.53, 2.76, 2.75 
+CPU usage: 6.24% user, 4.25% sys, 89.49% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2310M wired, 3823M compressor), 255M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060978/61G in, 10061465/4160M out.
+Disks: 23441022/691G read, 21480112/486G written.
+
+
+Processes: 900 total, 6 running, 894 sleeping, 4506 threads 
+2026/12/18 12:37:38
+Load Avg: 2.41, 2.74, 2.74 
+CPU usage: 8.78% user, 4.74% sys, 86.46% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2564M wired, 3823M compressor), 203M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50060998/61G in, 10061481/4160M out.
+Disks: 23441087/691G read, 21480221/486G written.
+
+
+Processes: 900 total, 3 running, 897 sleeping, 4566 threads 
+2026/12/18 12:37:43
+Load Avg: 2.37, 2.72, 2.74 
+CPU usage: 7.19% user, 4.15% sys, 88.65% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2335M wired, 3823M compressor), 257M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061030/61G in, 10061508/4160M out.
+Disks: 23441130/691G read, 21480523/486G written.
+
+
+Processes: 900 total, 2 running, 898 sleeping, 4472 threads 
+2026/12/18 12:37:48
+Load Avg: 2.42, 2.73, 2.74 
+CPU usage: 6.28% user, 3.60% sys, 90.10% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2206M wired, 3823M compressor), 331M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061051/61G in, 10061531/4160M out.
+Disks: 23441138/691G read, 21480525/486G written.
+
+
+Processes: 900 total, 3 running, 897 sleeping, 4483 threads 
+2026/12/18 12:37:53
+Load Avg: 2.39, 2.71, 2.73 
+CPU usage: 7.12% user, 4.3% sys, 88.84% idle 
+SharedLibs: 667M resident, 130M data, 112M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2548M wired, 3823M compressor), 189M unused.
+VM: 444T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061084/61G in, 10061566/4160M out.
+Disks: 23441154/691G read, 21480536/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4457 threads 
+2026/12/18 12:37:58
+Load Avg: 2.44, 2.72, 2.73 
+CPU usage: 7.76% user, 4.23% sys, 88.0% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2445M wired, 3823M compressor), 234M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061116/61G in, 10061595/4160M out.
+Disks: 23441156/691G read, 21480536/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4479 threads 
+2026/12/18 12:38:03
+Load Avg: 2.80, 2.79, 2.76 
+CPU usage: 7.23% user, 4.68% sys, 88.7% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2457M wired, 3822M compressor), 184M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061375/61G in, 10061657/4160M out.
+Disks: 23441191/691G read, 21480971/486G written.
+
+
+Processes: 898 total, 2 running, 896 sleeping, 4462 threads 
+2026/12/18 12:38:08
+Load Avg: 2.82, 2.79, 2.76 
+CPU usage: 7.2% user, 4.8% sys, 88.89% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2350M wired, 3822M compressor), 287M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061393/61G in, 10061676/4160M out.
+Disks: 23441203/691G read, 21481063/486G written.
+
+
+Processes: 898 total, 2 running, 896 sleeping, 4463 threads 
+2026/12/18 12:38:13
+Load Avg: 2.67, 2.76, 2.75 
+CPU usage: 6.85% user, 4.2% sys, 89.11% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2422M wired, 3822M compressor), 317M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061433/61G in, 10061712/4160M out.
+Disks: 23441206/691G read, 21481109/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4478 threads 
+2026/12/18 12:38:18
+Load Avg: 2.62, 2.75, 2.74 
+CPU usage: 8.30% user, 4.42% sys, 87.27% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 356 total, 1760K resident, 0B private, 1860M shared.
+PhysMem: 15G used (2461M wired, 3818M compressor), 274M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061464/61G in, 10061737/4160M out.
+Disks: 23441341/691G read, 21481122/486G written.
+
+
+Processes: 898 total, 3 running, 895 sleeping, 4493 threads 
+2026/12/18 12:38:23
+Load Avg: 2.57, 2.74, 2.74 
+CPU usage: 6.65% user, 3.89% sys, 89.44% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2304M wired, 3818M compressor), 329M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061519/61G in, 10061783/4160M out.
+Disks: 23441346/691G read, 21481136/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4475 threads 
+2026/12/18 12:38:29
+Load Avg: 2.44, 2.71, 2.73 
+CPU usage: 6.84% user, 4.4% sys, 89.11% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 43 total, 1440K resident, 0B private, 1860M shared.
+PhysMem: 15G used (2420M wired, 3818M compressor), 343M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061586/61G in, 10061843/4160M out.
+Disks: 23441349/691G read, 21481301/486G written.
+
+
+Processes: 899 total, 2 running, 897 sleeping, 4485 threads 
+2026/12/18 12:38:34
+Load Avg: 2.33, 2.68, 2.72 
+CPU usage: 7.58% user, 4.72% sys, 87.69% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2566M wired, 3817M compressor), 162M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061638/61G in, 10061883/4160M out.
+Disks: 23441368/691G read, 21481612/486G written.
+
+
+Processes: 899 total, 3 running, 896 sleeping, 4507 threads 
+2026/12/18 12:38:39
+Load Avg: 2.38, 2.69, 2.72 
+CPU usage: 8.83% user, 4.62% sys, 86.54% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2593M wired, 3832M compressor), 78M unused.
+VM: 443T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061689/61G in, 10061945/4160M out.
+Disks: 23441387/691G read, 21481695/486G written.
+
+
+Processes: 900 total, 4 running, 896 sleeping, 4540 threads 
+2026/12/18 12:38:44
+Load Avg: 2.67, 2.74, 2.74 
+CPU usage: 12.56% user, 5.39% sys, 82.3% idle 
+SharedLibs: 651M resident, 123M data, 109M linkedit.
+MemRegions: 11936 total, 25M resident, 0B private, 1860M shared.
+PhysMem: 15G used (2651M wired, 3826M compressor), 105M unused.
+VM: 445T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061927/61G in, 10062274/4160M out.
+Disks: 23441644/691G read, 21482050/486G written.
+
+
+Processes: 899 total, 4 running, 895 sleeping, 4658 threads 
+2026/12/18 12:38:49
+Load Avg: 2.70, 2.74, 2.74 
+CPU usage: 11.89% user, 5.45% sys, 82.64% idle 
+SharedLibs: 653M resident, 123M data, 109M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 1860M shared.
+PhysMem: 15G used (2506M wired, 3824M compressor), 313M unused.
+VM: 445T vsize, 57G framework vsize, 15759(0) swapins, 54836(0) swapouts.
+Networks: packets: 50061986/61G in, 10062326/4160M out.
+Disks: 23442074/691G read, 21482535/486G written.
+
+

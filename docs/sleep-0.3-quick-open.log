@@ -1,0 +1,11 @@
+2026-12-19T13:21:39.957Z t=0.000424s FORCE_MODE max_requests=1 retry_on_wake=false
+2026-12-19T13:21:39.992Z t=0.035168s READY pid=53521 closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-19T13:21:56.706Z t=16.750012s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-19T13:21:56.707Z t=16.751021s SLEEP_ARMED reason=lid_closed delay_ms=5000
+2026-12-19T13:22:01.755Z t=21.798933s SLEEP_REQUEST number=1 reason=lid_closed method=IOPMSleepSystem
+2026-12-19T13:22:01.756Z t=21.799189s SLEEP_REQUEST_RESULT number=1 result=0
+2026-12-19T13:22:01.767Z t=21.811047s WILL_SLEEP acknowledgement=0
+2026-12-19T13:22:02.416Z t=22.459733s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-19T13:22:02.870Z t=22.913825s WILL_POWER_ON
+2026-12-19T13:22:02.929Z t=22.972949s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-19T13:22:35.594Z t=55.637821s STOP

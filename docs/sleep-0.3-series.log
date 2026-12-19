@@ -1,0 +1,61 @@
+2026-12-18T12:22:53.838Z t=0.003168s OWN_ASSERTION_CREATE result=0 id=39160
+2026-12-18T12:22:53.838Z t=0.003718s FORCE_MODE max_requests=10 retry_on_wake=false
+2026-12-18T12:22:53.880Z t=0.045009s READY pid=46737 closed=false causes_sleep=true power="AC Power" online_displays=2 external_displays=1
+2026-12-18T12:23:09.210Z t=15.375894s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:23:09.211Z t=15.376588s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T12:23:10.262Z t=16.427157s OWN_ASSERTION_RELEASE reason=lid_closed result=0 id=39160
+2026-12-18T12:23:10.262Z t=16.427376s SLEEP_REQUEST number=1 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T12:23:10.262Z t=16.427428s SLEEP_REQUEST_RESULT number=1 result=0
+2026-12-18T12:23:10.273Z t=16.438430s WILL_SLEEP acknowledgement=0
+2026-12-18T12:24:08.594Z t=74.759068s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:24:08.619Z t=74.784044s OWN_ASSERTION_CREATE result=0 id=39173
+2026-12-18T12:24:08.619Z t=74.784386s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:24:08.620Z t=74.784783s WILL_POWER_ON
+2026-12-18T12:24:08.928Z t=75.093533s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T12:26:03.894Z t=190.058789s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:26:03.895Z t=190.059433s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T12:26:04.945Z t=191.109249s OWN_ASSERTION_RELEASE reason=lid_closed result=0 id=39173
+2026-12-18T12:26:04.945Z t=191.109469s SLEEP_REQUEST number=2 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T12:26:04.945Z t=191.109527s SLEEP_REQUEST_RESULT number=2 result=0
+2026-12-18T12:26:04.953Z t=191.117250s WILL_SLEEP acknowledgement=0
+2026-12-18T12:26:42.970Z t=229.134265s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:26:42.982Z t=229.146263s OWN_ASSERTION_CREATE result=0 id=39493
+2026-12-18T12:26:42.982Z t=229.146381s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:26:42.982Z t=229.146444s WILL_POWER_ON
+2026-12-18T12:26:43.318Z t=229.482699s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T12:26:59.396Z t=245.560647s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:26:59.400Z t=245.563795s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T12:27:00.448Z t=246.612132s OWN_ASSERTION_RELEASE reason=lid_closed result=0 id=39493
+2026-12-18T12:27:00.448Z t=246.612327s SLEEP_REQUEST number=3 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T12:27:00.448Z t=246.612387s SLEEP_REQUEST_RESULT number=3 result=0
+2026-12-18T12:27:00.456Z t=246.620658s WILL_SLEEP acknowledgement=0
+2026-12-18T12:27:50.006Z t=296.170704s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:27:50.017Z t=296.181345s OWN_ASSERTION_CREATE result=0 id=39794
+2026-12-18T12:27:50.017Z t=296.181612s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:27:50.017Z t=296.181678s WILL_POWER_ON
+2026-12-18T12:27:50.350Z t=296.514192s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T12:28:03.177Z t=309.341546s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:28:03.178Z t=309.341930s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T12:28:04.228Z t=310.391876s OWN_ASSERTION_RELEASE reason=lid_closed result=0 id=39794
+2026-12-18T12:28:04.228Z t=310.392165s SLEEP_REQUEST number=4 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T12:28:04.228Z t=310.392244s SLEEP_REQUEST_RESULT number=4 result=0
+2026-12-18T12:28:04.242Z t=310.405843s WILL_SLEEP acknowledgement=0
+2026-12-18T12:28:36.441Z t=342.604705s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:28:36.449Z t=342.612936s OWN_ASSERTION_CREATE result=0 id=40098
+2026-12-18T12:28:36.449Z t=342.613116s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:28:36.449Z t=342.613215s WILL_POWER_ON
+2026-12-18T12:28:36.787Z t=342.951033s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T12:28:50.205Z t=356.368863s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:28:50.207Z t=356.370704s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T12:28:51.256Z t=357.420369s OWN_ASSERTION_RELEASE reason=lid_closed result=0 id=40098
+2026-12-18T12:28:51.256Z t=357.420597s SLEEP_REQUEST number=5 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T12:28:51.256Z t=357.420647s SLEEP_REQUEST_RESULT number=5 result=0
+2026-12-18T12:28:51.262Z t=357.425764s WILL_SLEEP acknowledgement=0
+2026-12-18T12:28:58.276Z t=364.440435s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T12:29:23.574Z t=389.737908s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:29:23.576Z t=389.740294s OWN_ASSERTION_CREATE result=0 id=40560
+2026-12-18T12:29:23.576Z t=389.740446s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T12:29:23.576Z t=389.740510s WILL_POWER_ON
+2026-12-18T12:29:23.885Z t=390.049417s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T12:29:57.087Z t=423.251205s OWN_ASSERTION_RELEASE reason=exit result=0 id=40560
+2026-12-18T12:29:57.087Z t=423.251302s STOP

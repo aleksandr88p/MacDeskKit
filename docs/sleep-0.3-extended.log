@@ -1,0 +1,23 @@
+2026-12-18T14:24:04.456Z t=0.000402s FORCE_MODE max_requests=1 retry_on_wake=false
+2026-12-18T14:24:04.490Z t=0.033593s READY pid=48724 closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-18T14:24:45.943Z t=41.486458s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T14:24:45.943Z t=41.487156s SLEEP_ARMED reason=lid_closed delay_ms=1000
+2026-12-18T14:24:46.992Z t=42.535769s SLEEP_REQUEST number=1 reason=lid_closed method=IOPMSleepSystem
+2026-12-18T14:24:46.992Z t=42.535884s SLEEP_REQUEST_RESULT number=1 result=0
+2026-12-18T14:24:46.999Z t=42.542869s WILL_SLEEP acknowledgement=0
+2026-12-18T14:34:47.131Z t=642.674749s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T14:50:47.122Z t=1602.665267s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:05:58.114Z t=2513.658540s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:21:29.121Z t=3444.668122s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:24:47.117Z t=3642.666205s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:36:02.342Z t=4317.892253s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:42:20.107Z t=4695.658434s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:57:31.103Z t=5606.658391s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T15:58:04.836Z t=5640.394464s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T16:13:15.105Z t=6550.666115s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T16:28:25.102Z t=7460.666849s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T16:36:47.095Z t=7962.662504s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T16:51:57.092Z t=8872.663033s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T17:07:28.093Z t=9803.666974s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T17:22:38.084Z t=10713.662598s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T17:32:22.888Z t=11298.468854s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false

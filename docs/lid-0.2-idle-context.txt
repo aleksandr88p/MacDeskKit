@@ -1,0 +1,25 @@
+2026-12-18 12:49:33 +0100
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=23593059)	80%; discharging; (no estimate) present: true
+2026-12-18 13:09:50 +0100
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	80%; AC attached; not charging present: true
+======================================================================
+lid-probe [45584]: 64-bit    Footprint: 3297 KB (16384 bytes per page)
+======================================================================
+
+Auxiliary data:
+    phys_footprint: 3297 KB
+    phys_footprint_peak: 3329 KB
+
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0

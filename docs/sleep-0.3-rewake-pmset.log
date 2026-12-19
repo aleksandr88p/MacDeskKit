@@ -1,0 +1,5 @@
+2026-12-19 14:27:48 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=53929':TCPKeepAlive=active Using AC (Charge:79%) 2 secs    
+2026-12-19 14:27:50 +0100 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty/ Using AC (Charge:79%) 7 secs    
+2026-12-19 14:27:57 +0100 Wake                	DarkWake to FullWake from Deep Idle [CDNVA] : due to UserActivity Assertion Using AC (Charge:79%) 3 secs    
+2026-12-19 14:28:00 +0100 Sleep               	Entering DarkWake state due to 'Software Sleep pid=53929':TCPKeepAlive=active Using AC (Charge:79%) 3 secs    
+2026-12-19 14:28:03 +0100 Wake                	DarkWake to FullWake from Deep Idle [CDNVA] : due to HID Activity Using AC (Charge:79%)           

@@ -1,0 +1,6 @@
+2026-12-19T13:24:20.938Z t=0.035923s READY pid=53759 closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-19T13:24:44.380Z t=23.477912s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-19T13:25:09.744Z t=48.841591s MARK closed=true causes_sleep=false power="AC Power" online_displays=1 external_displays=1
+2026-12-19T13:25:10.185Z t=49.282849s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-19T13:26:02.089Z t=101.186244s MARK closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-19T13:26:02.396Z t=101.493409s STOP

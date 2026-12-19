@@ -1,0 +1,6 @@
+2026-12-18 12:18:45 +0100
+"brightness"={"min"=0,"max"=65536,"value"=32768}
+pid 546(coreaudiod): PreventUserIdleSystemSleep
+pid 546(coreaudiod): PreventUserIdleSystemSleep
+pid 360(powerd): PreventUserIdleSystemSleep
+pid 9592(sharingd): PreventUserIdleSystemSleep

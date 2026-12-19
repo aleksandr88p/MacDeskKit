@@ -1,0 +1,81 @@
+2026-12-18 12:18:30 +0100
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+      Model Name: MacBook Air
+      Model Identifier: Mac16,12
+      Chip: Apple M4
+      Memory: 16 GB
+      Chipset Model: Apple M4
+          Display Type: Built-in Liquid Retina Display
+          Resolution: 2560 x 1664 Retina
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Connection Type: Internal
+          Resolution: 2560 x 1440 (QHD/WQHD - Wide Quad High Definition)
+          Mirror: Off
+          Online: Yes
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	80%; AC attached; not charging present: true
+Battery Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ ttyskeepawake        1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         10
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ tcpkeepalive         1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ ttyskeepawake        1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         30
+ womp                 0
+ networkoversleep     0
+ sleep                1
+ tcpkeepalive         1
+ disksleep            10
+      "AppleClamshellState" = No
+Network interfaces: en0
+Finder
+Terminal
+WindowServer
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+2026-12-18 12:38:49 +0100
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23593059)	80%; AC attached; not charging present: true
+      Chipset Model: Apple M4
+          Display Type: Built-in Liquid Retina Display
+          Resolution: 2560 x 1664 Retina
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Connection Type: Internal
+          Resolution: 2560 x 1440 (QHD/WQHD - Wide Quad High Definition)
+          Mirror: Off
+          Online: Yes
+Finder
+Terminal
+WindowServer

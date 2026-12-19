@@ -1,0 +1,12 @@
+2026-12-18 13:23:15 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=46737':TCPKeepAlive=active Using AC (Charge:80%) 53 secs   
+2026-12-18 13:24:08 +0100 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using AC (Charge:80%)           
+2026-12-18 13:26:09 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=46737':TCPKeepAlive=active Using AC (Charge:80%) 34 secs   
+2026-12-18 13:26:43 +0100 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using AC (Charge:80%)           
+2026-12-18 13:27:05 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=46737':TCPKeepAlive=active Using AC (Charge:80%) 45 secs   
+2026-12-18 13:27:50 +0100 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using AC (Charge:80%) 19 secs   
+2026-12-18 13:28:09 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=46737':TCPKeepAlive=active Using AC (Charge:80%) 27 secs   
+2026-12-18 13:28:36 +0100 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using AC (Charge:80%) 20 secs   
+2026-12-18 13:28:56 +0100 Sleep               	Entering Sleep state due to 'Software Sleep pid=46737':TCPKeepAlive=active Using AC (Charge:80%) 2 secs    
+2026-12-18 13:28:58 +0100 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty/ Using AC (Charge:80%) 10 secs   
+2026-12-18 13:29:08 +0100 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:80%) 15 secs   
+2026-12-18 13:29:23 +0100 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using AC (Charge:80%)           

@@ -1,0 +1,7 @@
+2026-12-19T13:22:35.601Z t=0.000430s FORCE_MODE max_requests=1 retry_on_wake=false
+2026-12-19T13:22:35.630Z t=0.029549s READY pid=53597 closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-19T13:23:00.497Z t=24.896791s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-19T13:23:00.498Z t=24.897115s SLEEP_ARMED reason=lid_closed delay_ms=15000
+2026-12-19T13:23:03.056Z t=27.455951s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-19T13:23:03.057Z t=27.456445s SLEEP_CANCELLED reason=lid_opened
+2026-12-19T13:23:21.284Z t=45.683689s STOP

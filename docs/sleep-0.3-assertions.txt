@@ -1,0 +1,6 @@
+2026-12-18 13:24:47 +0100
+   pid 46737(lid-probe): [0x000db3f600019905] 00:00:38 PreventUserIdleSystemSleep named: "MacDeskKit Probe 0.3 idle assertion"  
+   pid 46796(caffeinate): [0x000db41900019a32] 00:00:04 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of Process ID 46737
+2026-12-18 13:30:17 +0100
+No lid-probe or caffeinate assertions after Probe exit.

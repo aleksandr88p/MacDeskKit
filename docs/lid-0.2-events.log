@@ -1,0 +1,29 @@
+2026-12-18T11:43:42.465Z t=0.024518s READY pid=45584 closed=false causes_sleep=false power="AC Power" online_displays=2 external_displays=1
+2026-12-18T11:43:58.112Z t=15.671513s LID_CHANGE bits=1 message_closed=true message_causes_sleep=false closed=true causes_sleep=false
+2026-12-18T11:44:17.732Z t=35.291365s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:45:44.663Z t=122.222654s MARK closed=false causes_sleep=false power="AC Power" online_displays=1 external_displays=0
+2026-12-18T11:45:53.534Z t=131.093735s LID_CHANGE bits=3 message_closed=true message_causes_sleep=true closed=true causes_sleep=true
+2026-12-18T11:45:53.547Z t=131.107006s WILL_SLEEP acknowledgement=0
+2026-12-18T11:46:17.224Z t=154.783477s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:46:17.225Z t=154.783630s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:46:17.225Z t=154.783681s WILL_POWER_ON
+2026-12-18T11:46:17.464Z t=155.023016s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T11:46:53.834Z t=191.392169s LID_CHANGE bits=2 message_closed=false message_causes_sleep=true closed=false causes_sleep=true
+2026-12-18T11:47:03.025Z t=200.582744s MARK closed=false causes_sleep=true power="Battery Power" online_displays=1 external_displays=0
+2026-12-18T11:47:12.656Z t=210.214155s LID_CHANGE bits=3 message_closed=true message_causes_sleep=true closed=true causes_sleep=true
+2026-12-18T11:47:12.660Z t=210.218078s WILL_SLEEP acknowledgement=0
+2026-12-18T11:47:46.964Z t=244.522107s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:47:46.965Z t=244.522468s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:47:46.970Z t=244.527705s WILL_POWER_ON
+2026-12-18T11:47:47.201Z t=244.759071s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T11:48:32.333Z t=289.890982s MARK closed=false causes_sleep=false power="Battery Power" online_displays=2 external_displays=1
+2026-12-18T11:48:47.247Z t=304.804412s LID_CHANGE bits=3 message_closed=true message_causes_sleep=true closed=true causes_sleep=true
+2026-12-18T11:48:47.248Z t=304.805670s WILL_SLEEP acknowledgement=0
+2026-12-18T11:49:05.511Z t=323.068948s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:49:05.512Z t=323.069411s LID_CHANGE bits=0 message_closed=false message_causes_sleep=false closed=false causes_sleep=false
+2026-12-18T11:49:05.519Z t=323.076511s WILL_POWER_ON
+2026-12-18T11:49:06.005Z t=323.562827s HAS_POWERED_ON closed=false causes_sleep=false
+2026-12-18T11:49:33.594Z t=351.152265s MARK closed=false causes_sleep=false power="Battery Power" online_displays=2 external_displays=1
+2026-12-18T11:50:03.310Z t=380.867438s LID_CHANGE bits=2 message_closed=false message_causes_sleep=true closed=false causes_sleep=true
+2026-12-18T12:09:50.703Z t=1568.260072s MARK closed=false causes_sleep=true power="AC Power" online_displays=2 external_displays=1
+2026-12-18T12:09:51.011Z t=1568.567648s STOP
