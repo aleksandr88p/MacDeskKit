@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Assets/AppIcon.png" alt="MacDeskKit app emblem" width="128" />
+</p>
+
 # MacDeskKit
 
 **English** | [Русский](README.ru.md)
@@ -192,11 +196,11 @@ On macOS with **Displays have separate Spaces** enabled and the Dock positioned 
 
 1. Checks that Dock Lock is enabled, the app is not paused, the lid is open, **Displays have separate Spaces** is enabled, the Dock orientation is `bottom`, and both the built-in display and at least one non-mirrored external display are active.
 2. Verifies Accessibility permission (`AXIsProcessTrusted`).
-3. Installs an active `CGEventTap` (`.cgSessionEventTap`, `.headInsertEventTap`, `.defaultTap`) listening to mouse movement and drag events.
-4. Drops only **repeated downward motion** (`deltaX == 0`, `deltaY > 0`) when the pointer stays at the same coordinate along an **exposed bottom edge** of an external display (not shared with another display below it).
-5. Leaves a **12-point zone** free near each bottom corner of the external display so bottom hot corners remain reachable.
-6. Re-checks display topology on screen parameter changes, wake, and lid transitions (including a 500 ms follow-up check after lid open while WindowServer finishes restoring the built-in display).
-7. Does **not** log pointer coordinates, movement, or keystrokes.
+3. Installs an active `CGEventTap` (`.cgSessionEventTap`, `.headInsertEventTap`, `.defaultTap`) listening to `mouseMoved` events (mouse drag events are not intercepted, so window dragging stays free).
+4. Corrects pointer `Y` one unit inward along **exposed bottom edges** of external displays (not shared with another display below it) while preserving `X`, so horizontal motion and shared display transitions remain smooth.
+5. Leaves a **2-point zone** free near each bottom corner of the external display so bottom hot corners remain reachable.
+6. Re-checks display topology on screen parameter changes, wake, and lid transitions (including a 500 ms follow-up check after lid open while WindowServer finishes restoring the built-in display), and attempts one automatic recovery if macOS disables the tap.
+7. Does **not** log pointer coordinates, movement, or keystrokes during normal operation (a temporary manual measurement tool is currently retained for opt-in daily-use diagnostics).
 
 ### Temporary bypass with Option
 
@@ -204,13 +208,13 @@ Holding the **Option** (`⌥`) key temporarily bypasses the Dock Lock filter (`m
 
 ### Limitations
 
-- **Experimental**: Still undergoing daily testing and acceptance measurements.
+- **Experimental (daily-use testing)**: Dock Lock (`cornerMargin = 2` pt) is undergoing daily-use testing. The temporary manual diagnostic measurement tool (`Start/Stop Dock Lock measurement`) is currently retained pending further real-world verification.
 - **Built-in display only**: Currently keeps the Dock on the built-in display; arbitrary display selection is not yet implemented.
 - **Bottom Dock + separate Spaces only**: Stays in `waiting for two displays` if the Dock is on the left/right, if separate Spaces are disabled, if the lid is closed, or if only one display is active.
 - **Does not force-relocate the Dock**: Prevents accidental jumps, but does not run a synthetic gesture or private API to pull the Dock back if it has already moved.
 - **CPU overhead during continuous movement**: In short 15-second probe runs during continuous pointer motion, the active `CGEventTap` averaged about **1.8–2.1% of one CPU core** (vs. 0.015–0.020% without a tap). See [docs/performance.md](docs/performance.md#short-comparison-during-continuous-motion).
 - **Requires Accessibility permission** for the specific built `.app`.
-- **Tap timeout**: If macOS disables the tap due to timeout or user input, Dock Lock suspends to `event tap unavailable` and releases the tap.
+- **Tap timeout**: If macOS disables the tap due to timeout or user input, Dock Lock attempts one recovery; if recovery fails, it suspends to `event tap unavailable` and releases the tap.
 
 ## Settings reference
 
@@ -247,11 +251,11 @@ Open **Settings…** (`⌘,`) from the menu bar.
 
 ### Retry after full wake with the lid closed
 
-1. **What it does**: Sends another forced-sleep request if macOS experiences a **full wake** while the lid remains closed and an external display is awake.
-2. **When it is useful**: When Bluetooth/USB peripherals or system events wake a closed MacBook connected to an external monitor in `Force sleep` mode.
+1. **What it does**: Schedules a deferred forced-sleep retry if macOS experiences a **full wake** while the lid remains closed.
+2. **When it is useful**: When Bluetooth/USB peripherals or system events wake a closed MacBook in `Force sleep` mode, without falling into rapid sleep/wake loops.
 3. **How to use it**: Check **Retry after full wake with the lid closed** in Settings. (Off by default.)
-4. **Expected behavior**: Fires only when all guards pass: retry enabled, not paused, effective lid policy is `Force sleep`, lid is closed, a previous lid-triggered sleep request was accepted, an external display is awake, and no sleep timer is already pending. Retries are rate-limited to **3 per 60 seconds**; extra wakes log `sleep_retry_skipped (rate_limit)`.
-5. **Limitations**: Experimental. Does not act on `DarkWake` (background wakes). Continuous input (e.g., repeatedly moving a mouse) can wake the Mac again immediately after a retry. Final sleep behavior is always controlled by macOS.
+4. **Expected behavior**: Uses an event-driven one-shot **10-minute deferred timer** (minimum 10-minute interval) with up to **5 attempts** per continuous lid-closed period, resetting only when the lid is actually opened. Before firing, it rechecks that retry is enabled, the app is not paused, the effective lid policy is `Force sleep`, the lid is still closed, and the Mac is awake. Any pending retry is cancelled on lid open, system sleep, policy change, disable, pause, or app stop. No Caffeine assertions are held while waiting.
+5. **Limitations**: Experimental. Does not act on `DarkWake` (background wakes) or the `Desktop` profile. Continuous BLE HID input (such as an external mouse) can wake the Mac again before the next 10-minute retry; once 5 attempts are reached, retries stop until the lid is opened. Final sleep behavior is always controlled by macOS.
 
 ### Launch at login
 
@@ -279,8 +283,8 @@ Open **Settings…** (`⌘,`) from the menu bar.
 
 ### Pause / Resume (main menu)
 
-- **Pause** suspends automatic management: cancels any pending sleep timer, clears manual Caffeine, releases power assertions, suspends Dock Lock, and switches the menu bar icon to `pause.circle`.
-- **Resume** restores the icon, re-applies the active profile's Caffeine rules (if allowed), and re-evaluates Dock Lock.
+- **Pause** suspends automatic management: cancels any pending sleep or retry timer, clears manual Caffeine, releases power assertions, and suspends Dock Lock.
+- **Resume** re-applies the active profile's Caffeine rules (if allowed) and re-evaluates Dock Lock.
 
 ## Reports and event interpretation
 

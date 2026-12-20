@@ -14,7 +14,7 @@ enum Profile: String, CaseIterable, Codable {
     var lidPolicy: LidPolicy { self == .desktop ? .desktop : .sleep }
     var symbol: String {
         switch self {
-        case .normal: "laptopcomputer"
+        case .normal: "display"
         case .work: "sun.max"
         case .desktop: "display"
         case .background: "bolt"

@@ -1,4 +1,5 @@
 import AppKit
+import Darwin
 import ServiceManagement
 
 @MainActor
@@ -12,6 +13,9 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var reportWindow: NSWindow?
     private var reportTask: Task<Void, Never>?
     private let verify: Bool
+    private let brand = Bundle.main.url(forResource: "MenuMark", withExtension: "pdf").flatMap(NSImage.init(contentsOf:))
+    private var menuIcon: NSImage?
+    private var dockMeasurementSignals: [any DispatchSourceSignal] = []
 
     init(controller: Controller, verify: Bool) {
         self.controller = controller
@@ -28,6 +32,12 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item.menu = menu
         controller.changed = { [weak self] in self?.refreshIcon() }
         controller.start()
+        if !verify {
+            dockMeasurementSignals = [
+                observeDockMeasurementSignal(SIGUSR1, action: controller.startDockMeasurement),
+                observeDockMeasurementSignal(SIGUSR2, action: controller.stopDockMeasurement)
+            ]
+        }
         refreshIcon()
         print("READY menu_bar=\(item.button != nil) profile=\(controller.preferences.profile.rawValue)")
         fflush(stdout)
@@ -35,21 +45,41 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        for signal in dockMeasurementSignals { signal.cancel() }
         menuTimer?.invalidate()
         reportTask?.cancel()
         controller.stop()
         if let item { NSStatusBar.system.removeStatusItem(item) }
     }
 
+    private func observeDockMeasurementSignal(_ number: Int32, action: @escaping @MainActor () -> Void)
+        -> any DispatchSourceSignal {
+        signal(number, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: number, queue: .main)
+        source.setEventHandler { MainActor.assumeIsolated { action() } }
+        source.resume()
+        return source
+    }
+
     private func refreshIcon() {
         guard let button = item?.button else { return }
         let preferences = controller.preferences
-        let symbol = preferences.paused ? "pause.circle" : preferences.profile.symbol
-        let icon = NSImage(systemSymbolName: symbol, accessibilityDescription: "MacDeskKit")
-        icon?.isTemplate = true
+        let icon = menuIcon ?? Self.menuBarImage(brand: brand)
+        menuIcon = icon
         button.image = icon
         button.title = icon == nil ? "MDK" : ""
         button.toolTip = "MacDeskKit · \(preferences.profile.rawValue)"
+    }
+
+    static func menuBarImage(brand: NSImage?) -> NSImage? {
+        guard let brand else { return nil }
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            brand.draw(in: NSRect(x: 0, y: 0, width: 18, height: 18))
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "MacDeskKit"
+        return image
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -57,7 +87,10 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuWillOpen(_ menu: NSMenu) {
-        if controller.dock.state == .permission { controller.refreshDock() }
+        if controller.preferences.dockEnabled {
+            controller.refreshDock()
+            buildMenu()
+        }
         if controller.expiry != nil {
             let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.updateCountdown() }
@@ -130,6 +163,15 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if prefs.dockEnabled {
             command(t("Выключить Dock Lock", "Turn off Dock Lock")) { [weak self] in self?.controller.setDockEnabled(false) }
         }
+        if controller.dock.measurement != nil {
+            command(t("Остановить замер Dock Lock", "Stop Dock Lock measurement")) { [weak self] in
+                self?.controller.stopDockMeasurement()
+            }
+        } else if controller.dock.state == .active {
+            command(t("Начать замер Dock Lock", "Start Dock Lock measurement")) { [weak self] in
+                self?.controller.startDockMeasurement()
+            }
+        }
         if let result = controller.lastSleepResult { label(result, in: menu) }
         if let issue = controller.lastIssue {
             let entry = label(t("Последняя ошибка", "Last error"), in: menu)
@@ -157,10 +199,10 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func dockStatus() -> String {
         switch controller.dock.state {
         case .off: t("выключен", "off")
-        case .waiting: t("ожидает два дисплея", "waiting for two displays")
+        case .waiting: t("ожидает подходящую конфигурацию", "waiting for a supported display setup")
         case .permission: t("нужно разрешение", "permission required")
         case .unavailable: t("перехват недоступен", "event tap unavailable")
-        case .active: t("включён", "on")
+        case .active: t("перехват активен", "event tap active")
         }
     }
 

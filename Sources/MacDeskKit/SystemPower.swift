@@ -1,4 +1,3 @@
-import CoreGraphics
 import Foundation
 import IOKit
 import IOKit.ps
@@ -45,13 +44,6 @@ final class SystemPower {
         guard let information = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
               let source = IOPSGetProvidingPowerSourceType(information)?.takeUnretainedValue() else { return false }
         return source as String == kIOPSBatteryPowerValue
-    }
-
-    var hasAwakeExternalDisplay: Bool {
-        var ids = [CGDirectDisplayID](repeating: 0, count: 32)
-        var count: UInt32 = 0
-        guard CGGetActiveDisplayList(UInt32(ids.count), &ids, &count) == .success else { return false }
-        return ids.prefix(Int(count)).contains { CGDisplayIsBuiltin($0) == 0 && CGDisplayIsAsleep($0) == 0 }
     }
 
     var assertionIDs: [IOPMAssertionID] { [systemAssertion, displayAssertion].filter { $0 != 0 } }

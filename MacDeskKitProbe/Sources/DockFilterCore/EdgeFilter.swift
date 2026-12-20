@@ -1,23 +1,52 @@
 import CoreGraphics
 
 public struct EdgeFilter {
-    let externalDisplays: [CGRect]
-    let displays: [CGRect]
-
-    public init(externalDisplays: [CGRect], displays: [CGRect]) {
-        self.externalDisplays = externalDisplays
-        self.displays = displays
+    private struct Edge {
+        let bottom: CGFloat
+        let exposed: [Range<CGFloat>]
     }
 
-    public func blocks(point: CGPoint, previous: CGPoint?, deltaX: Int64, deltaY: Int64) -> Bool {
-        guard point == previous, deltaX == 0, deltaY > 0 else { return false }
+    private static let cornerMargin: CGFloat = 2
+    private static let inset: CGFloat = 1
+    private let edges: [Edge]
 
-        for display in externalDisplays where display.contains(point) && point.y >= display.maxY - 1 {
-            // Preserve a small approach area for both bottom hot corners.
-            guard point.x >= display.minX + 12, point.x < display.maxX - 12 else { return false }
-            let below = CGPoint(x: point.x, y: display.maxY)
-            return !displays.contains { $0.contains(below) }
+    public var hasProtectedEdges: Bool { !edges.isEmpty }
+
+    public init(externalDisplays: [CGRect], displays: [CGRect]) {
+        edges = externalDisplays.compactMap { display in
+            let left = display.minX + Self.cornerMargin
+            let right = display.maxX - Self.cornerMargin
+            let bottom = display.maxY
+            guard left < right, display.height >= 2 * Self.inset else { return nil }
+
+            // Quartz rectangles use a common coordinate space, including on scaled displays.
+            let shared = displays.filter {
+                $0.minY <= bottom && bottom < $0.maxY && $0.minX < right && left < $0.maxX
+            }.sorted { $0.minX < $1.minX }
+
+            var exposed: [Range<CGFloat>] = []
+            var start = left
+            for neighbor in shared {
+                if start < neighbor.minX { exposed.append(start..<neighbor.minX) }
+                start = max(start, neighbor.maxX)
+            }
+            if start < right { exposed.append(start..<right) }
+            return exposed.isEmpty ? nil : Edge(bottom: bottom, exposed: exposed)
         }
-        return false
+    }
+
+    public func correctedLocation(_ point: CGPoint) -> CGPoint? {
+        for edge in edges where point.y >= edge.bottom - Self.inset && point.y < edge.bottom {
+            if edge.exposed.contains(where: { $0.contains(point.x) }) {
+                // Inset one unit from the last row, including when the pointer slides along it.
+                return CGPoint(x: point.x, y: edge.bottom - 2 * Self.inset)
+            }
+        }
+        return nil
+    }
+
+    // The historical Probe still measures dropping repeated downward input.
+    public func blocks(point: CGPoint, previous: CGPoint?, deltaX: Int64, deltaY: Int64) -> Bool {
+        point == previous && deltaX == 0 && deltaY > 0 && correctedLocation(point) != nil
     }
 }

@@ -7,6 +7,7 @@ let package = Package(
     products: [
         .executable(name: "lid-probe", targets: ["LidProbe"]),
         .executable(name: "dock-probe", targets: ["DockProbe"]),
+        .executable(name: "bt-probe", targets: ["BluetoothProbe"]),
         .library(name: "PowerMessages", targets: ["PowerMessages"]),
         .library(name: "DockFilterCore", targets: ["DockFilterCore"])
     ],
@@ -15,6 +16,7 @@ let package = Package(
         .executableTarget(name: "LidProbe", dependencies: ["PowerMessages"]),
         .target(name: "DockFilterCore"),
         .executableTarget(name: "DockProbe", dependencies: ["PowerMessages", "DockFilterCore"]),
+        .executableTarget(name: "BluetoothProbe"),
         .testTarget(name: "DockProbeTests", dependencies: ["DockFilterCore"])
     ]
 )

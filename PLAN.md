@@ -37,6 +37,17 @@ If built-in Dock controls are insufficient, run a separate `CGEventTap` experime
 
 The owner later approved a combined local preview for daily testing, including experimental Dock Lock. That build provides test coverage for several stages. Each stage's acceptance criteria still apply. [Decision 017](DECISIONS.md).
 
+## Resume point
+
+- **Completed in the current iteration:**
+  - Closed Bluetooth research and implemented deferred `retryOnWake` (10-minute interval, max 5 attempts per continuous lid-closed period, reset on lid open; [Decision 022](DECISIONS.md), [Decision 023](DECISIONS.md)).
+  - Isolated Dock Lock corner-margin bypass and reduced `cornerMargin` from `12` to `2` pt ([Decision 024](DECISIONS.md)); Dock Lock is now in daily-use testing with the temporary manual diagnostic tool retained.
+  - Simplified the menu bar to the monochrome apple-and-gear mark (keeping the current profile inside the menu), kept the color app icon, fixed Spotlight icon refresh in `Scripts/build-app.sh`, and added the color app emblem to `README.md` and `README.ru.md`.
+- **Remaining agreed work order (each step pending owner approval):**
+  1. Remove the temporary manual Dock Lock diagnostic tool once daily-use testing is complete.
+  2. Update README screenshots after visual confirmation.
+  3. Prepare a public DMG release.
+
 ## Energy measurement method
 
 - Compare the system without the app, a minimal icon build, and a minimal build with lazy UI. After adding each background module, compare both builds and test the feature on and off. Investigate results above the requirements threshold before moving to the next background module.

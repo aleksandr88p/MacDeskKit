@@ -1,15 +1,116 @@
 import AppKit
 
+struct SleepRetryState {
+    static let retryDelay: TimeInterval = 600
+    static let minimumInterval: TimeInterval = 600
+    static let maxAttempts = 5
+
+    enum ScheduleDecision: Equatable {
+        case ignored
+        case alreadyPending
+        case schedule(attempt: Int, maxAttempts: Int, delay: TimeInterval)
+        case stopped(reason: String, attempts: Int, maxAttempts: Int)
+    }
+
+    enum FireDecision: Equatable {
+        case none
+        case execute(attempt: Int, maxAttempts: Int)
+        case cancelled(attempt: Int, maxAttempts: Int, reason: String)
+    }
+
+    struct CancelEvent: Equatable {
+        let attempt: Int
+        let maxAttempts: Int
+        let reason: String
+    }
+
+    private(set) var completedAttempts = 0
+    private(set) var pendingAttempt: Int?
+    private(set) var lastAttemptAt: TimeInterval?
+
+    mutating func scheduleAfterFullWake(now: TimeInterval, eligible: Bool) -> ScheduleDecision {
+        guard eligible else { return .ignored }
+        guard pendingAttempt == nil else { return .alreadyPending }
+        guard completedAttempts < Self.maxAttempts else {
+            return .stopped(reason: "max_attempts_reached", attempts: completedAttempts, maxAttempts: Self.maxAttempts)
+        }
+        let elapsedSinceLast = lastAttemptAt.map { max(0, now - $0) }
+        let remainingMinimum = elapsedSinceLast.map { max(0, Self.minimumInterval - $0) } ?? 0
+        let delay = max(Self.retryDelay, remainingMinimum)
+        let attempt = completedAttempts + 1
+        pendingAttempt = attempt
+        return .schedule(attempt: attempt, maxAttempts: Self.maxAttempts, delay: delay)
+    }
+
+    mutating func firePending(now: TimeInterval, eligible: Bool, cancelReason: String) -> FireDecision {
+        guard let attempt = pendingAttempt else { return .none }
+        pendingAttempt = nil
+        guard eligible else {
+            return .cancelled(attempt: attempt, maxAttempts: Self.maxAttempts, reason: cancelReason)
+        }
+        completedAttempts = attempt
+        lastAttemptAt = now
+        return .execute(attempt: attempt, maxAttempts: Self.maxAttempts)
+    }
+
+    mutating func cancelPending(reason: String) -> CancelEvent? {
+        guard let attempt = pendingAttempt else { return nil }
+        pendingAttempt = nil
+        return CancelEvent(attempt: attempt, maxAttempts: Self.maxAttempts, reason: reason)
+    }
+
+    mutating func resetForLidOpen() -> CancelEvent? {
+        let cancelled = cancelPending(reason: "lid_opened")
+        completedAttempts = 0
+        lastAttemptAt = nil
+        return cancelled
+    }
+}
+
+@MainActor
+protocol OneShotTimerHandle: AnyObject {
+    func invalidate()
+}
+
+@MainActor
+private final class RunLoopOneShotTimer: OneShotTimerHandle {
+    private var timer: Timer?
+
+    init(delay: TimeInterval, action: @escaping @MainActor () -> Void) {
+        let timer = Timer(timeInterval: delay, repeats: false) { _ in
+            MainActor.assumeIsolated { action() }
+        }
+        self.timer = timer
+        RunLoop.main.add(timer, forMode: .common)
+    }
+
+    func invalidate() {
+        timer?.invalidate()
+        timer = nil
+    }
+}
+
 @MainActor
 final class Controller {
+    private enum SleepReason: String {
+        case manual
+        case lidClosed = "lid_closed"
+        case fullWake = "full_wake_lid_closed"
+    }
+
     let power = SystemPower()
     let dock = DockLock()
     let journal: Journal
     private let defaults: UserDefaults
+    private let nowProvider: () -> TimeInterval
+    private let timerFactory: (TimeInterval, @escaping @MainActor () -> Void) -> OneShotTimerHandle
+    private var sleepExecutor: (() throws -> Void)?
+    private var lidStateProvider: (() -> Bool?)?
     private(set) var preferences: Preferences
     private(set) var caffeine: CaffeineMode?
     private(set) var expiry: Date?
     private(set) var lidClosed: Bool?
+    private(set) var systemAwake = true
     private(set) var lastIssue: String?
     private(set) var lastSleepResult: String?
     var changed: (() -> Void)?
@@ -17,17 +118,30 @@ final class Controller {
     private var manualCaffeine: CaffeineMode?
     private var autoCaffeineSuppressed = false
     private var suspendedForSleep = false
-    private var acceptedLidSleep = false
     private var seenBattery = false
     private var expiryTimer: Timer?
-    private var sleepTimer: Timer?
+    private var sleepTimer: OneShotTimerHandle?
+    private var pendingSleepReason: SleepReason?
     private var refreshTask: DispatchWorkItem?
-    private var repeatTimes: [ContinuousClock.Instant] = []
+    private(set) var retryState = SleepRetryState()
     private var displayObserver: NSObjectProtocol?
     private var started = false
 
-    init(defaults: UserDefaults = .standard, journalFile: URL = Journal.appFile) {
+    init(
+        defaults: UserDefaults = .standard,
+        journalFile: URL = Journal.appFile,
+        nowProvider: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+        timerFactory: @escaping (TimeInterval, @escaping @MainActor () -> Void) -> OneShotTimerHandle = { delay, action in
+            RunLoopOneShotTimer(delay: delay, action: action)
+        },
+        sleepExecutor: (() throws -> Void)? = nil,
+        lidStateProvider: (() -> Bool?)? = nil
+    ) {
         self.defaults = defaults
+        self.nowProvider = nowProvider
+        self.timerFactory = timerFactory
+        self.sleepExecutor = sleepExecutor
+        self.lidStateProvider = lidStateProvider
         preferences = Preferences.load(from: defaults)
         journal = Journal(file: journalFile)
     }
@@ -37,17 +151,16 @@ final class Controller {
     func start() {
         guard !started else { return }
         started = true
-        power.onLid = { [weak self] in self?.lidChanged($0) }
+        power.onLid = { [weak self] in self?.handleLidChanged($0) }
         power.onBattery = { [weak self] in self?.powerChanged() }
-        power.onWake = { [weak self] in self?.woke() }
-        power.onWillSleep = { [weak self] in
-            // A scheduled retry is unnecessary when macOS has already entered its sleep sequence.
-            self?.cancelSleep()
-            self?.dock.suspend(.waiting)
-        }
+        power.onWake = { [weak self] in self?.handleWake() }
+        power.onWillSleep = { [weak self] in self?.handleWillSleep() }
         dock.onState = { [weak self] state, count in
             self?.record("dock_state", "\(state.rawValue), blocked_in_session=\(count)")
             self?.changed?()
+        }
+        dock.onTapRecovery = { [weak self] reason, recovered in
+            self?.record("dock_tap_recovery", "reason=\(reason), recovered=\(recovered)")
         }
         let failures = power.start()
         lidClosed = power.lidClosed
@@ -67,13 +180,17 @@ final class Controller {
     }
 
     func stop() {
-        guard started else { return }
+        guard started else {
+            cancelSleep(reason: "app_stop")
+            return
+        }
         started = false
         if let displayObserver { NotificationCenter.default.removeObserver(displayObserver) }
         displayObserver = nil
         refreshTask?.cancel()
         refreshTask = nil
-        cancelSleep()
+        stopDockMeasurement()
+        cancelSleep(reason: "app_stop")
         clearManualCaffeine()
         dock.suspend()
         power.stop()
@@ -90,10 +207,14 @@ final class Controller {
             suspendedForSleep = false
             record("profile", preferences.profile.rawValue)
         }
-        if preferences.effectiveLidPolicy != previous.effectiveLidPolicy ||
-            preferences.sleepDelay != previous.sleepDelay || preferences.paused != previous.paused {
-            cancelSleep()
-            acceptedLidSleep = false
+        if preferences.effectiveLidPolicy != previous.effectiveLidPolicy {
+            cancelSleep(reason: "policy_changed")
+        } else if preferences.paused, !previous.paused {
+            cancelSleep(reason: "paused")
+        } else if !preferences.retryOnWake, previous.retryOnWake, pendingSleepReason == .fullWake {
+            cancelSleep(reason: "retry_disabled")
+        } else if preferences.sleepDelay != previous.sleepDelay, pendingSleepReason == .lidClosed {
+            cancelSleep(reason: "delay_changed")
         }
         if preferences.paused, !previous.paused {
             clearManualCaffeine()
@@ -119,6 +240,20 @@ final class Controller {
             enabled: preferences.dockEnabled && !preferences.paused,
             lidClosed: lidClosed, prompt: prompt
         )
+    }
+
+    func startDockMeasurement() {
+        if let detail = dock.startMeasurement() {
+            record("dock_measurement_start", detail)
+        } else if dock.measurement == nil {
+            record("dock_measurement_unavailable", "tap=\(dock.state.rawValue)")
+        }
+    }
+
+    func stopDockMeasurement() {
+        guard let (detail, samples) = dock.stopMeasurement() else { return }
+        record("dock_measurement_stop", detail)
+        if !samples.isEmpty { record("dock_measurement_samples", samples) }
     }
 
     func startCaffeine(_ mode: CaffeineMode, minutes: Int?) {
@@ -151,8 +286,8 @@ final class Controller {
     }
 
     func sleepNow() {
-        cancelSleep()
-        requestSleep(reason: "manual", requireClosed: false)
+        cancelSleep(reason: "manual_sleep")
+        requestSleep(reason: .manual)
     }
 
     private func clearManualCaffeine() {
@@ -192,7 +327,7 @@ final class Controller {
         changed?()
     }
 
-    private func lidChanged(_ closed: Bool) {
+    func handleLidChanged(_ closed: Bool) {
         guard lidClosed != closed else { return }
         lidClosed = closed
         record("lid", lidStatus)
@@ -200,15 +335,26 @@ final class Controller {
             if preferences.profile != .desktop { clearManualCaffeine() }
             if !preferences.paused, preferences.effectiveLidPolicy == .sleep {
                 suspendedForSleep = true
-                scheduleSleep(reason: "lid_closed")
+                scheduleLidClosedSleep()
             }
         } else {
-            cancelSleep()
+            let cancelledRetry = retryState.resetForLidOpen()
+            cancelSleep(reason: "lid_opened", alreadyCancelledRetry: cancelledRetry)
             suspendedForSleep = false
-            acceptedLidSleep = false
         }
         applyCaffeine()
         refreshDockAfterTopologyChange()
+    }
+
+    func handleWillSleep() {
+        systemAwake = false
+        // A scheduled retry is unnecessary when macOS has already entered its sleep sequence.
+        cancelSleep(reason: "system_sleep")
+        dock.suspend(.waiting)
+    }
+
+    private var currentLidClosed: Bool? {
+        lidStateProvider?() ?? power.lidClosed
     }
 
     private var lidStatus: String {
@@ -224,23 +370,30 @@ final class Controller {
         applyCaffeine()
     }
 
-    private func woke() {
-        let observedLid = power.lidClosed
-        if let observedLid, lidClosed != observedLid { lidChanged(observedLid) }
+    func handleWake() {
+        systemAwake = true
+        let observedLid = currentLidClosed
+        if let observedLid, lidClosed != observedLid { handleLidChanged(observedLid) }
         record("full_wake_callback", "lid=\(lidStatus)")
         suspendedForSleep = false
         checkExpiry()
         refreshDockAfterTopologyChange()
-        guard preferences.retryOnWake, !preferences.paused, preferences.effectiveLidPolicy == .sleep,
-              observedLid == true, acceptedLidSleep, power.hasAwakeExternalDisplay, sleepTimer == nil else { return }
-        let now = ContinuousClock.now
-        repeatTimes.removeAll { $0.duration(to: now) >= .seconds(60) }
-        guard repeatTimes.count < 3 else {
-            record("sleep_retry_skipped", "rate_limit")
+        guard sleepTimer == nil else { return }
+        let eligible = preferences.retryOnWake && !preferences.paused &&
+            preferences.effectiveLidPolicy == .sleep && observedLid == true && systemAwake
+        switch retryState.scheduleAfterFullWake(now: nowProvider(), eligible: eligible) {
+        case .ignored, .alreadyPending:
             return
+        case let .stopped(reason, attempts, maxAttempts):
+            record("sleep_retry_stopped", "reason=\(reason), attempts=\(attempts)/\(maxAttempts)")
+            return
+        case let .schedule(attempt, maxAttempts, delay):
+            pendingSleepReason = .fullWake
+            sleepTimer = timerFactory(delay) { [weak self] in
+                self?.fireScheduledRetry()
+            }
+            record("sleep_pending", "\(SleepReason.fullWake.rawValue), attempt=\(attempt)/\(maxAttempts), delay_seconds=\(Int(delay.rounded()))")
         }
-        repeatTimes.append(now)
-        scheduleSleep(reason: "full_wake_lid_closed")
     }
 
     private func refreshDockAfterTopologyChange() {
@@ -257,43 +410,84 @@ final class Controller {
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500), execute: task)
     }
 
-    private func cancelSleep() {
+    private func cancelSleep(reason: String, alreadyCancelledRetry: SleepRetryState.CancelEvent? = nil) {
         sleepTimer?.invalidate()
         sleepTimer = nil
-    }
-
-    private func scheduleSleep(reason: String) {
-        guard sleepTimer == nil else { return }
-        if preferences.sleepDelay == 0 { requestSleep(reason: reason, requireClosed: true); return }
-        let timer = Timer(timeInterval: Double(preferences.sleepDelay), repeats: false) { [weak self] _ in
-            MainActor.assumeIsolated {
-                self?.sleepTimer = nil
-                self?.requestSleep(reason: reason, requireClosed: true)
-            }
+        pendingSleepReason = nil
+        if let cancelled = alreadyCancelledRetry ?? retryState.cancelPending(reason: reason) {
+            record("sleep_retry_stopped", "reason=\(cancelled.reason), attempt=\(cancelled.attempt)/\(cancelled.maxAttempts)")
         }
-        sleepTimer = timer
-        RunLoop.main.add(timer, forMode: .common)
-        record("sleep_pending", "\(reason), delay_seconds=\(preferences.sleepDelay)")
     }
 
-    private func requestSleep(reason: String, requireClosed: Bool) {
-        guard !requireClosed || (!preferences.paused && preferences.effectiveLidPolicy == .sleep && power.lidClosed == true) else {
+    private func scheduleLidClosedSleep() {
+        guard sleepTimer == nil else { return }
+        if preferences.sleepDelay == 0 { requestSleep(reason: .lidClosed); return }
+        pendingSleepReason = .lidClosed
+        sleepTimer = timerFactory(Double(preferences.sleepDelay)) { [weak self] in
+            self?.sleepTimer = nil
+            self?.pendingSleepReason = nil
+            self?.requestSleep(reason: .lidClosed)
+        }
+        record("sleep_pending", "\(SleepReason.lidClosed.rawValue), delay_seconds=\(preferences.sleepDelay)")
+    }
+
+    private func fireScheduledRetry() {
+        sleepTimer = nil
+        pendingSleepReason = nil
+        let cancelReason = retryIneligibilityReason()
+        let decision = retryState.firePending(
+            now: nowProvider(),
+            eligible: cancelReason == nil,
+            cancelReason: cancelReason ?? "ineligible"
+        )
+        switch decision {
+        case .none:
+            return
+        case let .cancelled(attempt, maxAttempts, reason):
             suspendedForSleep = false
-            record("sleep_cancelled", reason)
+            record("sleep_retry_stopped", "reason=\(reason), attempt=\(attempt)/\(maxAttempts)")
+            applyCaffeine()
+        case let .execute(attempt, maxAttempts):
+            requestSleep(reason: .fullWake, retryAttempt: (attempt, maxAttempts))
+        }
+    }
+
+    private func retryIneligibilityReason() -> String? {
+        if preferences.paused { return "paused" }
+        if !preferences.retryOnWake { return "retry_disabled" }
+        if preferences.effectiveLidPolicy != .sleep { return "policy_changed" }
+        if currentLidClosed != true { return "lid_opened" }
+        if !systemAwake { return "system_sleep" }
+        return nil
+    }
+
+    private func requestSleep(reason: SleepReason, retryAttempt: (Int, Int)? = nil) {
+        guard reason == .manual || (
+            !preferences.paused && preferences.effectiveLidPolicy == .sleep && currentLidClosed == true &&
+            (reason != .fullWake || (preferences.retryOnWake && systemAwake))
+        ) else {
+            suspendedForSleep = false
+            record("sleep_cancelled", reason.rawValue)
             applyCaffeine()
             return
         }
         suspendedForSleep = true
-        record("sleep_request", reason)
+        if let retryAttempt {
+            record("sleep_request", "\(reason.rawValue), attempt=\(retryAttempt.0)/\(retryAttempt.1)")
+        } else {
+            record("sleep_request", reason.rawValue)
+        }
         do {
-            try power.requestSleep()
+            if let sleepExecutor {
+                try sleepExecutor()
+            } else {
+                try power.requestSleep()
+            }
             caffeine = nil
-            acceptedLidSleep = requireClosed
             lastSleepResult = text("Запрос сна принят macOS", "macOS accepted the sleep request")
             record("sleep_request_result", "accepted")
         } catch {
             suspendedForSleep = false
-            acceptedLidSleep = false
             lastSleepResult = text("Запрос сна отклонён", "Sleep request failed")
             reportIssue(error.localizedDescription)
             applyCaffeine()

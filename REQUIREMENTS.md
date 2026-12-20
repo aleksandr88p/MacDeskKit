@@ -22,7 +22,7 @@ Night is intended to address unwanted wakes. Desktop uses macOS closed-display m
 - Support stopping Caffeine on battery and applying profile rules when the lid closes. Turning off Caffeine or quitting releases the app's assertions. Handle timers that expire during sleep on wake.
 - Lid policies include force sleep, Desktop, macOS default, and unmanaged. Provide **Sleep Now**, an adjustable delay, and error reporting.
 - Before requesting forced sleep, release the app's own assertions. Opening the lid cancels a pending request. Present the request result and confirmed system sleep separately.
-- If sleep retry is enabled, respond to a full wake with the lid closed. Limit retries to three per minute. Include DarkWake in diagnostics. macOS controls the final transition to sleep.
+- If sleep retry is enabled, respond to a full wake with the lid closed. Defer retries by 10 minutes, up to 5 attempts per continuous lid-closed period, resetting on lid open. Include DarkWake in diagnostics. macOS controls the final transition to sleep.
 
 ### Displays and Dock
 
@@ -35,7 +35,7 @@ Night is intended to address unwanted wakes. Desktop uses macOS closed-display m
 
 - Local 10- and 24-hour history shows sleep, full wakes, DarkWake events, sleep duration, available reasons, battery change when known, current assertions, and app actions. Mark unavailable values explicitly. Collect current assertions on demand.
 - Users can copy the sleep report for the selected period as plain text and share it manually. Distinguish sleep requests, confirmed sleep, full wakes, and DarkWake. Show reasons when available from macOS. Reports stay local until the user shares them.
-- Use a custom monochrome menu bar icon with profile indicators. The compact menu provides access to profiles, Caffeine, lid policy, Sleep Now, diagnostics, and settings. Provide pause and quit. Use the menu bar as the app's entry point.
+- Use a custom monochrome menu bar icon, showing the active profile inside the menu. The compact menu provides access to profiles, Caffeine, lid policy, Sleep Now, diagnostics, and settings. Provide pause and quit. Use the menu bar as the app's entry point.
 - Provide a separate settings window, Russian and English interfaces, system light and dark appearance, launch at login, and a settings reset.
 
 ## Non-functional requirements

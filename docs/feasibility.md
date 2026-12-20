@@ -88,6 +88,31 @@ This confirmed sending a retry after a full wake and sending no retry on the obs
 
 [Probe log](sleep-0.3-rewake.log) · [System events](sleep-0.3-rewake-pmset.log)
 
+### Closed-lid Bluetooth/HID isolation (December 20, 2026)
+
+December 20, 2026, MacBook Air M4, macOS 27.2.1 (`26B131`), AC power, external monitor via HDMI, Bluetooth LE mouse Satechi M1, MacDeskKit in Normal profile with `retryOnWake` enabled.
+
+| Interval | Satechi M1 mouse | External monitor | Unwanted full wakes |
+|---|---|---|---:|
+| 07:49–08:08 | Physically off | On | 0 |
+| 08:14–09:44 | Physically off | On | 0 |
+| 09:45–09:58 | On | On | 4 |
+| 09:59–10:30 | On | Off by button, HDMI connected | 4 |
+| 10:30–10:52 | On | On | 17 |
+
+- **Mouse physically off:** 109 minutes total, **0** unwanted full wakes (only normal `rtc/Maintenance` and `wifibt` DarkWakes returning to `Maintenance Sleep`).
+- **Mouse on:** 65 minutes total, **25** unwanted full wakes (plus 14 unwanted full wakes over 10 min 25 s in an earlier run). Turning the monitor off by button did not stop the wakes.
+- **Identified source:** `pmset` wake logs cited `bluetooth-pcie/HID Activity` and `UserActivity Assertion`; current assertions identified Satechi M1 as a Bluetooth LE HID device (`bluetoothd`: `Bluetooth LE HID Activity`; `WindowServer`: `AppleUserHIDEventService product:Satechi M1 Mouse`).
+- **Observed `retryOnWake` limitation (deferred future task):** After hitting the 3-retries-per-minute rate limit (`sleep_retry_skipped · rate_limit`), the MacBook remained in full wake with the lid closed for 745 s (~12.4 min, 09:46:56–09:58:20) and 1,781 s (~29.7 min, 10:01:05–10:30:20) because no subsequent wake callback fired while already awake.
+
+### Public `IOBluetooth` disconnect probe (December 20, 2026)
+
+Added a minimal `bt-probe` executable to [MacDeskKitProbe](../MacDeskKitProbe/Package.swift) using only public `IOBluetooth` APIs (`IOBluetoothDevice.pairedDevices()`, `isConnected()`, `closeConnection()`, and event-driven connect/disconnect notifications with no polling). Built in Release and run in the user session on MacBook Air M4, macOS 27.2.1 (`26B131`).
+
+- **Step 1 (`bt-probe list`):** `IOBluetoothHostController.default()` reported `powerState=1`. `pairedDevices()` returned 7 devices, including `Satechi M1 Mouse` (`c6-3c-34-56-1f-00`, `connected=true`, `paired=true`). Both BLE HID devices (`Satechi M1 Mouse` and `Keychron B6 Pro`) reported `cod=0x000000`, `major=0`, `minor=0`, `service=0`, so `IOBluetooth` class fields cannot automatically identify BLE HID devices.
+- **Steps 2–3 (`bt-probe disconnect c6-3c-34-56-1f-00 --watch-seconds 15`):** `closeConnection()` returned `0` (`kIOReturnSuccess`) in ~1 ms, but `isConnected()` remained `true` immediately after the call, `disconnect_events=0` was recorded over 15 seconds, and `isConnected()` was still `true` at the end of the run.
+- **Early stop:** Per the agreed stop condition, the closed-lid sleep and reconnect steps were skipped because public `IOBluetoothDevice.closeConnection()` did not disconnect the system-managed Bluetooth LE HID mouse. Combined with `IOBluetoothHostController.powerState` being read-only and `CoreBluetooth` `cancelPeripheralConnection(_:)` only affecting app-local references, no public non-root Apple API was found to programmatically disconnect or suppress Bluetooth LE HID wakes before sleep.
+
 ### Status and deferred checks
 
 The owner accepted the 0.3 results as sufficient to move to 0.4. Remaining sleep checks moved to stage 9, where a working build and daily-use reports are available.
