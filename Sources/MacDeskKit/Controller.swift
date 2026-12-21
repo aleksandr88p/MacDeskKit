@@ -99,7 +99,9 @@ final class Controller {
     }
 
     let power = SystemPower()
-    let dock = DockLock()
+    let pointerTap: PointerEventTap
+    let dock: DockLock
+    let cursorPortal: CursorPortal
     let journal: Journal
     private let defaults: UserDefaults
     private let nowProvider: () -> TimeInterval
@@ -137,6 +139,10 @@ final class Controller {
         sleepExecutor: (() throws -> Void)? = nil,
         lidStateProvider: (() -> Bool?)? = nil
     ) {
+        let pointerTap = PointerEventTap()
+        self.pointerTap = pointerTap
+        self.dock = DockLock(makeTap: { [weak pointerTap] in pointerTap?.acquire(for: .dockLock) })
+        self.cursorPortal = CursorPortal(makeTap: { [weak pointerTap] in pointerTap?.acquire(for: .cursorPortal) })
         self.defaults = defaults
         self.nowProvider = nowProvider
         self.timerFactory = timerFactory
@@ -155,12 +161,33 @@ final class Controller {
         power.onBattery = { [weak self] in self?.powerChanged() }
         power.onWake = { [weak self] in self?.handleWake() }
         power.onWillSleep = { [weak self] in self?.handleWillSleep() }
+        pointerTap.onEvent = { [weak self] type, event in
+            guard let self else { return }
+            if self.cursorPortal.handle(type, event: event) {
+                return
+            }
+            if type == .mouseMoved, self.dock.state == .active {
+                self.dock.handle(type, event: event)
+            }
+        }
+        pointerTap.onTapRecovery = { [weak self] reason, recovered in
+            guard let self else { return }
+            self.record("pointer_tap_recovery", "reason=\(reason), recovered=\(recovered)")
+            if !recovered {
+                self.refreshDock()
+                self.refreshCursorPortal()
+            }
+        }
         dock.onState = { [weak self] state, count in
             self?.record("dock_state", "\(state.rawValue), blocked_in_session=\(count)")
             self?.changed?()
         }
         dock.onTapRecovery = { [weak self] reason, recovered in
             self?.record("dock_tap_recovery", "reason=\(reason), recovered=\(recovered)")
+        }
+        cursorPortal.onState = { [weak self] state in
+            self?.record("cursor_portal_state", state.rawValue)
+            self?.changed?()
         }
         let failures = power.start()
         lidClosed = power.lidClosed
@@ -177,6 +204,7 @@ final class Controller {
         if !failures.isEmpty { reportIssue(failures.joined(separator: ", ")) }
         applyCaffeine()
         refreshDock()
+        refreshCursorPortal()
     }
 
     func stop() {
@@ -192,9 +220,10 @@ final class Controller {
         stopDockMeasurement()
         cancelSleep(reason: "app_stop")
         clearManualCaffeine()
+        cursorPortal.suspend()
         dock.suspend()
         power.stop()
-        record("quit", "Dock Lock and Caffeine released")
+        record("quit", "Cursor Portal, Dock Lock, and Caffeine released")
     }
 
     func update(_ change: (inout Preferences) -> Void) {
@@ -224,6 +253,7 @@ final class Controller {
         }
         applyCaffeine()
         refreshDock()
+        refreshCursorPortal()
         changed?()
     }
 
@@ -235,10 +265,25 @@ final class Controller {
         changed?()
     }
 
+    func setCursorPortalEnabled(_ enabled: Bool) {
+        preferences.cursorPortalEnabled = enabled
+        preferences.save(to: defaults)
+        record("cursor_portal_option", enabled ? "on" : "off")
+        refreshCursorPortal(prompt: enabled)
+        changed?()
+    }
+
     func refreshDock(prompt: Bool = false) {
         dock.configure(
             enabled: preferences.dockEnabled && !preferences.paused,
             lidClosed: lidClosed, prompt: prompt
+        )
+    }
+
+    func refreshCursorPortal(prompt: Bool = false) {
+        cursorPortal.configure(
+            enabled: preferences.cursorPortalEnabled && !preferences.paused,
+            prompt: prompt
         )
     }
 
@@ -357,6 +402,7 @@ final class Controller {
         systemAwake = false
         // A scheduled retry is unnecessary when macOS has already entered its sleep sequence.
         cancelSleep(reason: "system_sleep")
+        cursorPortal.suspend(.waiting)
         dock.suspend(.waiting)
     }
 
@@ -407,11 +453,14 @@ final class Controller {
         refreshTask?.cancel()
         refreshTask = nil
         refreshDock()
-        guard lidClosed == false, preferences.dockEnabled, !preferences.paused else { return }
-        // The lid notification can arrive before WindowServer finishes adding the built-in display.
+        refreshCursorPortal()
+        guard !preferences.paused,
+              (preferences.dockEnabled && lidClosed == false) || preferences.cursorPortalEnabled else { return }
+        // The lid or display notification can arrive before WindowServer finishes updating displays.
         let task = DispatchWorkItem { [weak self] in
             self?.refreshTask = nil
             self?.refreshDock()
+            self?.refreshCursorPortal()
         }
         refreshTask = task
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(500), execute: task)

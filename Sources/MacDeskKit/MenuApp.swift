@@ -82,6 +82,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             caffeine: controller.caffeine,
             expiry: controller.expiry,
             dockState: controller.dock.state,
+            cursorPortalState: controller.cursorPortal.state,
             text: t
         )
     }
@@ -107,6 +108,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         caffeine: CaffeineMode?,
         expiry: Date?,
         dockState: DockLock.State,
+        cursorPortalState: CursorPortal.State? = nil,
         text: Text
     ) -> String {
         let header = paused
@@ -134,7 +136,11 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             caffeineLine = text("Caffeine: выключен", "Caffeine: off")
         }
         let dockLine = "Dock Lock: \(dockStatus(dockState, text: text))"
-        return [header, caffeineLine, dockLine].joined(separator: "\n")
+        var lines = [header, caffeineLine, dockLine]
+        if let cursorPortalState {
+            lines.append("Cursor Portal: \(cursorPortalStatus(cursorPortalState, text: text))")
+        }
+        return lines.joined(separator: "\n")
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -142,10 +148,16 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func menuWillOpen(_ menu: NSMenu) {
+        var needsRebuild = false
         if controller.preferences.dockEnabled {
             controller.refreshDock()
-            buildMenu()
+            needsRebuild = true
         }
+        if controller.preferences.cursorPortalEnabled {
+            controller.refreshCursorPortal()
+            needsRebuild = true
+        }
+        if needsRebuild { buildMenu() }
         if controller.expiry != nil {
             let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.updateCountdown() }
@@ -223,6 +235,10 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             guard let self else { return }
             controller.setDockEnabled(!prefs.dockEnabled)
         }
+        command("Cursor Portal · " + cursorPortalStatus(), selected: prefs.cursorPortalEnabled) { [weak self] in
+            guard let self else { return }
+            controller.setCursorPortalEnabled(!prefs.cursorPortalEnabled)
+        }
         if let issue = controller.lastIssue {
             let entry = label(t("Последняя ошибка", "Last error"), in: menu)
             entry.toolTip = issue
@@ -268,6 +284,20 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .permission: text("нужно разрешение", "permission required")
         case .unavailable: text("перехват недоступен", "event tap unavailable")
         case .active: text("перехват активен", "event tap active")
+        }
+    }
+
+    private func cursorPortalStatus() -> String {
+        Self.cursorPortalStatus(controller.cursorPortal.state, text: t)
+    }
+
+    static func cursorPortalStatus(_ state: CursorPortal.State, text: Text) -> String {
+        switch state {
+        case .off: text("выключен", "off")
+        case .waiting: text("ожидает подходящую конфигурацию", "waiting for a supported display setup")
+        case .permission: text("нужно разрешение", "permission required")
+        case .unavailable: text("перехват недоступен", "event tap unavailable")
+        case .active: text("активен", "active")
         }
     }
 
@@ -323,7 +353,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let settingsWindow {
             window = settingsWindow
         } else {
-            window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 470, height: 285),
+            window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 470, height: 315),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.isReleasedWhenClosed = false
             window.center()
@@ -356,12 +386,14 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
                              action: #selector(changeLogin(_:)))
         let dockSetting = checkbox(t("Dock Lock (экспериментальный)", "Dock Lock (experimental)"),
                                    enabled: prefs.dockEnabled, action: #selector(changeDock(_:)))
+        let portalSetting = checkbox(t("Cursor Portal (переход между мониторами)", "Cursor Portal (cross-display cursor)"),
+                                     enabled: prefs.cursorPortalEnabled, action: #selector(changeCursorPortal(_:)))
         let reset = NSButton(title: t("Сбросить настройки…", "Reset settings…"),
                              target: self, action: #selector(resetSettings))
         let stack = NSStackView(views: [
             row(t("Язык", "Language"), language),
             row(t("Задержка сна при закрытии крышки", "Lid sleep delay"), delay),
-            battery, retry, login, dockSetting, reset
+            battery, retry, login, dockSetting, portalSetting, reset
         ])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -476,6 +508,10 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func changeDock(_ sender: NSButton) {
         controller.setDockEnabled(sender.state == .on)
+    }
+
+    @objc private func changeCursorPortal(_ sender: NSButton) {
+        controller.setCursorPortalEnabled(sender.state == .on)
     }
 
     @objc private func changeLogin(_ sender: NSButton) {

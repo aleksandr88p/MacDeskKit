@@ -68,13 +68,14 @@ struct Preferences: Codable {
     var paused = false
     var language = Language.system
     var dockEnabled = false
+    var cursorPortalEnabled = true
     var lastManualCaffeineMode = CaffeineMode.display
     var lastManualCaffeineMinutes: Int? = 60
 
     var effectiveLidPolicy: LidPolicy { lidPolicy == .profile ? profile.lidPolicy : lidPolicy }
 
     enum CodingKeys: String, CodingKey {
-        case profile, lidPolicy, sleepDelay, retryOnWake, stopOnBattery, paused, language, dockEnabled
+        case profile, lidPolicy, sleepDelay, retryOnWake, stopOnBattery, paused, language, dockEnabled, cursorPortalEnabled
         case lastManualCaffeineMode, lastManualCaffeineMinutes
     }
 
@@ -90,6 +91,7 @@ struct Preferences: Codable {
         paused = try container.decodeIfPresent(Bool.self, forKey: .paused) ?? false
         language = try container.decodeIfPresent(Language.self, forKey: .language) ?? .system
         dockEnabled = try container.decodeIfPresent(Bool.self, forKey: .dockEnabled) ?? false
+        cursorPortalEnabled = try container.decodeIfPresent(Bool.self, forKey: .cursorPortalEnabled) ?? true
         lastManualCaffeineMode = try container.decodeIfPresent(CaffeineMode.self, forKey: .lastManualCaffeineMode) ?? .display
         if container.contains(.lastManualCaffeineMinutes) {
             lastManualCaffeineMinutes = try container.decodeIfPresent(Int.self, forKey: .lastManualCaffeineMinutes)
@@ -108,6 +110,7 @@ struct Preferences: Codable {
         try container.encode(paused, forKey: .paused)
         try container.encode(language, forKey: .language)
         try container.encode(dockEnabled, forKey: .dockEnabled)
+        try container.encode(cursorPortalEnabled, forKey: .cursorPortalEnabled)
         try container.encode(lastManualCaffeineMode, forKey: .lastManualCaffeineMode)
         if let lastManualCaffeineMinutes {
             try container.encode(lastManualCaffeineMinutes, forKey: .lastManualCaffeineMinutes)

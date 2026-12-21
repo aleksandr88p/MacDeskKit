@@ -30,6 +30,7 @@ MacDeskKit is a lightweight, single-process macOS menu bar utility for MacBook. 
 - [Caffeine modes and timers](#caffeine-modes-and-timers)
 - [Lid policies and Sleep Now](#lid-policies-and-sleep-now)
 - [Dock Lock (experimental)](#dock-lock-experimental)
+- [Cursor Portal](#cursor-portal)
 - [Settings reference](#settings-reference)
 - [Reports and event interpretation](#reports-and-event-interpretation)
 - [Practical scenarios](#practical-scenarios)
@@ -47,6 +48,7 @@ MacDeskKit is a lightweight, single-process macOS menu bar utility for MacBook. 
 - **Caffeine**: Keep either the **system only** or **display and system** awake for a preset duration, a custom timer, or indefinitely, with optional automatic shutdown on battery power.
 - **Local sleep diagnostics**: On-demand 10-hour and 24-hour plain-text reports combining `pmset -g log` events, MacDeskKit's own action journal, and current power assertions from `pmset -g assertions`.
 - **Experimental Dock Lock**: Opt-in `CGEventTap` filter that blocks repeated downward pointer presses at exposed bottom edges of external monitors so the Dock stays on the built-in display while preserving separate Spaces.
+- **Cursor Portal**: Proportional cross-display cursor movement across the entire opposing boundary between neighboring monitors (`0%→0%` through `100%→100%`) regardless of display sizes, resolutions, or alignment.
 - **Bilingual interface**: Russian and English UI (`System`, `Русский`, `English`).
 
 ## System requirements
@@ -85,7 +87,7 @@ What the script does:
 | Profiles, Caffeine, lid control, Sleep Now, Pause, Settings | None | Uses standard user-session IOKit APIs (`IOPMAssertionCreateWithName`, `IOPMSleepSystem`, `IORegisterForSystemPower`). |
 | Local reports | None | Reads `/usr/bin/pmset -g log` and `/usr/bin/pmset -g assertions` on demand as the current user. |
 | Launch at login | macOS Login Items approval (if requested) | Uses `SMAppService.mainApp`. If status is `requiresApproval`, MacDeskKit opens System Settings → Login Items. |
-| Dock Lock (experimental) | Accessibility (`AXIsProcessTrusted`) | Required to create an active `CGEventTap` for mouse movement filtering. Grant access in **System Settings → Privacy & Security → Accessibility** for the exact `MacDeskKit.app` you are running. |
+| Dock Lock & Cursor Portal | Accessibility (`AXIsProcessTrusted`) | Required to create the shared active `CGEventTap` for pointer handling. Grant access in **System Settings → Privacy & Security → Accessibility** for the exact `MacDeskKit.app` you are running. |
 
 > Because the preview uses ad-hoc code signing, macOS ties the Accessibility permission to that specific build. If you rebuild or move the app, you may need to re-enable it in System Settings.
 
@@ -102,8 +104,8 @@ The menu bar icon changes to match the active profile (or `pause.circle` when pa
 | *Caffeine status line* | Disabled status row showing either `Caffeine off` or `<Mode> · H:MM:SS` / `<Mode> · until turned off`. Updates once per second only while the menu is open. |
 | **Lid: `<effective policy>`** | Displays the currently active lid-close policy after applying profile rules or overrides. Opens the submenu to choose `Use profile`, `Force sleep`, `Desktop`, `macOS default`, or `Unmanaged`. |
 | **Sleep Now** | Cancels any pending lid-sleep timer, releases MacDeskKit's power assertions, and immediately calls `IOPMSleepSystem` (even with the lid open). |
-| **Dock Lock · `<status>`** | Shows the current state (`off`, `waiting for two displays`, `permission required`, `event tap unavailable`, `on`) and toggles the feature. When permission is required, clicking it requests the Accessibility prompt. |
-| **Turn off Dock Lock** | Shown only when Dock Lock is enabled; turns it off immediately and releases the event tap. |
+| **Dock Lock · `<status>`** | Shows the current state (`off`, `waiting for a supported display setup`, `permission required`, `event tap unavailable`, `event tap active`) and toggles Dock Lock with a checkmark. When permission is required, clicking it requests the Accessibility prompt. |
+| **Cursor Portal · `<status>`** | Shows the current state (`off`, `waiting for a supported display setup`, `permission required`, `event tap unavailable`, `active`) and toggles Cursor Portal globally with a checkmark (enabled by default, independent of profiles and Dock Lock). |
 | *Last sleep result* | Shown after a sleep request is made (e.g., `macOS accepted the sleep request` or `Sleep request failed`). |
 | *Last error* | Shown if an error occurred; hovering reveals the technical message in a tooltip. |
 | **Reports** | Submenu to open the 10-hour or 24-hour report window, or immediately generate and copy the 24-hour report to the clipboard. |
@@ -215,6 +217,14 @@ Holding the **Option** (`⌥`) key temporarily bypasses the Dock Lock filter (`m
 - **CPU overhead during continuous movement**: In short 15-second probe runs during continuous pointer motion, the active `CGEventTap` averaged about **1.8–2.1% of one CPU core** (vs. 0.015–0.020% without a tap). See [docs/performance.md](docs/performance.md#short-comparison-during-continuous-motion).
 - **Requires Accessibility permission** for the specific built `.app`.
 - **Tap timeout**: If macOS disables the tap due to timeout or user input, Dock Lock attempts one recovery; if recovery fails, it suspends to `event tap unavailable` and releases the tap.
+
+## Cursor Portal
+
+When neighboring monitors have different widths, heights, or offsets (for example, a wider external display above a MacBook), macOS normally only allows the cursor to cross where their edges overlap and blocks it along the overhanging edges. **Cursor Portal** enables smooth proportional transitions across the entire opposing boundary (`0% → 0%`, `25% → 25%`, `50% → 50%`, `75% → 75%`, `100% → 100%`) in both directions, including across the overlapping section.
+
+- **Automatic topology**: Works for top/bottom and left/right arrangements regardless of resolution, scaling, or orientation, and refreshes automatically when displays change. Stays inactive on a single display and falls back to native macOS behavior on ambiguous multi-display edges.
+- **Natural feel**: Triggers only when moving past the boundary (not on hovering), preserves window and file dragging and hot corners (`4`-pt corner margin), and uses a shared session `CGEventTap` with a zero-suppression `CGEventSource` so transitions happen without a pause.
+- **Global & independent**: Enabled by default, persisted across restarts, unaffected by profile switching, and independent of **Dock Lock** across all four on/off combinations.
 
 ## Settings reference
 
