@@ -262,6 +262,9 @@ final class Controller {
             reportIssue(text("Caffeine отключён текущими условиями.", "Caffeine is disabled by the current policy."))
             return
         }
+        preferences.lastManualCaffeineMode = mode
+        preferences.lastManualCaffeineMinutes = minutes
+        preferences.save(to: defaults)
         clearManualCaffeine()
         autoCaffeineSuppressed = false
         suspendedForSleep = false
@@ -276,6 +279,10 @@ final class Controller {
         }
         record("caffeine_start", "\(mode.rawValue), minutes=\(minutes.map(String.init) ?? "unlimited")")
         applyCaffeine()
+    }
+
+    func startLastManualCaffeine() {
+        startCaffeine(preferences.lastManualCaffeineMode, minutes: preferences.lastManualCaffeineMinutes)
     }
 
     func stopCaffeine() {
@@ -505,15 +512,18 @@ final class Controller {
         do { try journal.record(kind, detail) } catch { lastIssue = error.localizedDescription }
     }
 
-    func reportInput(hours: Int) -> (events: [AppEvent], issue: String?) {
+    func reportInput(hours: Int) -> (events: [AppEvent], initialLidClosedAt: Date?, issue: String?) {
         let end = Date()
         var records: [AppEvent]
+        let initialLidClosedAt: Date?
         do {
-            records = try journal.records(since: end.addingTimeInterval(-Double(hours) * 3600))
+            let loaded = try journal.recordsWithLidContext(since: end.addingTimeInterval(-Double(hours) * 3600))
+            records = loaded.events
+            initialLidClosedAt = loaded.initialLidClosedAt
         } catch {
-            return ([], error.localizedDescription)
+            return ([], nil, error.localizedDescription)
         }
         records.append(AppEvent(date: end, kind: "dock_runtime", detail: "\(dock.state.rawValue), blocked_in_session=\(dock.blocked)"))
-        return (records, nil)
+        return (records, initialLidClosedAt, nil)
     }
 }

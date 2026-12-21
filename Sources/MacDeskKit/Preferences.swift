@@ -68,13 +68,61 @@ struct Preferences: Codable {
     var paused = false
     var language = Language.system
     var dockEnabled = false
+    var lastManualCaffeineMode = CaffeineMode.display
+    var lastManualCaffeineMinutes: Int? = 60
 
     var effectiveLidPolicy: LidPolicy { lidPolicy == .profile ? profile.lidPolicy : lidPolicy }
+
+    enum CodingKeys: String, CodingKey {
+        case profile, lidPolicy, sleepDelay, retryOnWake, stopOnBattery, paused, language, dockEnabled
+        case lastManualCaffeineMode, lastManualCaffeineMinutes
+    }
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        profile = try container.decodeIfPresent(Profile.self, forKey: .profile) ?? .normal
+        lidPolicy = try container.decodeIfPresent(LidPolicy.self, forKey: .lidPolicy) ?? .profile
+        sleepDelay = try container.decodeIfPresent(Int.self, forKey: .sleepDelay) ?? 1
+        retryOnWake = try container.decodeIfPresent(Bool.self, forKey: .retryOnWake) ?? false
+        stopOnBattery = try container.decodeIfPresent(Bool.self, forKey: .stopOnBattery) ?? false
+        paused = try container.decodeIfPresent(Bool.self, forKey: .paused) ?? false
+        language = try container.decodeIfPresent(Language.self, forKey: .language) ?? .system
+        dockEnabled = try container.decodeIfPresent(Bool.self, forKey: .dockEnabled) ?? false
+        lastManualCaffeineMode = try container.decodeIfPresent(CaffeineMode.self, forKey: .lastManualCaffeineMode) ?? .display
+        if container.contains(.lastManualCaffeineMinutes) {
+            lastManualCaffeineMinutes = try container.decodeIfPresent(Int.self, forKey: .lastManualCaffeineMinutes)
+        } else {
+            lastManualCaffeineMinutes = 60
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(profile, forKey: .profile)
+        try container.encode(lidPolicy, forKey: .lidPolicy)
+        try container.encode(sleepDelay, forKey: .sleepDelay)
+        try container.encode(retryOnWake, forKey: .retryOnWake)
+        try container.encode(stopOnBattery, forKey: .stopOnBattery)
+        try container.encode(paused, forKey: .paused)
+        try container.encode(language, forKey: .language)
+        try container.encode(dockEnabled, forKey: .dockEnabled)
+        try container.encode(lastManualCaffeineMode, forKey: .lastManualCaffeineMode)
+        if let lastManualCaffeineMinutes {
+            try container.encode(lastManualCaffeineMinutes, forKey: .lastManualCaffeineMinutes)
+        } else {
+            try container.encodeNil(forKey: .lastManualCaffeineMinutes)
+        }
+    }
 
     static func load(from defaults: UserDefaults) -> Self {
         guard let data = defaults.data(forKey: key),
               var preferences = try? JSONDecoder().decode(Self.self, from: data) else { return Self() }
         preferences.sleepDelay = min(30, max(0, preferences.sleepDelay))
+        if let minutes = preferences.lastManualCaffeineMinutes, !(1...10080).contains(minutes) {
+            preferences.lastManualCaffeineMinutes = 60
+        }
         return preferences
     }
 

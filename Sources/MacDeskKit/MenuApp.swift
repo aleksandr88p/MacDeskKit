@@ -15,6 +15,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let verify: Bool
     private let brand = Bundle.main.url(forResource: "MenuMark", withExtension: "pdf").flatMap(NSImage.init(contentsOf:))
     private var menuIcon: NSImage?
+    private var menuIconCaffeine: NSImage?
     private var dockMeasurementSignals: [any DispatchSourceSignal] = []
 
     init(controller: Controller, verify: Bool) {
@@ -64,22 +65,76 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func refreshIcon() {
         guard let button = item?.button else { return }
         let preferences = controller.preferences
-        let icon = menuIcon ?? Self.menuBarImage(brand: brand)
-        menuIcon = icon
+        let caffeineActive = controller.caffeine != nil
+        let icon: NSImage?
+        if caffeineActive {
+            icon = menuIconCaffeine ?? Self.menuBarImage(brand: brand, caffeineActive: true)
+            menuIconCaffeine = icon
+        } else {
+            icon = menuIcon ?? Self.menuBarImage(brand: brand, caffeineActive: false)
+            menuIcon = icon
+        }
         button.image = icon
-        button.title = icon == nil ? "MDK" : ""
-        button.toolTip = "MacDeskKit · \(preferences.profile.rawValue)"
+        button.title = icon == nil ? (caffeineActive ? "MDK•" : "MDK") : ""
+        button.toolTip = Self.toolTip(
+            profile: preferences.profile,
+            paused: preferences.paused,
+            caffeine: controller.caffeine,
+            expiry: controller.expiry,
+            dockState: controller.dock.state,
+            text: t
+        )
     }
 
-    static func menuBarImage(brand: NSImage?) -> NSImage? {
+    static func menuBarImage(brand: NSImage?, caffeineActive: Bool = false) -> NSImage? {
         guard let brand else { return nil }
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
             brand.draw(in: NSRect(x: 0, y: 0, width: 18, height: 18))
+            if caffeineActive {
+                NSColor.black.setFill()
+                NSBezierPath(ovalIn: NSRect(x: 14, y: 14, width: 3.5, height: 3.5)).fill()
+            }
             return true
         }
         image.isTemplate = true
         image.accessibilityDescription = "MacDeskKit"
         return image
+    }
+
+    static func toolTip(
+        profile: Profile,
+        paused: Bool,
+        caffeine: CaffeineMode?,
+        expiry: Date?,
+        dockState: DockLock.State,
+        text: Text
+    ) -> String {
+        let header = paused
+            ? text("MacDeskKit · \(profile.rawValue) (пауза)", "MacDeskKit · \(profile.rawValue) (paused)")
+            : "MacDeskKit · \(profile.rawValue)"
+        let caffeineLine: String
+        if let mode = caffeine {
+            if let expiry {
+                let format = DateFormatter()
+                format.locale = Locale(identifier: text("ru", "en"))
+                format.dateStyle = .none
+                format.timeStyle = .short
+                let until = format.string(from: expiry)
+                caffeineLine = text(
+                    "Caffeine: \(mode.title(text)) (до \(until))",
+                    "Caffeine: \(mode.title(text)) (until \(until))"
+                )
+            } else {
+                caffeineLine = text(
+                    "Caffeine: \(mode.title(text)) (бессрочно)",
+                    "Caffeine: \(mode.title(text)) (until turned off)"
+                )
+            }
+        } else {
+            caffeineLine = text("Caffeine: выключен", "Caffeine: off")
+        }
+        let dockLine = "Dock Lock: \(dockStatus(dockState, text: text))"
+        return [header, caffeineLine, dockLine].joined(separator: "\n")
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -118,6 +173,20 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         submenu(t("Профиль: \(prefs.profile.rawValue)", "Profile: \(prefs.profile.rawValue)"), profiles)
 
+        if controller.caffeine != nil {
+            countdown = command("", selected: true) { [weak self] in
+                self?.controller.stopCaffeine()
+            }
+            updateCountdown()
+        } else {
+            countdown = nil
+            let quickTitle = t("Включить Caffeine", "Start Caffeine")
+                + " · \(prefs.lastManualCaffeineMode.title(t)), \(durationTitle(prefs.lastManualCaffeineMinutes))"
+            command(quickTitle, enabled: !prefs.paused) { [weak self] in
+                self?.controller.startLastManualCaffeine()
+            }
+        }
+
         let caffeine = NSMenu()
         for mode in CaffeineMode.allCases {
             let durations = NSMenu()
@@ -139,8 +208,6 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self?.controller.stopCaffeine()
         }
         submenu("Caffeine", caffeine)
-        countdown = label("", in: menu)
-        updateCountdown()
 
         let policies = NSMenu()
         for policy in LidPolicy.allCases {
@@ -154,25 +221,8 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         command("Dock Lock · " + dockStatus(), selected: prefs.dockEnabled) { [weak self] in
             guard let self else { return }
-            if controller.dock.state == .permission {
-                controller.setDockEnabled(true)
-            } else {
-                controller.setDockEnabled(!prefs.dockEnabled)
-            }
+            controller.setDockEnabled(!prefs.dockEnabled)
         }
-        if prefs.dockEnabled {
-            command(t("Выключить Dock Lock", "Turn off Dock Lock")) { [weak self] in self?.controller.setDockEnabled(false) }
-        }
-        if controller.dock.measurement != nil {
-            command(t("Остановить замер Dock Lock", "Stop Dock Lock measurement")) { [weak self] in
-                self?.controller.stopDockMeasurement()
-            }
-        } else if controller.dock.state == .active {
-            command(t("Начать замер Dock Lock", "Start Dock Lock measurement")) { [weak self] in
-                self?.controller.startDockMeasurement()
-            }
-        }
-        if let result = controller.lastSleepResult { label(result, in: menu) }
         if let issue = controller.lastIssue {
             let entry = label(t("Последняя ошибка", "Last error"), in: menu)
             entry.toolTip = issue
@@ -187,6 +237,17 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         command(t("Скопировать отчёт за 24 часа", "Copy 24-hour report"), in: reports) { [weak self] in
             self?.showReport(hours: 24, copyOnLoad: true)
         }
+        if controller.dock.measurement != nil {
+            reports.addItem(.separator())
+            command(t("Остановить замер Dock Lock", "Stop Dock Lock measurement"), in: reports) { [weak self] in
+                self?.controller.stopDockMeasurement()
+            }
+        } else if controller.dock.state == .active {
+            reports.addItem(.separator())
+            command(t("Начать замер Dock Lock", "Start Dock Lock measurement"), in: reports) { [weak self] in
+                self?.controller.startDockMeasurement()
+            }
+        }
         submenu(t("Отчёты", "Reports"), reports)
         menu.addItem(.separator())
         command(prefs.paused ? t("Возобновить", "Resume") : t("Пауза", "Pause")) { [weak self] in
@@ -197,27 +258,42 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func dockStatus() -> String {
-        switch controller.dock.state {
-        case .off: t("выключен", "off")
-        case .waiting: t("ожидает подходящую конфигурацию", "waiting for a supported display setup")
-        case .permission: t("нужно разрешение", "permission required")
-        case .unavailable: t("перехват недоступен", "event tap unavailable")
-        case .active: t("перехват активен", "event tap active")
+        Self.dockStatus(controller.dock.state, text: t)
+    }
+
+    static func dockStatus(_ state: DockLock.State, text: Text) -> String {
+        switch state {
+        case .off: text("выключен", "off")
+        case .waiting: text("ожидает подходящую конфигурацию", "waiting for a supported display setup")
+        case .permission: text("нужно разрешение", "permission required")
+        case .unavailable: text("перехват недоступен", "event tap unavailable")
+        case .active: text("перехват активен", "event tap active")
         }
+    }
+
+    private func durationTitle(_ minutes: Int?) -> String {
+        guard let minutes else { return t("бессрочно", "until turned off") }
+        if minutes < 60 { return t("\(minutes) мин", "\(minutes) min") }
+        let hours = minutes / 60
+        let rem = minutes % 60
+        if rem == 0 { return t("\(hours) ч", "\(hours) h") }
+        return t("\(hours) ч \(rem) мин", "\(hours) h \(rem) min")
     }
 
     private func updateCountdown() {
         guard let countdown else { return }
         guard let mode = controller.caffeine else {
             countdown.title = t("Caffeine выключен", "Caffeine off")
+            countdown.state = .off
             return
         }
+        countdown.state = .on
         if let expiry = controller.expiry {
             let remaining = max(0, Int(ceil(expiry.timeIntervalSinceNow)))
             let time = String(format: "%d:%02d:%02d", remaining / 3600, remaining / 60 % 60, remaining % 60)
-            countdown.title = "\(mode.title(t)) · \(time)"
+            countdown.title = "Caffeine · \(mode.title(t)) · \(time)"
         } else {
-            countdown.title = "\(mode.title(t)) · " + t("бессрочно", "until turned off")
+            countdown.title = "Caffeine · \(mode.title(t)) · " + t("бессрочно", "until turned off")
         }
     }
 
@@ -331,7 +407,13 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let data = controller.reportInput(hours: hours)
         reportTask = Task { [weak self, weak report, weak copy] in
             let value = await Task.detached(priority: .utility) {
-                SleepLog.report(hours: hours, text: text, ownEvents: data.events, journalError: data.issue)
+                SleepLog.report(
+                    hours: hours,
+                    text: text,
+                    ownEvents: data.events,
+                    initialLidClosedAt: data.initialLidClosedAt,
+                    journalError: data.issue
+                )
             }.value
             guard !Task.isCancelled else { return }
             report?.string = value
@@ -448,14 +530,16 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return item
     }
 
+    @discardableResult
     private func command(_ title: String, in target: NSMenu? = nil, selected: Bool = false,
-                         enabled: Bool = true, key: String = "", perform: @escaping () -> Void) {
+                         enabled: Bool = true, key: String = "", perform: @escaping () -> Void) -> NSMenuItem {
         let entry = CommandItem(title: title, action: #selector(runCommand(_:)), keyEquivalent: key)
         entry.target = self
         entry.perform = perform
         entry.isEnabled = enabled
         entry.state = selected ? .on : .off
         (target ?? menu).addItem(entry)
+        return entry
     }
 
     @objc private func runCommand(_ sender: CommandItem) {
@@ -479,7 +563,13 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             verificationFailed("pause releases assertions")
         }
         let data = controller.reportInput(hours: 24)
-        let report = SleepLog.report(hours: 24, text: Text(language: .english), ownEvents: data.events, journalError: data.issue)
+        let report = SleepLog.report(
+            hours: 24,
+            text: Text(language: .english),
+            ownEvents: data.events,
+            initialLidClosedAt: data.initialLidClosedAt,
+            journalError: data.issue
+        )
         guard report.contains("System events"), report.contains("power_assertion"),
               report.contains("Current power assertions"), !report.contains("System log unavailable.") else {
             verificationFailed("system report")
