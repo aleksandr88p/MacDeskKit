@@ -353,7 +353,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let settingsWindow {
             window = settingsWindow
         } else {
-            window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 470, height: 315),
+            window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 445),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.isReleasedWhenClosed = false
             window.center()
@@ -380,6 +380,65 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             t("Повторять сон после полного пробуждения с закрытой крышкой", "Retry after full wake with the lid closed"),
             enabled: prefs.retryOnWake, action: #selector(changeRetry(_:))
         )
+        retry.toolTip = t(
+            "Реагирует только на нежелательные полные пробуждения при закрытой крышке. Штатный DarkWake не затрагивается.",
+            "Acts only on unwanted full wakes while the lid is closed. Normal DarkWake is left alone."
+        )
+        let retryInterval = NSPopUpButton()
+        retryInterval.addItems(withTitles: Preferences.retryIntervalOptions.map { minutes in
+            let base = t("\(minutes) мин", "\(minutes) min")
+            return minutes == Preferences.defaultRetryIntervalMinutes
+                ? base + t(" (рекомендуется)", " (recommended)")
+                : base
+        })
+        retryInterval.selectItem(at: Preferences.retryIntervalOptions.firstIndex(of: prefs.retryIntervalMinutes) ?? 3)
+        retryInterval.target = self
+        retryInterval.action = #selector(changeRetryInterval(_:))
+        let retryIntervalTip = t(
+            "Пауза перед повторным запросом сна после нежелательного полного пробуждения. Рекомендуется 10 мин. Применяется со следующей сессии закрытой крышки.",
+            "Delay before retrying sleep after an unwanted full wake. Recommended: 10 min. Applies starting from the next closed-lid session."
+        )
+        retryInterval.toolTip = retryIntervalTip
+        let retryIntervalRow = row(t("Интервал повтора сна", "Sleep retry interval"), retryInterval)
+        retryIntervalRow.toolTip = retryIntervalTip
+
+        let retryMaxAttempts = NSPopUpButton()
+        retryMaxAttempts.addItems(withTitles: Preferences.retryMaxAttemptsOptions.map { count in
+            if count == 0 {
+                return t("0 (отключены)", "0 (disabled)")
+            }
+            return count == Preferences.defaultRetryMaxAttempts
+                ? "\(count)" + t(" (рекомендуется)", " (recommended)")
+                : "\(count)"
+        })
+        retryMaxAttempts.selectItem(at: Preferences.retryMaxAttemptsOptions.firstIndex(of: prefs.retryMaxAttempts) ?? 3)
+        retryMaxAttempts.target = self
+        retryMaxAttempts.action = #selector(changeRetryMaxAttempts(_:))
+        let retryAttemptsTip = t(
+            "Максимум повторных запросов сна за одну сессию закрытой крышки. 0 отключает повторы, не влияя на первоначальный сон при закрытии крышки. Рекомендуется 5. Применяется со следующей сессии.",
+            "Maximum sleep retries per continuous closed-lid session. 0 disables retries without affecting initial lid-close sleep. Recommended: 5. Applies on the next session."
+        )
+        retryMaxAttempts.toolTip = retryAttemptsTip
+        let retryMaxAttemptsRow = row(t("Максимум повторов за сессию", "Max retries per session"), retryMaxAttempts)
+        retryMaxAttemptsRow.toolTip = retryAttemptsTip
+
+        let retryWarning = NSTextField(wrappingLabelWithString: t(
+            "Рекомендуется: 10 мин и 5 попыток. Слишком короткий интервал или большой лимит могут вызвать частые циклы сна и пробуждения; слишком длинный — увеличить время бодрствования с закрытой крышкой. Изменения действуют со следующей сессии.",
+            "Recommended: 10 min and 5 attempts. Too short an interval or too high a limit can cause frequent sleep/wake cycles; too long an interval leaves the Mac awake longer with the lid closed. Changes apply on the next session."
+        ))
+        retryWarning.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        retryWarning.textColor = .secondaryLabelColor
+        retryWarning.preferredMaxLayoutWidth = 460
+
+        let resetRetry = NSButton(
+            title: t("Сбросить параметры повтора", "Reset retry defaults"),
+            target: self,
+            action: #selector(resetRetrySettings)
+        )
+        resetRetry.toolTip = t(
+            "Вернуть рекомендуемые значения: 10 мин и 5 попыток.",
+            "Restore recommended defaults: 10 min and 5 attempts."
+        )
         let service = SMAppService.mainApp
         let login = checkbox(t("Запускать при входе", "Launch at login"),
                              enabled: service.status == .enabled || service.status == .requiresApproval,
@@ -393,7 +452,8 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let stack = NSStackView(views: [
             row(t("Язык", "Language"), language),
             row(t("Задержка сна при закрытии крышки", "Lid sleep delay"), delay),
-            battery, retry, login, dockSetting, portalSetting, reset
+            battery, retry, retryIntervalRow, retryMaxAttemptsRow, retryWarning, resetRetry,
+            login, dockSetting, portalSetting, reset
         ])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -444,6 +504,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     text: text,
                     ownEvents: data.events,
                     initialLidClosedAt: data.initialLidClosedAt,
+                    initialRetryConfig: data.initialRetryConfig,
                     journalError: data.issue
                 )
             }.value
@@ -504,6 +565,23 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func changeRetry(_ sender: NSButton) {
         controller.update { $0.retryOnWake = sender.state == .on }
+    }
+
+    @objc private func changeRetryInterval(_ sender: NSPopUpButton) {
+        guard Preferences.retryIntervalOptions.indices.contains(sender.indexOfSelectedItem) else { return }
+        let minutes = Preferences.retryIntervalOptions[sender.indexOfSelectedItem]
+        controller.update { $0.retryIntervalMinutes = minutes }
+    }
+
+    @objc private func changeRetryMaxAttempts(_ sender: NSPopUpButton) {
+        guard Preferences.retryMaxAttemptsOptions.indices.contains(sender.indexOfSelectedItem) else { return }
+        let count = Preferences.retryMaxAttemptsOptions[sender.indexOfSelectedItem]
+        controller.update { $0.retryMaxAttempts = count }
+    }
+
+    @objc private func resetRetrySettings() {
+        controller.resetRetryDefaults()
+        showSettings()
     }
 
     @objc private func changeDock(_ sender: NSButton) {
@@ -604,6 +682,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
             text: Text(language: .english),
             ownEvents: data.events,
             initialLidClosedAt: data.initialLidClosedAt,
+            initialRetryConfig: data.initialRetryConfig,
             journalError: data.issue
         )
         guard report.contains("System events"), report.contains("power_assertion"),

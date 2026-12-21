@@ -43,13 +43,21 @@ private struct TestHarness {
     var sleepRequestTimes: [TimeInterval] = []
     var simulatedLidClosed: Bool = false
 
-    init(profile: Profile = .normal, sleepDelay: Int = 1, retryOnWake: Bool = true) throws {
+    init(
+        profile: Profile = .normal,
+        sleepDelay: Int = 1,
+        retryOnWake: Bool = true,
+        retryIntervalMinutes: Int = Preferences.defaultRetryIntervalMinutes,
+        retryMaxAttempts: Int = Preferences.defaultRetryMaxAttempts
+    ) throws {
         let suite = "local.macdeskkit.retrytests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         var prefs = Preferences()
         prefs.profile = profile
         prefs.sleepDelay = sleepDelay
         prefs.retryOnWake = retryOnWake
+        prefs.retryIntervalMinutes = retryIntervalMinutes
+        prefs.retryMaxAttempts = retryMaxAttempts
         prefs.save(to: defaults)
 
         let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
@@ -313,5 +321,121 @@ struct SleepRetryTests {
         h.controller.handleWake()
         #expect(h.allTimers.isEmpty)
         #expect(h.requestTimes.isEmpty)
+    }
+
+    @Test
+    func usesCustomIntervalAndLimitAndAppliesChangesOnNextSession() throws {
+        let h = try TestHarness(profile: .normal, sleepDelay: 1, retryOnWake: true, retryIntervalMinutes: 2, retryMaxAttempts: 3)
+        defer { h.cleanup() }
+
+        h.setLid(true)
+        try #require(h.lastTimer).fire()
+        h.controller.handleWillSleep()
+
+        // Change settings mid-session: current session must keep 2 min / 3 attempts.
+        h.controller.update {
+            $0.retryIntervalMinutes = 15
+            $0.retryMaxAttempts = 1
+        }
+
+        for attempt in 1...3 {
+            h.clock.advance(by: 20)
+            h.controller.handleWake()
+            let timer = try #require(h.lastTimer)
+            #expect(timer.delay == 120)
+            h.clock.advance(by: 120)
+            timer.fire()
+            #expect(h.controller.retryState.completedAttempts == attempt)
+            h.controller.handleWillSleep()
+        }
+
+        // Fourth wake hits the 3-attempt limit of the current session.
+        let timersBeforeFourth = h.allTimers.count
+        h.clock.advance(by: 20)
+        h.controller.handleWake()
+        #expect(h.allTimers.count == timersBeforeFourth)
+        let events = try h.events()
+        #expect(events.contains { $0.kind == "sleep_retry_config" && $0.detail == "enabled=true, interval_minutes=2, max_attempts=3" })
+        #expect(events.contains { $0.kind == "sleep_retry_stopped" && $0.detail == "reason=max_attempts_reached, attempts=3/3" })
+
+        // Next closed-lid session picks up 15 min / 1 attempt without restart.
+        h.setLid(false)
+        h.setLid(true)
+        try #require(h.lastTimer).fire()
+        h.controller.handleWillSleep()
+
+        h.clock.advance(by: 20)
+        h.controller.handleWake()
+        let nextTimer = try #require(h.lastTimer)
+        #expect(nextTimer.delay == 900)
+        h.clock.advance(by: 900)
+        nextTimer.fire()
+        h.controller.handleWillSleep()
+
+        let timersBeforeSecond = h.allTimers.count
+        h.clock.advance(by: 20)
+        h.controller.handleWake()
+        #expect(h.allTimers.count == timersBeforeSecond)
+        #expect(try h.events().contains { $0.kind == "sleep_retry_stopped" && $0.detail == "reason=max_attempts_reached, attempts=1/1" })
+    }
+
+    @Test
+    func zeroMaxAttemptsDisablesRetriesButKeepsInitialLidCloseSleep() throws {
+        let h = try TestHarness(profile: .normal, sleepDelay: 1, retryOnWake: true, retryIntervalMinutes: 5, retryMaxAttempts: 0)
+        defer { h.cleanup() }
+
+        // Initial lid-close sleep still fires normally.
+        h.setLid(true)
+        let initialTimer = try #require(h.lastTimer)
+        #expect(initialTimer.delay == 1)
+        h.clock.advance(by: 1)
+        initialTimer.fire()
+        #expect(h.requestTimes.count == 1)
+        h.controller.handleWillSleep()
+
+        // Subsequent unwanted full wake schedules no retry.
+        let timersAfterInitial = h.allTimers.count
+        h.clock.advance(by: 30)
+        h.controller.handleWake()
+        #expect(h.allTimers.count == timersAfterInitial)
+        #expect(h.requestTimes.count == 1)
+        #expect(try h.events().contains { $0.kind == "sleep_retry_config" && $0.detail == "enabled=true, interval_minutes=5, max_attempts=0" })
+    }
+
+    @Test
+    func persistsSanitizesAndResetsRetrySettings() throws {
+        let defaults = try #require(UserDefaults(suiteName: "local.macdeskkit.retry.prefs.\(UUID().uuidString)"))
+        // Legacy JSON without new keys falls back to 10 min / 5 attempts.
+        let legacy = Data(#"{"profile":"Normal","retryOnWake":true}"#.utf8)
+        defaults.set(legacy, forKey: Preferences.key)
+        var loaded = Preferences.load(from: defaults)
+        #expect(loaded.retryIntervalMinutes == 10)
+        #expect(loaded.retryMaxAttempts == 5)
+
+        // Invalid values are sanitized to defaults.
+        let invalid = Data(#"{"retryIntervalMinutes":99,"retryMaxAttempts":-3}"#.utf8)
+        defaults.set(invalid, forKey: Preferences.key)
+        loaded = Preferences.load(from: defaults)
+        #expect(loaded.retryIntervalMinutes == 10)
+        #expect(loaded.retryMaxAttempts == 5)
+
+        // Persist custom values and reset only retry defaults via Controller.
+        let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let controller = Controller(defaults: defaults, journalFile: dir.appending(path: "events.json"))
+        controller.update {
+            $0.retryIntervalMinutes = 30
+            $0.retryMaxAttempts = 10
+            $0.dockEnabled = true
+        }
+        let persisted = Preferences.load(from: defaults)
+        #expect(persisted.retryIntervalMinutes == 30)
+        #expect(persisted.retryMaxAttempts == 10)
+
+        controller.resetRetryDefaults()
+        let afterReset = Preferences.load(from: defaults)
+        #expect(afterReset.retryIntervalMinutes == 10)
+        #expect(afterReset.retryMaxAttempts == 5)
+        #expect(afterReset.dockEnabled)
     }
 }

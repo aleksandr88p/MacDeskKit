@@ -1,10 +1,6 @@
 import AppKit
 
 struct SleepRetryState {
-    static let retryDelay: TimeInterval = 600
-    static let minimumInterval: TimeInterval = 600
-    static let maxAttempts = 5
-
     enum ScheduleDecision: Equatable {
         case ignored
         case alreadyPending
@@ -24,43 +20,66 @@ struct SleepRetryState {
         let reason: String
     }
 
+    private(set) var sessionIntervalMinutes = Preferences.defaultRetryIntervalMinutes
+    private(set) var sessionMaxAttempts = Preferences.defaultRetryMaxAttempts
+    private(set) var hasActiveSession = false
     private(set) var completedAttempts = 0
     private(set) var pendingAttempt: Int?
     private(set) var lastAttemptAt: TimeInterval?
 
+    var sessionIntervalSeconds: TimeInterval {
+        TimeInterval(max(1, sessionIntervalMinutes) * 60)
+    }
+
+    mutating func beginSession(intervalMinutes: Int, maxAttempts: Int) {
+        sessionIntervalMinutes = Preferences.retryIntervalOptions.contains(intervalMinutes)
+            ? intervalMinutes
+            : Preferences.defaultRetryIntervalMinutes
+        sessionMaxAttempts = Preferences.retryMaxAttemptsOptions.contains(maxAttempts)
+            ? maxAttempts
+            : Preferences.defaultRetryMaxAttempts
+        hasActiveSession = true
+        completedAttempts = 0
+        pendingAttempt = nil
+        lastAttemptAt = nil
+    }
+
     mutating func scheduleAfterFullWake(now: TimeInterval, eligible: Bool) -> ScheduleDecision {
         guard eligible else { return .ignored }
+        guard sessionMaxAttempts > 0 else { return .ignored }
         guard pendingAttempt == nil else { return .alreadyPending }
-        guard completedAttempts < Self.maxAttempts else {
-            return .stopped(reason: "max_attempts_reached", attempts: completedAttempts, maxAttempts: Self.maxAttempts)
+        guard completedAttempts < sessionMaxAttempts else {
+            return .stopped(reason: "max_attempts_reached", attempts: completedAttempts, maxAttempts: sessionMaxAttempts)
         }
+        let interval = sessionIntervalSeconds
         let elapsedSinceLast = lastAttemptAt.map { max(0, now - $0) }
-        let remainingMinimum = elapsedSinceLast.map { max(0, Self.minimumInterval - $0) } ?? 0
-        let delay = max(Self.retryDelay, remainingMinimum)
+        let remainingMinimum = elapsedSinceLast.map { max(0, interval - $0) } ?? 0
+        let delay = max(interval, remainingMinimum)
         let attempt = completedAttempts + 1
         pendingAttempt = attempt
-        return .schedule(attempt: attempt, maxAttempts: Self.maxAttempts, delay: delay)
+        return .schedule(attempt: attempt, maxAttempts: sessionMaxAttempts, delay: delay)
     }
 
     mutating func firePending(now: TimeInterval, eligible: Bool, cancelReason: String) -> FireDecision {
         guard let attempt = pendingAttempt else { return .none }
         pendingAttempt = nil
-        guard eligible else {
-            return .cancelled(attempt: attempt, maxAttempts: Self.maxAttempts, reason: cancelReason)
+        guard eligible, sessionMaxAttempts > 0 else {
+            return .cancelled(attempt: attempt, maxAttempts: sessionMaxAttempts, reason: cancelReason)
         }
         completedAttempts = attempt
         lastAttemptAt = now
-        return .execute(attempt: attempt, maxAttempts: Self.maxAttempts)
+        return .execute(attempt: attempt, maxAttempts: sessionMaxAttempts)
     }
 
     mutating func cancelPending(reason: String) -> CancelEvent? {
         guard let attempt = pendingAttempt else { return nil }
         pendingAttempt = nil
-        return CancelEvent(attempt: attempt, maxAttempts: Self.maxAttempts, reason: reason)
+        return CancelEvent(attempt: attempt, maxAttempts: sessionMaxAttempts, reason: reason)
     }
 
     mutating func resetForLidOpen() -> CancelEvent? {
         let cancelled = cancelPending(reason: "lid_opened")
+        hasActiveSession = false
         completedAttempts = 0
         lastAttemptAt = nil
         return cancelled
@@ -337,6 +356,13 @@ final class Controller {
         applyCaffeine()
     }
 
+    func resetRetryDefaults() {
+        update {
+            $0.retryIntervalMinutes = Preferences.defaultRetryIntervalMinutes
+            $0.retryMaxAttempts = Preferences.defaultRetryMaxAttempts
+        }
+    }
+
     func sleepNow() {
         cancelSleep(reason: "manual_sleep")
         requestSleep(reason: .manual)
@@ -384,6 +410,14 @@ final class Controller {
         lidClosed = closed
         record("lid", lidStatus)
         if closed {
+            retryState.beginSession(
+                intervalMinutes: preferences.retryIntervalMinutes,
+                maxAttempts: preferences.retryMaxAttempts
+            )
+            record(
+                "sleep_retry_config",
+                "enabled=\(preferences.retryOnWake), interval_minutes=\(retryState.sessionIntervalMinutes), max_attempts=\(retryState.sessionMaxAttempts)"
+            )
             if preferences.profile != .desktop { clearManualCaffeine() }
             if !preferences.paused, preferences.effectiveLidPolicy == .sleep {
                 suspendedForSleep = true
@@ -432,6 +466,16 @@ final class Controller {
         checkExpiry()
         refreshDockAfterTopologyChange()
         guard sleepTimer == nil else { return }
+        if observedLid == true, !retryState.hasActiveSession {
+            retryState.beginSession(
+                intervalMinutes: preferences.retryIntervalMinutes,
+                maxAttempts: preferences.retryMaxAttempts
+            )
+            record(
+                "sleep_retry_config",
+                "enabled=\(preferences.retryOnWake), interval_minutes=\(retryState.sessionIntervalMinutes), max_attempts=\(retryState.sessionMaxAttempts)"
+            )
+        }
         let eligible = preferences.retryOnWake && !preferences.paused &&
             preferences.effectiveLidPolicy == .sleep && observedLid == true && systemAwake
         switch retryState.scheduleAfterFullWake(now: nowProvider(), eligible: eligible) {
@@ -561,18 +605,25 @@ final class Controller {
         do { try journal.record(kind, detail) } catch { lastIssue = error.localizedDescription }
     }
 
-    func reportInput(hours: Int) -> (events: [AppEvent], initialLidClosedAt: Date?, issue: String?) {
+    func reportInput(hours: Int) -> (
+        events: [AppEvent],
+        initialLidClosedAt: Date?,
+        initialRetryConfig: SessionRetryConfig?,
+        issue: String?
+    ) {
         let end = Date()
         var records: [AppEvent]
         let initialLidClosedAt: Date?
+        let initialRetryConfig: SessionRetryConfig?
         do {
             let loaded = try journal.recordsWithLidContext(since: end.addingTimeInterval(-Double(hours) * 3600))
             records = loaded.events
             initialLidClosedAt = loaded.initialLidClosedAt
+            initialRetryConfig = loaded.initialRetryConfig
         } catch {
-            return ([], nil, error.localizedDescription)
+            return ([], nil, nil, error.localizedDescription)
         }
         records.append(AppEvent(date: end, kind: "dock_runtime", detail: "\(dock.state.rawValue), blocked_in_session=\(dock.blocked)"))
-        return (records, initialLidClosedAt, nil)
+        return (records, initialLidClosedAt, initialRetryConfig, nil)
     }
 }

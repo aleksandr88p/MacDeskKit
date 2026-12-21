@@ -316,4 +316,55 @@ struct SleepSummaryTests {
         #expect(noLifecycleRU.contains("Выключенное состояние: недоступно"))
         #expect(noLifecycleRU.contains("Бодрствование: ≤ "))
     }
+
+    @Test
+    func reportsPerSessionRetryConfigAndPreservesUnknownHistoricalConfig() {
+        let start = Date(timeIntervalSince1970: 1_797_700_000)
+        let end = start.addingTimeInterval(4 * 3600)
+        let ownEvents = [
+            // Session 1: custom config (2 min, limit 3), 3 retries and limit reached
+            AppEvent(date: start.addingTimeInterval(100), kind: "lid", detail: "closed"),
+            AppEvent(date: start.addingTimeInterval(100), kind: "sleep_retry_config", detail: "enabled=true, interval_minutes=2, max_attempts=3"),
+            AppEvent(date: start.addingTimeInterval(300), kind: "sleep_request", detail: "full_wake_lid_closed, attempt=1/3"),
+            AppEvent(date: start.addingTimeInterval(500), kind: "sleep_request", detail: "full_wake_lid_closed, attempt=2/3"),
+            AppEvent(date: start.addingTimeInterval(700), kind: "sleep_request", detail: "full_wake_lid_closed, attempt=3/3"),
+            AppEvent(date: start.addingTimeInterval(800), kind: "sleep_retry_stopped", detail: "reason=max_attempts_reached, attempts=3/3"),
+            AppEvent(date: start.addingTimeInterval(1000), kind: "lid", detail: "open"),
+            // Session 2: limit 0 (disabled)
+            AppEvent(date: start.addingTimeInterval(2000), kind: "lid", detail: "closed"),
+            AppEvent(date: start.addingTimeInterval(2000), kind: "sleep_retry_config", detail: "enabled=true, interval_minutes=5, max_attempts=0"),
+            AppEvent(date: start.addingTimeInterval(2500), kind: "lid", detail: "open"),
+            // Session 3: historical session without sleep_retry_config -> must stay unknown
+            AppEvent(date: start.addingTimeInterval(3000), kind: "lid", detail: "closed"),
+            AppEvent(date: start.addingTimeInterval(3600), kind: "lid", detail: "open")
+        ]
+
+        let reportRU = SleepLog.formatReport(
+            hours: 4,
+            start: start,
+            end: end,
+            text: Text(language: .russian),
+            systemEvents: [],
+            ownEvents: ownEvents,
+            journalError: nil,
+            assertions: nil
+        )
+        #expect(reportRU.contains("Повторные запросы сна: 3 (лимит достигнут; интервал: 2 мин, лимит: 3)"))
+        #expect(reportRU.contains("Повторные запросы сна: 0 (отключены (лимит: 0); интервал: 5 мин)"))
+        #expect(reportRU.contains("Повторные запросы сна: 0 (настройки: неизвестны)"))
+
+        let reportEN = SleepLog.formatReport(
+            hours: 4,
+            start: start,
+            end: end,
+            text: Text(language: .english),
+            systemEvents: [],
+            ownEvents: ownEvents,
+            journalError: nil,
+            assertions: nil
+        )
+        #expect(reportEN.contains("Sleep retries: 3 (limit reached; interval: 2 min, limit: 3)"))
+        #expect(reportEN.contains("Sleep retries: 0 (disabled (limit: 0); interval: 5 min)"))
+        #expect(reportEN.contains("Sleep retries: 0 (settings: unknown)"))
+    }
 }

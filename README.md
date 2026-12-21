@@ -261,11 +261,11 @@ Open **Settings…** (`⌘,`) from the menu bar.
 
 ### Retry after full wake with the lid closed
 
-1. **What it does**: Schedules a deferred forced-sleep retry if macOS experiences a **full wake** while the lid remains closed.
-2. **When it is useful**: When Bluetooth/USB peripherals or system events wake a closed MacBook in `Force sleep` mode, without falling into rapid sleep/wake loops.
-3. **How to use it**: Check **Retry after full wake with the lid closed** in Settings. (Off by default.)
-4. **Expected behavior**: Uses an event-driven one-shot **10-minute deferred timer** (minimum 10-minute interval) with up to **5 attempts** per continuous lid-closed period, resetting only when the lid is actually opened. Before firing, it rechecks that retry is enabled, the app is not paused, the effective lid policy is `Force sleep`, the lid is still closed, and the Mac is awake. Any pending retry is cancelled on lid open, system sleep, policy change, disable, pause, or app stop. No Caffeine assertions are held while waiting.
-5. **Limitations**: Experimental. Does not act on `DarkWake` (background wakes) or the `Desktop` profile. Continuous BLE HID input (such as an external mouse) can wake the Mac again before the next 10-minute retry; once 5 attempts are reached, retries stop until the lid is opened. Final sleep behavior is always controlled by macOS.
+1. **What it does**: Schedules a deferred forced-sleep retry if macOS experiences an unwanted **full wake** while the lid remains closed, with configurable **Sleep retry interval** (`1, 2, 5, 10, 15, 30` min; recommended default `10` min) and **Max retries per session** (`0, 1, 3, 5, 10`; recommended default `5`).
+2. **When it is useful**: When Bluetooth/USB peripherals or system events wake a closed MacBook in `Force sleep` mode, letting you balance fast return to sleep against avoiding rapid sleep/wake loops.
+3. **How to use it**: Check **Retry after full wake with the lid closed**, choose the interval and attempt limit (setting `0` disables retries without affecting the initial sleep request on lid close), or click **Reset retry defaults** to restore `10 min` and `5`. Changes are global, persist across restarts, and apply starting from the next closed-lid session.
+4. **Expected behavior**: Uses an event-driven one-shot deferred timer snapshotted per continuous closed-lid session, resetting only when the lid is opened. Before firing, it rechecks that retry is enabled, the app is not paused, the effective lid policy is `Force sleep`, the lid is still closed, and the Mac is awake. Any pending retry is cancelled on lid open, system sleep, policy change, disable, pause, or app stop. No Caffeine assertions are held while waiting. Sleep reports show the actual interval, limit, retry count, and limit-reached status for each session (and mark older sessions without recorded config as `unknown`).
+5. **Limitations**: Experimental. Does not act on `DarkWake` (background wakes) or the `Desktop` profile. Too short an interval or too high a limit can cause frequent sleep/wake cycles; too long an interval leaves the Mac awake longer with the lid closed. Final sleep behavior is always controlled by macOS.
 
 ### Launch at login
 

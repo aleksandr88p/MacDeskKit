@@ -30,24 +30,39 @@ final class Journal {
         try recordsWithLidContext(since: date).events
     }
 
-    func recordsWithLidContext(since date: Date) throws -> (events: [AppEvent], initialLidClosedAt: Date?) {
+    func recordsWithLidContext(since date: Date) throws -> (
+        events: [AppEvent],
+        initialLidClosedAt: Date?,
+        initialRetryConfig: SessionRetryConfig?
+    ) {
         let retained = try read(since: Date().addingTimeInterval(-retention))
         try write(retained)
         var initialLidClosedAt: Date?
+        var initialRetryConfig: SessionRetryConfig?
         for event in retained where event.date < date {
             if event.kind == "lid" {
                 if event.detail == "closed" {
-                    if initialLidClosedAt == nil { initialLidClosedAt = event.date }
+                    if initialLidClosedAt == nil {
+                        initialLidClosedAt = event.date
+                        initialRetryConfig = nil
+                    }
                 } else if event.detail == "open" {
                     initialLidClosedAt = nil
+                    initialRetryConfig = nil
+                }
+            } else if event.kind == "sleep_retry_config", initialLidClosedAt != nil {
+                if let parsed = SessionRetryConfig.parse(event.detail) {
+                    initialRetryConfig = parsed
                 }
             } else if event.kind == "launch", event.detail.contains("lid=open") {
                 initialLidClosedAt = nil
+                initialRetryConfig = nil
             } else if event.kind == "quit" {
                 initialLidClosedAt = nil
+                initialRetryConfig = nil
             }
         }
-        return (retained.filter { $0.date >= date }, initialLidClosedAt)
+        return (retained.filter { $0.date >= date }, initialLidClosedAt, initialRetryConfig)
     }
 
     private func read(since date: Date) throws -> [AppEvent] {
@@ -160,6 +175,36 @@ enum WakeReasonCategory: String, CaseIterable, Hashable {
     }
 }
 
+struct SessionRetryConfig: Equatable, Sendable {
+    let enabled: Bool
+    let intervalMinutes: Int
+    let maxAttempts: Int
+
+    static func parse(_ detail: String) -> SessionRetryConfig? {
+        var enabled: Bool?
+        var intervalMinutes: Int?
+        var maxAttempts: Int?
+        for part in detail.split(separator: ",") {
+            let kv = part.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard kv.count == 2 else { continue }
+            switch kv[0] {
+            case "enabled":
+                if kv[1] == "true" { enabled = true }
+                else if kv[1] == "false" { enabled = false }
+            case "interval_minutes":
+                intervalMinutes = Int(kv[1])
+            case "max_attempts":
+                maxAttempts = Int(kv[1])
+            default:
+                break
+            }
+        }
+        guard let enabled, let intervalMinutes, let maxAttempts,
+              intervalMinutes > 0, maxAttempts >= 0 else { return nil }
+        return SessionRetryConfig(enabled: enabled, intervalMinutes: intervalMinutes, maxAttempts: maxAttempts)
+    }
+}
+
 struct SleepSummary: Equatable {
     struct DurationStats: Equatable {
         var count = 0
@@ -200,6 +245,8 @@ struct SleepSummary: Equatable {
         let darkWake: DurationStats
         let unwantedFullWake: DurationStats
         let retryRequests: Int
+        let retryLimitReached: Bool
+        let retryConfig: SessionRetryConfig?
     }
 
     let periodSeconds: TimeInterval
@@ -241,6 +288,7 @@ struct SleepSummary: Equatable {
         start: Date,
         end: Date,
         initialLidClosedAt: Date? = nil,
+        initialRetryConfig: SessionRetryConfig? = nil,
         lifecycleEvents: [SystemLifecycleEvent]? = [],
         journalError: String?
     ) -> SleepSummary {
@@ -256,6 +304,7 @@ struct SleepSummary: Equatable {
             let endedAfterPeriod: Bool
             let endedByAppBoundary: Bool
             let durationSeconds: TimeInterval?
+            let retryConfig: SessionRetryConfig?
         }
 
         var rawSessions: [RawSession] = []
@@ -263,6 +312,7 @@ struct SleepSummary: Equatable {
             var currentStart: Date? = initialLidClosedAt != nil ? start : nil
             var currentActualStart: Date? = initialLidClosedAt
             var currentStartedBefore = initialLidClosedAt != nil
+            var currentRetryConfig: SessionRetryConfig? = initialLidClosedAt != nil ? initialRetryConfig : nil
 
             for event in sortedOwn {
                 if event.kind == "lid" {
@@ -271,6 +321,7 @@ struct SleepSummary: Equatable {
                             currentStart = max(start, event.date)
                             currentActualStart = event.date
                             currentStartedBefore = event.date < start
+                            currentRetryConfig = nil
                         }
                     } else if event.detail == "open" {
                         let clippedEnd = min(end, max(start, event.date))
@@ -282,11 +333,13 @@ struct SleepSummary: Equatable {
                                 startedBeforePeriod: currentStartedBefore,
                                 endedAfterPeriod: false,
                                 endedByAppBoundary: false,
-                                durationSeconds: max(0, clippedEnd.timeIntervalSince(openStart))
+                                durationSeconds: max(0, clippedEnd.timeIntervalSince(openStart)),
+                                retryConfig: currentRetryConfig
                             ))
                             currentStart = nil
                             currentActualStart = nil
                             currentStartedBefore = false
+                            currentRetryConfig = nil
                         } else if event.date >= start {
                             rawSessions.append(RawSession(
                                 start: start,
@@ -295,9 +348,14 @@ struct SleepSummary: Equatable {
                                 startedBeforePeriod: true,
                                 endedAfterPeriod: false,
                                 endedByAppBoundary: false,
-                                durationSeconds: max(0, clippedEnd.timeIntervalSince(start))
+                                durationSeconds: max(0, clippedEnd.timeIntervalSince(start)),
+                                retryConfig: nil
                             ))
                         }
+                    }
+                } else if event.kind == "sleep_retry_config", currentStart != nil {
+                    if currentRetryConfig == nil, let parsed = SessionRetryConfig.parse(event.detail) {
+                        currentRetryConfig = parsed
                     }
                 } else if event.kind == "launch", currentStart != nil, event.detail.contains("lid=open") {
                     let openStart = currentStart!
@@ -309,11 +367,13 @@ struct SleepSummary: Equatable {
                         startedBeforePeriod: currentStartedBefore,
                         endedAfterPeriod: false,
                         endedByAppBoundary: true,
-                        durationSeconds: nil
+                        durationSeconds: nil,
+                        retryConfig: currentRetryConfig
                     ))
                     currentStart = nil
                     currentActualStart = nil
                     currentStartedBefore = false
+                    currentRetryConfig = nil
                 } else if event.kind == "quit", currentStart != nil {
                     let openStart = currentStart!
                     let boundaryEnd = min(end, max(openStart, event.date))
@@ -324,11 +384,13 @@ struct SleepSummary: Equatable {
                         startedBeforePeriod: currentStartedBefore,
                         endedAfterPeriod: false,
                         endedByAppBoundary: true,
-                        durationSeconds: nil
+                        durationSeconds: nil,
+                        retryConfig: currentRetryConfig
                     ))
                     currentStart = nil
                     currentActualStart = nil
                     currentStartedBefore = false
+                    currentRetryConfig = nil
                 }
             }
             if let openStart = currentStart {
@@ -339,7 +401,8 @@ struct SleepSummary: Equatable {
                     startedBeforePeriod: currentStartedBefore,
                     endedAfterPeriod: true,
                     endedByAppBoundary: false,
-                    durationSeconds: max(0, end.timeIntervalSince(openStart))
+                    durationSeconds: max(0, end.timeIntervalSince(openStart)),
+                    retryConfig: currentRetryConfig
                 ))
             }
         }
@@ -358,12 +421,11 @@ struct SleepSummary: Equatable {
 
         let retryEvents = sortedOwn.filter { $0.kind == "sleep_request" && $0.detail.hasPrefix("full_wake_lid_closed") }
         let retryRequests: Int? = journalAvailable ? retryEvents.count : nil
-        let retryLimitReachedCount: Int? = journalAvailable
-            ? sortedOwn.filter {
-                ($0.kind == "sleep_retry_stopped" && $0.detail.contains("reason=max_attempts_reached")) ||
-                ($0.kind == "sleep_retry_skipped" && $0.detail.contains("rate_limit"))
-            }.count
-            : nil
+        let retryLimitEvents = sortedOwn.filter {
+            ($0.kind == "sleep_retry_stopped" && $0.detail.contains("reason=max_attempts_reached")) ||
+            ($0.kind == "sleep_retry_skipped" && $0.detail.contains("rate_limit"))
+        }
+        let retryLimitReachedCount: Int? = journalAvailable ? retryLimitEvents.count : nil
 
         let lidOpenDates = sortedOwn.filter { $0.kind == "lid" && $0.detail == "open" }.map(\.date)
         let closedWakeCallbacks = sortedOwn
@@ -381,6 +443,7 @@ struct SleepSummary: Equatable {
         guard let systemEvents else {
             let sessions = rawSessions.enumerated().map { idx, raw in
                 let retries = retryEvents.filter { $0.date >= raw.start && $0.date <= raw.end }.count
+                let limitReached = retryLimitEvents.contains { $0.date >= raw.start && $0.date <= raw.end }
                 return Session(
                     index: idx + 1,
                     start: raw.start,
@@ -393,7 +456,9 @@ struct SleepSummary: Equatable {
                     sleep: DurationStats(),
                     darkWake: DurationStats(),
                     unwantedFullWake: DurationStats(),
-                    retryRequests: retries
+                    retryRequests: retries,
+                    retryLimitReached: limitReached,
+                    retryConfig: raw.retryConfig
                 )
             }
             return SleepSummary(
@@ -469,6 +534,7 @@ struct SleepSummary: Equatable {
                 }
             }
             let retries = retryEvents.filter { $0.date >= raw.start && $0.date <= raw.end }.count
+            let limitReached = retryLimitEvents.contains { $0.date >= raw.start && $0.date <= raw.end }
             return Session(
                 index: idx + 1,
                 start: raw.start,
@@ -481,7 +547,9 @@ struct SleepSummary: Equatable {
                 sleep: sSleep,
                 darkWake: sDark,
                 unwantedFullWake: sWake,
-                retryRequests: retries
+                retryRequests: retries,
+                retryLimitReached: limitReached,
+                retryConfig: raw.retryConfig
             )
         }
 
@@ -559,9 +627,37 @@ struct SleepSummary: Equatable {
             lines.append("- " + text("Фактическое время сна: ", "Actual sleep time: ") + sessionSleepLine(session, text: text))
             lines.append("- " + text("Фоновые пробуждения (DarkWake): ", "Background wakes (DarkWake): ") + eventStatsLine(session.darkWake, text: text))
             lines.append("- " + text("Нежелательные полные пробуждения (Full Wake): ", "Unwanted full wakes (Full Wake): ") + eventStatsLine(session.unwantedFullWake, text: text))
-            lines.append("- " + text("Повторные запросы сна: ", "Sleep retries: ") + "\(session.retryRequests)")
+            lines.append("- " + text("Повторные запросы сна: ", "Sleep retries: ") + sessionRetryLine(session, text: text))
         }
         return lines
+    }
+
+    private func sessionRetryLine(_ session: Session, text: Text) -> String {
+        var details: [String] = []
+        if session.retryLimitReached {
+            details.append(text("лимит достигнут", "limit reached"))
+        }
+        if let cfg = session.retryConfig {
+            if !cfg.enabled {
+                details.append(text(
+                    "выключены; интервал: \(cfg.intervalMinutes) мин, лимит: \(cfg.maxAttempts)",
+                    "off; interval: \(cfg.intervalMinutes) min, limit: \(cfg.maxAttempts)"
+                ))
+            } else if cfg.maxAttempts == 0 {
+                details.append(text(
+                    "отключены (лимит: 0); интервал: \(cfg.intervalMinutes) мин",
+                    "disabled (limit: 0); interval: \(cfg.intervalMinutes) min"
+                ))
+            } else {
+                details.append(text(
+                    "интервал: \(cfg.intervalMinutes) мин, лимит: \(cfg.maxAttempts)",
+                    "interval: \(cfg.intervalMinutes) min, limit: \(cfg.maxAttempts)"
+                ))
+            }
+        } else {
+            details.append(text("настройки: неизвестны", "settings: unknown"))
+        }
+        return "\(session.retryRequests) (\(details.joined(separator: "; ")))"
     }
 
     private func periodSleepPercentLine(_ text: Text) -> String {
@@ -963,6 +1059,7 @@ struct SleepLog {
         text: Text,
         ownEvents: [AppEvent],
         initialLidClosedAt: Date? = nil,
+        initialRetryConfig: SessionRetryConfig? = nil,
         journalError: String?
     ) -> String {
         let end = Date()
@@ -978,6 +1075,7 @@ struct SleepLog {
             systemEvents: systemEvents,
             ownEvents: ownEvents,
             initialLidClosedAt: initialLidClosedAt,
+            initialRetryConfig: initialRetryConfig,
             lifecycleEvents: lifecycleEvents,
             journalError: journalError,
             assertions: assertions
@@ -992,6 +1090,7 @@ struct SleepLog {
         systemEvents: [SleepEvent]?,
         ownEvents: [AppEvent],
         initialLidClosedAt: Date? = nil,
+        initialRetryConfig: SessionRetryConfig? = nil,
         lifecycleEvents: [SystemLifecycleEvent]? = [],
         journalError: String?,
         assertions: String?
@@ -1008,6 +1107,7 @@ struct SleepLog {
             start: start,
             end: end,
             initialLidClosedAt: initialLidClosedAt,
+            initialRetryConfig: initialRetryConfig,
             lifecycleEvents: lifecycleEvents,
             journalError: journalError
         )

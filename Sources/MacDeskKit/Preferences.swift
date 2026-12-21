@@ -60,10 +60,17 @@ struct Text {
 
 struct Preferences: Codable {
     static let key = "preferences.v1"
+    static let retryIntervalOptions = [1, 2, 5, 10, 15, 30]
+    static let retryMaxAttemptsOptions = [0, 1, 3, 5, 10]
+    static let defaultRetryIntervalMinutes = 10
+    static let defaultRetryMaxAttempts = 5
+
     var profile = Profile.normal
     var lidPolicy = LidPolicy.profile
     var sleepDelay = 1
     var retryOnWake = false
+    var retryIntervalMinutes = defaultRetryIntervalMinutes
+    var retryMaxAttempts = defaultRetryMaxAttempts
     var stopOnBattery = false
     var paused = false
     var language = Language.system
@@ -75,7 +82,8 @@ struct Preferences: Codable {
     var effectiveLidPolicy: LidPolicy { lidPolicy == .profile ? profile.lidPolicy : lidPolicy }
 
     enum CodingKeys: String, CodingKey {
-        case profile, lidPolicy, sleepDelay, retryOnWake, stopOnBattery, paused, language, dockEnabled, cursorPortalEnabled
+        case profile, lidPolicy, sleepDelay, retryOnWake, retryIntervalMinutes, retryMaxAttempts
+        case stopOnBattery, paused, language, dockEnabled, cursorPortalEnabled
         case lastManualCaffeineMode, lastManualCaffeineMinutes
     }
 
@@ -87,6 +95,8 @@ struct Preferences: Codable {
         lidPolicy = try container.decodeIfPresent(LidPolicy.self, forKey: .lidPolicy) ?? .profile
         sleepDelay = try container.decodeIfPresent(Int.self, forKey: .sleepDelay) ?? 1
         retryOnWake = try container.decodeIfPresent(Bool.self, forKey: .retryOnWake) ?? false
+        retryIntervalMinutes = try container.decodeIfPresent(Int.self, forKey: .retryIntervalMinutes) ?? Self.defaultRetryIntervalMinutes
+        retryMaxAttempts = try container.decodeIfPresent(Int.self, forKey: .retryMaxAttempts) ?? Self.defaultRetryMaxAttempts
         stopOnBattery = try container.decodeIfPresent(Bool.self, forKey: .stopOnBattery) ?? false
         paused = try container.decodeIfPresent(Bool.self, forKey: .paused) ?? false
         language = try container.decodeIfPresent(Language.self, forKey: .language) ?? .system
@@ -106,6 +116,8 @@ struct Preferences: Codable {
         try container.encode(lidPolicy, forKey: .lidPolicy)
         try container.encode(sleepDelay, forKey: .sleepDelay)
         try container.encode(retryOnWake, forKey: .retryOnWake)
+        try container.encode(retryIntervalMinutes, forKey: .retryIntervalMinutes)
+        try container.encode(retryMaxAttempts, forKey: .retryMaxAttempts)
         try container.encode(stopOnBattery, forKey: .stopOnBattery)
         try container.encode(paused, forKey: .paused)
         try container.encode(language, forKey: .language)
@@ -123,6 +135,12 @@ struct Preferences: Codable {
         guard let data = defaults.data(forKey: key),
               var preferences = try? JSONDecoder().decode(Self.self, from: data) else { return Self() }
         preferences.sleepDelay = min(30, max(0, preferences.sleepDelay))
+        if !retryIntervalOptions.contains(preferences.retryIntervalMinutes) {
+            preferences.retryIntervalMinutes = defaultRetryIntervalMinutes
+        }
+        if !retryMaxAttemptsOptions.contains(preferences.retryMaxAttempts) {
+            preferences.retryMaxAttempts = defaultRetryMaxAttempts
+        }
         if let minutes = preferences.lastManualCaffeineMinutes, !(1...10080).contains(minutes) {
             preferences.lastManualCaffeineMinutes = 60
         }
