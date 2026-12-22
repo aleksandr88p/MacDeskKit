@@ -8,6 +8,7 @@
 
 <p align="left">
   <a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Latest Release" height="20" /></a>
+  <a href="https://github.com/aleksandr88p/MacDeskKit/releases"><img src="https://img.shields.io/github/downloads/aleksandr88p/MacDeskKit/total?label=Downloads&style=flat" alt="Total Downloads" height="20" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="MIT License" height="20" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/macOS-14.0%2B-lightgrey?style=flat" alt="macOS 14.0+" height="20" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black?style=flat" alt="Apple Silicon arm64" height="20" /></a>
