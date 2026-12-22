@@ -46,4 +46,17 @@ struct MenuMarkTests {
         #expect(en.contains("Caffeine: off"))
         #expect(en.contains("Dock Lock: off"))
     }
+
+    @Test
+    func exposesReleaseVersionAndAboutMetadata() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let versionFile = try String(contentsOf: root.appending(path: "VERSION"), encoding: .utf8)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        #expect(versionFile == "1.0.0")
+        #expect(MenuApp.authorName == "Aleksandr Pylaev")
+        #expect(MenuApp.licenseName == "MIT")
+        #expect(MenuApp.repositoryURL.absoluteString == "https://github.com/aleksandr88p/MacDeskKit")
+        #expect(!MenuApp.appVersion().isEmpty)
+    }
 }

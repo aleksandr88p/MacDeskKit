@@ -4,19 +4,23 @@ import ServiceManagement
 
 @MainActor
 final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    static let authorName = "Aleksandr Pylaev"
+    static let licenseName = "MIT"
+    static let repositoryURL = URL(string: "https://github.com/aleksandr88p/MacDeskKit")!
+
     let controller: Controller
     private let menu = NSMenu()
     private var item: NSStatusItem?
     private var countdown: NSMenuItem?
     private var menuTimer: Timer?
     private var settingsWindow: NSWindow?
+    private var aboutWindow: NSWindow?
     private var reportWindow: NSWindow?
     private var reportTask: Task<Void, Never>?
     private let verify: Bool
     private let brand = Bundle.main.url(forResource: "MenuMark", withExtension: "pdf").flatMap(NSImage.init(contentsOf:))
     private var menuIcon: NSImage?
     private var menuIconCaffeine: NSImage?
-    private var dockMeasurementSignals: [any DispatchSourceSignal] = []
 
     init(controller: Controller, verify: Bool) {
         self.controller = controller
@@ -33,12 +37,6 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item.menu = menu
         controller.changed = { [weak self] in self?.refreshIcon() }
         controller.start()
-        if !verify {
-            dockMeasurementSignals = [
-                observeDockMeasurementSignal(SIGUSR1, action: controller.startDockMeasurement),
-                observeDockMeasurementSignal(SIGUSR2, action: controller.stopDockMeasurement)
-            ]
-        }
         refreshIcon()
         print("READY menu_bar=\(item.button != nil) profile=\(controller.preferences.profile.rawValue)")
         fflush(stdout)
@@ -46,20 +44,18 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        for signal in dockMeasurementSignals { signal.cancel() }
         menuTimer?.invalidate()
         reportTask?.cancel()
         controller.stop()
         if let item { NSStatusBar.system.removeStatusItem(item) }
     }
 
-    private func observeDockMeasurementSignal(_ number: Int32, action: @escaping @MainActor () -> Void)
-        -> any DispatchSourceSignal {
-        signal(number, SIG_IGN)
-        let source = DispatchSource.makeSignalSource(signal: number, queue: .main)
-        source.setEventHandler { MainActor.assumeIsolated { action() } }
-        source.resume()
-        return source
+    static func appVersion(bundle: Bundle = .main) -> String {
+        if let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+           !version.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return version
+        }
+        return "dev"
     }
 
     private func refreshIcon() {
@@ -253,23 +249,13 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         command(t("Скопировать отчёт за 24 часа", "Copy 24-hour report"), in: reports) { [weak self] in
             self?.showReport(hours: 24, copyOnLoad: true)
         }
-        if controller.dock.measurement != nil {
-            reports.addItem(.separator())
-            command(t("Остановить замер Dock Lock", "Stop Dock Lock measurement"), in: reports) { [weak self] in
-                self?.controller.stopDockMeasurement()
-            }
-        } else if controller.dock.state == .active {
-            reports.addItem(.separator())
-            command(t("Начать замер Dock Lock", "Start Dock Lock measurement"), in: reports) { [weak self] in
-                self?.controller.startDockMeasurement()
-            }
-        }
         submenu(t("Отчёты", "Reports"), reports)
         menu.addItem(.separator())
         command(prefs.paused ? t("Возобновить", "Resume") : t("Пауза", "Pause")) { [weak self] in
             self?.controller.update { $0.paused.toggle() }
         }
         command(t("Настройки…", "Settings…"), key: ",") { [weak self] in self?.showSettings() }
+        command(t("О MacDeskKit", "About MacDeskKit")) { [weak self] in self?.showAbout() }
         command(t("Выйти из MacDeskKit", "Quit MacDeskKit"), key: "q") { NSApp.terminate(nil) }
     }
 
@@ -463,6 +449,65 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate()
     }
 
+    private func showAbout() {
+        let window: NSWindow
+        if let aboutWindow {
+            window = aboutWindow
+        } else {
+            window = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 320, height: 240),
+                styleMask: [.titled, .closable],
+                backing: .buffered,
+                defer: false
+            )
+            window.isReleasedWhenClosed = false
+            window.center()
+            aboutWindow = window
+        }
+        window.title = t("О MacDeskKit", "About MacDeskKit")
+
+        let iconImage = Bundle.main.url(forResource: "AppIcon", withExtension: "icns")
+            .flatMap(NSImage.init(contentsOf:)) ?? NSApp.applicationIconImage
+        let iconView = NSImageView(image: iconImage ?? NSImage())
+        iconView.imageScaling = .scaleProportionallyUpOrDown
+        iconView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            iconView.widthAnchor.constraint(equalToConstant: 64),
+            iconView.heightAnchor.constraint(equalToConstant: 64)
+        ])
+
+        let nameLabel = NSTextField(labelWithString: "MacDeskKit")
+        nameLabel.font = .systemFont(ofSize: 16, weight: .semibold)
+
+        let version = Self.appVersion()
+        let versionLabel = NSTextField(labelWithString: t("Версия \(version)", "Version \(version)"))
+        versionLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        versionLabel.textColor = .secondaryLabelColor
+
+        let authorLabel = NSTextField(labelWithString: t("Автор: \(Self.authorName)", "Author: \(Self.authorName)"))
+        authorLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+
+        let licenseLabel = NSTextField(labelWithString: t("Лицензия: \(Self.licenseName)", "License: \(Self.licenseName)"))
+        licenseLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        licenseLabel.textColor = .secondaryLabelColor
+
+        let githubButton = ActionButton("GitHub · github.com/aleksandr88p/MacDeskKit") {
+            NSWorkspace.shared.open(Self.repositoryURL)
+        }
+        githubButton.bezelStyle = .inline
+
+        let stack = NSStackView(views: [iconView, nameLabel, versionLabel, authorLabel, licenseLabel, githubButton])
+        stack.orientation = .vertical
+        stack.alignment = .centerX
+        stack.spacing = 6
+        stack.setCustomSpacing(10, after: iconView)
+        stack.setCustomSpacing(10, after: versionLabel)
+        stack.setCustomSpacing(12, after: licenseLabel)
+        setContent(window, stack)
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+    }
+
     private func showReport(hours: Int, copyOnLoad: Bool) {
         reportTask?.cancel()
         let window = reportWindow ?? NSWindow(
@@ -553,6 +598,7 @@ final class MenuApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard Language.allCases.indices.contains(sender.indexOfSelectedItem) else { return }
         controller.update { $0.language = Language.allCases[sender.indexOfSelectedItem] }
         showSettings()
+        if aboutWindow?.isVisible == true { showAbout() }
     }
 
     @objc private func changeDelay(_ sender: NSPopUpButton) {

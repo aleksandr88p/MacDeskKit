@@ -27,7 +27,6 @@ final class DockLock {
         return tap?.isEnabled() == true ? .active : .unavailable
     }
     private(set) var blocked: UInt64 = 0
-    private(set) var measurement: DockMeasurement?
     private var reportedState = State.off
     private var filter: EdgeFilter?
     private var tap: Tap?
@@ -135,27 +134,12 @@ final class DockLock {
         case .tapDisabledByTimeout: scheduleRecovery(reason: "timeout")
         case .tapDisabledByUserInput: scheduleRecovery(reason: "user_input")
         case .mouseMoved:
-            let incoming = event.location
-            guard !event.flags.contains(.maskAlternate), let point = filter?.correctedLocation(incoming),
+            guard !event.flags.contains(.maskAlternate), let point = filter?.correctedLocation(event.location),
                   !optionDown() else { return }
             event.location = point
             blocked &+= 1
-            measurement?.observe(incoming: incoming, corrected: point)
         default: break
         }
-    }
-
-    func startMeasurement() -> String? {
-        guard state == .active, measurement == nil else { return nil }
-        let measurement = DockMeasurement(initialCount: blocked)
-        self.measurement = measurement
-        return measurement.summary(state: state, count: blocked)
-    }
-
-    func stopMeasurement() -> (String, String)? {
-        guard let measurement else { return nil }
-        self.measurement = nil
-        return (measurement.summary(state: state, count: blocked), measurement.recentSamples)
     }
 
     private func scheduleRecovery(reason: String) {

@@ -1,0 +1,35 @@
+name: Feature Request / Предложение функции
+description: Suggest an improvement or new capability for MacDeskKit / Предложить улучшение или новую возможность
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in **English** or **Russian** / Вы можете заполнить форму на **английском** или **русском** языке.
+        Please check `ROADMAP.md` / `ROADMAP.ru.md` first to see if a similar direction is already planned. / Перед отправкой проверьте `ROADMAP.ru.md` — возможно, направление уже запланировано.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case / Задача или сценарий использования
+      description: What workflow or problem would this help with? / Какую задачу или неудобство это решит?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Предлагаемое решение
+      description: Describe how you would expect this to work. / Опишите, как вы видите реализацию.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (optional) / Среда (необязательно)
+      description: MacDeskKit version, macOS version, display setup / Версия MacDeskKit, версия macOS, конфигурация мониторов
+      placeholder: "MacDeskKit 1.0.0, macOS ..., MacBook + 1 external monitor"
+    validations:
+      required: false

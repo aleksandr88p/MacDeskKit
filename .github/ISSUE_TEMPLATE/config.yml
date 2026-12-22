@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Roadmap (English)
+    url: https://github.com/aleksandr88p/MacDeskKit/blob/main/ROADMAP.md
+    about: View planned directions for MacDeskKit
+  - name: Дорожная карта (Русский)
+    url: https://github.com/aleksandr88p/MacDeskKit/blob/main/ROADMAP.ru.md
+    about: Посмотреть запланированные направления развития MacDeskKit

@@ -1,0 +1,74 @@
+name: Bug Report / Сообщение об ошибке
+description: Report a bug or unexpected behavior in MacDeskKit / Сообщить об ошибке или неожиданном поведении
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in **English** or **Russian** / Вы можете заполнить форму на **английском** или **русском** языке.
+        **Privacy / Конфиденциальность:** Please attach only anonymized reports and remove any personal or sensitive information (hostnames, usernames, private app names) before posting. / Пожалуйста, прикладывайте только обезличенные отчёты без персональных данных.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: MacDeskKit version / Версия MacDeskKit
+      description: Check "About MacDeskKit" / Посмотрите в окне «О MacDeskKit»
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS version and Mac model / Версия macOS и модель Mac
+      description: e.g. macOS 15.4, MacBook Air M4 / Например, macOS 15.4, MacBook Air M4
+      placeholder: "macOS ..., MacBook ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: displays
+    attributes:
+      label: Display configuration / Конфигурация мониторов
+      description: Number of displays, relative layout (top/bottom/left/right), Dock position, and whether "Displays have separate Spaces" is enabled. / Число мониторов, расположение, позиция Dock и настройка «У мониторов разные рабочие пространства».
+      placeholder: "Built-in display + 1 external 27\" 4K monitor above, Dock at bottom, separate Spaces enabled"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      description: Describe how to reproduce the issue step by step. / Опишите пошагово, как воспроизвести проблему.
+      placeholder: |
+        1. Select profile / Выберите профиль ...
+        2. Enable / Включите ...
+        3. Action / Действие ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. actual behavior / Ожидаемое и фактическое поведение
+      description: What did you expect to happen, and what happened instead? / Что ожидалось и что произошло на самом деле?
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Anonymized sleep report or details (optional) / Обезличенный отчёт сна или детали (необязательно)
+      description: Paste only anonymized excerpts from MacDeskKit Reports. Remove any personal data before submitting. / Вставьте только обезличенные фрагменты отчёта MacDeskKit без личных данных.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_confirm
+    attributes:
+      label: Privacy check / Проверка приватности
+      options:
+        - label: I removed personal or sensitive information from any attached logs/reports / Я удалил(а) персональные данные из приложенных отчётов и логов
+          required: true

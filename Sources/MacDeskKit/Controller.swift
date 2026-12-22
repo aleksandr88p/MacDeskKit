@@ -236,7 +236,6 @@ final class Controller {
         displayObserver = nil
         refreshTask?.cancel()
         refreshTask = nil
-        stopDockMeasurement()
         cancelSleep(reason: "app_stop")
         clearManualCaffeine()
         cursorPortal.suspend()
@@ -304,20 +303,6 @@ final class Controller {
             enabled: preferences.cursorPortalEnabled && !preferences.paused,
             prompt: prompt
         )
-    }
-
-    func startDockMeasurement() {
-        if let detail = dock.startMeasurement() {
-            record("dock_measurement_start", detail)
-        } else if dock.measurement == nil {
-            record("dock_measurement_unavailable", "tap=\(dock.state.rawValue)")
-        }
-    }
-
-    func stopDockMeasurement() {
-        guard let (detail, samples) = dock.stopMeasurement() else { return }
-        record("dock_measurement_stop", detail)
-        if !samples.isEmpty { record("dock_measurement_samples", samples) }
     }
 
     func startCaffeine(_ mode: CaffeineMode, minutes: Int?) {
