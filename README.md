@@ -4,7 +4,7 @@
 
 # MacDeskKit
 
-**English** | [Русский](README.ru.md)
+**English** | [Русский](README.ru.md) · **Website:** [aleksandr88p.github.io/MacDeskKit](https://aleksandr88p.github.io/MacDeskKit/)
 
 <p align="left">
   <a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Latest Release" height="20" /></a>
