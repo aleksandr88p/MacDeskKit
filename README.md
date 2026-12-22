@@ -6,11 +6,8 @@
 
 **English** | [Русский](README.ru.md)
 
-<!-- After publishing the first GitHub Release, replace the static Version badge below with:
-<a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Latest Release" height="20" /></a>
--->
 <p align="left">
-  <a href="VERSION"><img src="https://img.shields.io/badge/Version-1.0.0-informational?style=flat" alt="Version 1.0.0" height="20" /></a>
+  <a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Latest Release" height="20" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="MIT License" height="20" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/macOS-14.0%2B-lightgrey?style=flat" alt="macOS 14.0+" height="20" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black?style=flat" alt="Apple Silicon arm64" height="20" /></a>
@@ -46,12 +43,12 @@ MacDeskKit is a lightweight, single-process macOS menu bar utility for MacBook. 
 
 ## Download and installation
 
-MacDeskKit v1.0.0 is prepared for free open-source distribution via **GitHub Releases** (DMG) without an Apple Developer ID certificate or Apple notarization. Until the public DMG release is published, you can build it locally from source.
+MacDeskKit is distributed free and open-source via **GitHub Releases** (DMG) without an Apple Developer ID certificate or Apple notarization.
 
 ### From a DMG (GitHub Releases)
 
-1. Download the `MacDeskKit-<version>.dmg` file from [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases) once published.
-2. Open the DMG and drag `MacDeskKit.app` into `/Applications`.
+1. Download `MacDeskKit-1.0.0.dmg` (or the latest `MacDeskKit-<version>.dmg`) from [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest).
+2. Open the DMG and drag `MacDeskKit.app` into `Applications`.
 3. Launch `MacDeskKit.app`. Because the app uses ad-hoc signing without Apple notarization, macOS Gatekeeper may block the first launch:
    - Open **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to MacDeskKit, and confirm.
    - Do **not** disable Gatekeeper or macOS system protections.
@@ -63,7 +60,7 @@ MacDeskKit v1.0.0 is prepared for free open-source distribution via **GitHub Rel
 sh Scripts/build-app.sh
 ```
 
-This builds `build/MacDeskKit.app` in Release mode (reading the version from [`VERSION`](VERSION)) with ad-hoc signing.
+This builds `build/MacDeskKit.app` in Release mode (reading the version from [`VERSION`](VERSION)) with ad-hoc signing. To package a DMG locally, run `sh Scripts/build-dmg.sh`.
 
 ## macOS permissions
 

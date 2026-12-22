@@ -6,11 +6,8 @@
 
 [English](README.md) | **Русский**
 
-<!-- После публикации первого GitHub Release замените статический бейдж версии ниже на динамический:
-<a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Последний релиз" height="20" /></a>
--->
 <p align="left">
-  <a href="VERSION"><img src="https://img.shields.io/badge/Version-1.0.0-informational?style=flat" alt="Версия 1.0.0" height="20" /></a>
+  <a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest"><img src="https://img.shields.io/github/v/release/aleksandr88p/MacDeskKit?label=Release&style=flat" alt="Последний релиз" height="20" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="Лицензия MIT" height="20" /></a>
   <a href="#системные-требования"><img src="https://img.shields.io/badge/macOS-14.0%2B-lightgrey?style=flat" alt="macOS 14.0+" height="20" /></a>
   <a href="#системные-требования"><img src="https://img.shields.io/badge/Apple%20Silicon-arm64-black?style=flat" alt="Apple Silicon arm64" height="20" /></a>
@@ -46,12 +43,12 @@ MacDeskKit — лёгкая однопроцессная утилита стро
 
 ## Скачивание и установка
 
-MacDeskKit v1.0.0 подготовлен к бесплатному распространению с открытым исходным кодом через **GitHub Releases** (DMG) без сертификата Apple Developer ID и нотариализации Apple. До публикации DMG-образа приложение можно собрать локально из исходного кода.
+MacDeskKit распространяется бесплатно с открытым исходным кодом через **GitHub Releases** (DMG) без сертификата Apple Developer ID и нотариализации Apple.
 
 ### Из DMG (GitHub Releases)
 
-1. После публикации скачайте `MacDeskKit-<версия>.dmg` со страницы [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases).
-2. Откройте DMG и перетащите `MacDeskKit.app` в `/Applications`.
+1. Скачайте `MacDeskKit-1.0.0.dmg` (или актуальный `MacDeskKit-<версия>.dmg`) со страницы [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest).
+2. Откройте DMG и перетащите `MacDeskKit.app` в `Applications`.
 3. Запустите `MacDeskKit.app`. Так как приложение подписано ad-hoc без нотариализации Apple, Gatekeeper может заблокировать первый запуск:
    - Откройте **Системные настройки → Конфиденциальность и безопасность**, прокрутите до раздела **Безопасность**, нажмите **Открыть всё равно** рядом с MacDeskKit и подтвердите запуск.
    - **Не отключайте** Gatekeeper и системную защиту macOS.
@@ -63,7 +60,7 @@ MacDeskKit v1.0.0 подготовлен к бесплатному распро�
 sh Scripts/build-app.sh
 ```
 
-Скрипт соберёт `build/MacDeskKit.app` в конфигурации Release (прочитав версию из [`VERSION`](VERSION)) с ad-hoc подписью.
+Скрипт соберёт `build/MacDeskKit.app` в конфигурации Release (прочитав версию из [`VERSION`](VERSION)) с ad-hoc подписью. Для локальной сборки DMG выполните `sh Scripts/build-dmg.sh`.
 
 ## Необходимые разрешения macOS
 

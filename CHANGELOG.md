@@ -2,7 +2,7 @@
 
 All notable changes to MacDeskKit are documented in this file.
 
-## [1.0.0]
+## [1.0.0] - 2026-12-22
 
 First public release of MacDeskKit for macOS (macOS 14.0+, Apple Silicon).
 
@@ -16,7 +16,7 @@ First public release of MacDeskKit for macOS (macOS 14.0+, Apple Silicon).
 - **Cursor Portal**: Proportional cross-display cursor transitions across the full opposing boundary (`0% → 0%` to `100% → 100%`) between neighboring displays, supporting dragging and hot corners on a shared `CGEventTap` with zero-suppression `CGEventSource`. Enabled by default, can be disabled by the user, and preserves native macOS behavior on ambiguous multi-display arrangements.
 - **Three-part local sleep reports**: On-demand 10-hour and 24-hour plain-text reports with (1) period summary (sleep, DarkWake, unwanted full wake, awake/powered-off/unknown time, wake reasons, retries, battery change), (2) per-session closed-lid breakdown, and (3) chronological technical log (`pmset -g log`, local `events.json`, and `pmset -g assertions`), plus one-click copy.
 - **Settings and About**: Bilingual interface (`System`, `Русский`, `English`), Launch at login (`SMAppService`), settings reset, and **About MacDeskKit** window displaying the app icon, version, author, MIT license, and GitHub link.
-- **Unified versioning**: Single `VERSION` source file used by `Scripts/build-app.sh` and future DMG packaging.
+- **Unified versioning**: Single `VERSION` source file used by `Scripts/build-app.sh` and `Scripts/build-dmg.sh`.
 
 ### Known limitations
 - Distributed free via GitHub Releases with ad-hoc code signing (without an Apple Developer ID certificate or Apple notarization).
