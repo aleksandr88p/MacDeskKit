@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MacDeskKit — Your Mac. Your rules.</title>
+  <meta name="description" content="Lightweight, open-source macOS menu bar utility for MacBook: reliable lid-close sleep with external monitors, flexible Caffeine, Cursor Portal, local sleep reports, and experimental Dock Lock." />
+  <meta name="keywords" content="MacDeskKit, macOS, MacBook, menu bar, Caffeine, Cursor Portal, Dock Lock, lid close sleep, Apple Silicon, open source" />
+  <meta name="author" content="Aleksandr Pylaev" />
+  <meta name="theme-color" content="#0f3d44" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f9f9" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://aleksandr88p.github.io/MacDeskKit/" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Assets/AppIcon.png" />
+  <link rel="apple-touch-icon" href="Assets/AppIcon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MacDeskKit" />
+  <meta property="og:title" content="MacDeskKit — Your Mac. Your rules." />
+  <meta property="og:description" content="Lightweight macOS menu bar utility for MacBook: reliable lid-close sleep, flexible Caffeine, Cursor Portal, local sleep reports, and experimental Dock Lock. Free & Open Source." />
+  <meta property="og:url" content="https://aleksandr88p.github.io/MacDeskKit/" />
+  <meta property="og:image" content="https://aleksandr88p.github.io/MacDeskKit/Assets/AppIcon.png" />
+  <meta property="og:image:alt" content="MacDeskKit app emblem" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MacDeskKit — Your Mac. Your rules." />
+  <meta name="twitter:description" content="Lightweight macOS menu bar utility for MacBook: reliable lid-close sleep, Caffeine, Cursor Portal, local sleep reports, and experimental Dock Lock." />
+  <meta name="twitter:image" content="https://aleksandr88p.github.io/MacDeskKit/Assets/AppIcon.png" />
+
+  <!-- Prevent flash of incorrect theme -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('mdk-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="MacDeskKit home">
+        <img class="brand-icon" src="Assets/AppIcon.png" alt="" width="32" height="32" />
+        <span class="brand-name">MacDeskKit</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#docs" data-i18n="nav.docs">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm nav-download js-download-link" href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" rel="noopener">
+          <span data-i18n="nav.download">Download</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#docs" data-i18n="nav.docs">Docs</a>
+        <a class="btn btn-primary js-download-link" href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" rel="noopener">
+          <span data-i18n="hero.download">Download for macOS</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-emblem-wrap">
+            <img class="hero-emblem" src="Assets/AppIcon.png" alt="MacDeskKit emblem" width="96" height="96" />
+          </div>
+
+          <div class="version-pill">
+            <span class="version-dot" aria-hidden="true"></span>
+            <span class="js-version-wrap" hidden>
+              <span class="js-version-label"></span>
+              <span class="pill-sep" aria-hidden="true">·</span>
+            </span>
+            <span class="js-version-status" data-i18n="hero.latestReleaseFallback">Latest release on GitHub</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.headline">Your Mac. Your rules.</h1>
+
+          <p class="hero-subtitle" data-i18n="hero.description">
+            A lightweight macOS menu bar utility for MacBook. Reliable lid-close sleep with external monitors, flexible Caffeine, proportional Cursor Portal, local sleep reports, and experimental Dock Lock — all in one quiet, native app.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg js-download-link" id="hero-download-btn" href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.download">Download for macOS</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/aleksandr88p/MacDeskKit" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span data-i18n="hero.github">View on GitHub</span>
+            </a>
+          </div>
+
+          <p class="release-meta" id="release-meta" aria-live="polite">
+            <span class="js-release-asset" data-i18n="hero.releaseFallbackMeta">macOS DMG · GitHub Releases</span>
+            <span class="js-release-size-wrap" hidden>
+              <span class="pill-sep" aria-hidden="true">·</span>
+              <span class="js-release-size"></span>
+            </span>
+          </p>
+
+          <ul class="hero-badges" aria-label="Key specifications">
+            <li>macOS 14+</li>
+            <li>Apple Silicon</li>
+            <li data-i18n="hero.badgeOpenSource">Free &amp; Open Source</li>
+            <li data-i18n="hero.badgeLicense">MIT License</li>
+          </ul>
+        </div>
+
+        <!-- Visual Interface Showcase -->
+        <div class="hero-showcase reveal" aria-label="MacDeskKit interface preview">
+          <div class="showcase-stage">
+            <div class="showcase-menubar">
+              <img src="docs/screenshots/menu-bar-icon.png" alt="MacDeskKit menu bar icon with Caffeine indicator dot" width="248" height="37" loading="eager" />
+            </div>
+            <div class="showcase-windows">
+              <figure class="showcase-card showcase-menu">
+                <button type="button" class="showcase-zoom" data-gallery-index="0" aria-label="Zoom main menu screenshot">
+                  <img src="docs/screenshots/menu-overview.png" alt="MacDeskKit main menu dropdown showing Normal profile, active Caffeine timer, lid policy, Dock Lock, and Cursor Portal" width="329" height="319" loading="eager" />
+                </button>
+                <figcaption data-i18n="showcase.menuCaption">Menu bar control center</figcaption>
+              </figure>
+              <figure class="showcase-card showcase-settings">
+                <button type="button" class="showcase-zoom" data-gallery-index="1" aria-label="Zoom settings window screenshot">
+                  <img src="docs/screenshots/settings-window.png" alt="MacDeskKit Settings window with language, lid sleep delay, retry on wake, launch at login, Dock Lock, and Cursor Portal" width="494" height="475" loading="eager" />
+                </button>
+                <figcaption data-i18n="showcase.settingsCaption">Clean native Settings</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="features.eyebrow">Core Capabilities</p>
+          <h2 class="section-title" data-i18n="features.title">Built for everyday MacBook workflows</h2>
+          <p class="section-lead" data-i18n="features.lead">
+            The MacDeskKit macOS app is event-driven, single-process, and completely local — no background polling, no network requests from the app, and no input logging.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="8" height="16" rx="1.5"></rect>
+                <rect x="14" y="7" width="8" height="10" rx="1.5"></rect>
+                <path d="M10 12h4"></path>
+                <polyline points="12.5 10.5 14 12 12.5 13.5"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="features.cursorPortal.title">Cursor Portal</h3>
+            <p data-i18n="features.cursorPortal.desc">
+              Move the cursor proportionally across the entire opposing edge of neighboring monitors (0% → 0% to 100% → 100%), even when screens differ in size or alignment — including while dragging windows. Enabled by default and toggleable anytime.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                  <path d="M7 20h10"></path>
+                  <rect x="8" y="13" width="8" height="2" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="tag-badge" data-i18n="tags.experimental">Experimental</span>
+            </div>
+            <h3 data-i18n="features.dockLock.title">Dock Lock</h3>
+            <p data-i18n="features.dockLock.desc">
+              Opt-in bottom-edge filter that helps keep the Dock on your MacBook display without turning off separate Spaces. Hold Option to bypass. Unintended jumps are rare in testing, though occasional cases may still occur.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="2" x2="6" y2="4"></line>
+                <line x1="10" y1="2" x2="10" y2="4"></line>
+                <line x1="14" y1="2" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="features.caffeine.title">Caffeine</h3>
+            <p data-i18n="features.caffeine.desc">
+              Keep either the system only or both display and system awake using quick presets, a custom timer (up to 7 days), or indefinitely. Includes one-click toggle, optional auto-off on battery, and a subtle menu bar dot.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="features.lidControl.title">Lid-Close Sleep Control</h3>
+            <p data-i18n="features.lidControl.desc">
+              Put your MacBook to sleep reliably when closing the lid — even on AC power with an external display attached — or switch to Desktop mode when you want to keep working with the lid closed.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-head">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+              </div>
+              <span class="tag-badge" data-i18n="tags.experimental">Experimental</span>
+            </div>
+            <h3 data-i18n="features.retryOnWake.title">Retry on Wake</h3>
+            <p data-i18n="features.retryOnWake.desc">
+              If peripherals or system events trigger an unwanted full wake while the lid is closed, MacDeskKit can return the Mac to sleep on a configurable schedule (default 10 min, max 5 attempts) without interfering with DarkWake or Desktop mode.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="2" y1="14" x2="6" y2="14"></line>
+                <line x1="10" y1="8" x2="14" y2="8"></line>
+                <line x1="18" y1="16" x2="22" y2="16"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="features.profiles.title">Desktop Management Profiles</h3>
+            <p data-i18n="features.profiles.desc">
+              Switch between five built-in profiles — Normal, Work, Desktop, Background, and Night — to apply the right combination of lid-close policy and Caffeine behavior in a single click.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="features.reports.title">Local Sleep Reports</h3>
+            <p data-i18n="features.reports.desc">
+              Generate on-demand 10- and 24-hour plain-text reports summarizing sleep time, DarkWake, unwanted full wakes, closed-lid sessions, wake reasons, and active power assertions — stored and processed locally.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="features.launchAtLogin.title">Launch at Login</h3>
+            <p data-i18n="features.launchAtLogin.desc">
+              Starts automatically with macOS via native Login Items (SMAppService). Includes full English and Russian interface support and stays completely idle in the background until needed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="screenshots.eyebrow">Interface</p>
+          <h2 class="section-title" data-i18n="screenshots.title">Native macOS look and feel</h2>
+          <p class="section-lead" data-i18n="screenshots.lead">
+            Every screenshot below is captured directly from MacDeskKit. Click any image to inspect it up close.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="0" aria-label="Open screenshot: Main menu">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-overview.png" alt="Main menu bar dropdown" width="329" height="319" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.0.title">Main menu</span>
+                <span class="gallery-desc" data-i18n="gallery.items.0.desc">Quick access to profiles, Caffeine, lid policy, Dock Lock, Cursor Portal, and reports.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="1" aria-label="Open screenshot: Settings window">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/settings-window.png" alt="Settings window" width="494" height="475" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.1.title">Settings window</span>
+                <span class="gallery-desc" data-i18n="gallery.items.1.desc">Language, lid sleep delay, Retry on Wake schedule, Launch at login, and display modules.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="2" aria-label="Open screenshot: Profiles submenu">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-profiles.png" alt="Profiles submenu" width="441" height="130" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.2.title">Profiles</span>
+                <span class="gallery-desc" data-i18n="gallery.items.2.desc">Five built-in profiles covering Normal, Work, Desktop, Background, and Night setups.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="3" aria-label="Open screenshot: Caffeine submenu">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-caffeine.png" alt="Caffeine submenu" width="498" height="79" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.3.title">Caffeine modes</span>
+                <span class="gallery-desc" data-i18n="gallery.items.3.desc">Keep the system or display awake with presets, custom timers, or indefinitely.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="4" aria-label="Open screenshot: Lid-close policy submenu">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-lid-policy.png?v=2" alt="Lid policy submenu" width="457" height="127" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.4.title">Lid-close policy</span>
+                <span class="gallery-desc" data-i18n="gallery.items.4.desc">Switch between forced sleep, Desktop mode, or macOS default lid behavior.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="5" aria-label="Open screenshot: Sleep reports submenu">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-reports.png" alt="Reports submenu" width="474" height="80" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.5.title">Local sleep reports</span>
+                <span class="gallery-desc" data-i18n="gallery.items.5.desc">Copy or inspect 10- and 24-hour sleep summaries, session breakdowns, and power assertions.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="6" aria-label="Open screenshot: Menu bar icon">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/menu-bar-icon.png" alt="Menu bar icon with Caffeine dot" width="248" height="37" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.6.title">Menu bar icon</span>
+                <span class="gallery-desc" data-i18n="gallery.items.6.desc">Monochrome icon with a subtle indicator dot whenever Caffeine is active.</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-trigger" data-gallery-index="7" aria-label="Open screenshot: About MacDeskKit">
+              <div class="gallery-frame">
+                <img src="docs/screenshots/about-window.png" alt="About MacDeskKit window" width="319" height="268" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="gallery-title" data-i18n="gallery.items.7.title">About MacDeskKit</span>
+                <span class="gallery-desc" data-i18n="gallery.items.7.desc">Version info, MIT license, and direct repository link.</span>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation & Requirements -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="install.eyebrow">Getting Started</p>
+          <h2 class="section-title" data-i18n="install.title">Installation &amp; requirements</h2>
+          <p class="section-lead" data-i18n="install.lead">
+            MacDeskKit is distributed free as a signed-locally (ad-hoc) DMG on GitHub Releases, or you can build it from source.
+          </p>
+        </div>
+
+        <div class="install-steps reveal">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="install.steps.0.title">Download the DMG</h3>
+            <p data-i18n="install.steps.0.desc">
+              Get the latest release image for Apple Silicon from GitHub Releases.
+            </p>
+            <a class="btn btn-primary btn-sm js-download-link" href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" rel="noopener">
+              <span data-i18n="install.downloadBtn">Download DMG</span>
+              <span class="btn-meta js-version-label" hidden></span>
+            </a>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="install.steps.1.title">Install to Applications</h3>
+            <p data-i18n="install.steps.1.desc">
+              Open the downloaded DMG and drag MacDeskKit.app into your Applications folder.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="install.steps.2.title">First launch (no notarization)</h3>
+            <p data-i18n="install.steps.2.desc">
+              MacDeskKit is free and open-source without an Apple Developer ID or notarization. If Gatekeeper blocks the first launch, open System Settings → Privacy &amp; Security → Security and click “Open Anyway”. Do not disable Gatekeeper.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3 data-i18n="install.steps.3.title">Accessibility permission</h3>
+            <p data-i18n="install.steps.3.desc">
+              Grant Accessibility access in System Settings → Privacy &amp; Security → Accessibility to use Cursor Portal and Dock Lock. All other features work without Accessibility.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card reveal">
+            <h3 data-i18n="install.requirements.title">System requirements</h3>
+            <ul class="clean-list">
+              <li data-i18n="install.requirements.items.0"><strong>macOS 14.0 (Sonoma) or later</strong> — tested on MacBook Air M4 (Apple Silicon).</li>
+              <li data-i18n="install.requirements.items.1"><strong>Apple Silicon (arm64)</strong> — Intel Macs are not supported by the prebuilt DMG.</li>
+              <li data-i18n="install.requirements.items.2"><strong>MacBook hardware</strong> — designed for laptops with a built-in display and lid sensor; external display features require a connected monitor.</li>
+              <li data-i18n="install.requirements.items.3"><strong>Optional source build</strong> — Swift 6.0+ and Apple Command Line Tools (<code>sh Scripts/build-app.sh</code>).</li>
+            </ul>
+          </article>
+
+          <article class="info-card reveal">
+            <h3 data-i18n="install.limitations.title">Known limitations</h3>
+            <ul class="clean-list">
+              <li data-i18n="install.limitations.items.0"><strong>No Apple Developer ID / notarization</strong> — ad-hoc signed; first launch requires “Open Anyway”, and Accessibility may need to be re-enabled after updates.</li>
+              <li data-i18n="install.limitations.items.1"><strong>Three or more displays</strong> — Cursor Portal and Dock Lock have been physically verified on a MacBook with one external monitor; setups with 3+ displays are not yet physically tested.</li>
+              <li data-i18n="install.limitations.items.2"><strong>Experimental Dock Lock</strong> — targets the built-in display with bottom Dock and separate Spaces; occasional unintended jumps may still happen.</li>
+              <li data-i18n="install.limitations.items.3"><strong>Bluetooth &amp; system wakes</strong> — macOS always controls final sleep; turning off wake-triggering Bluetooth peripherals or enabling Retry on Wake is recommended.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="roadmap.eyebrow">Future Directions</p>
+          <h2 class="section-title" data-i18n="roadmap.title">Roadmap</h2>
+          <p class="section-lead" data-i18n="roadmap.lead">
+            Planned directions after v1.0.0. Items are not tied to specific future versions or release dates and may evolve based on feedback and macOS constraints.
+          </p>
+        </div>
+
+        <ul class="roadmap-grid">
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.0.title">Bluetooth disconnect &amp; restore research</h3>
+            <p data-i18n="roadmap.items.0.desc">Investigate reliable, macOS-compliant ways to prevent Bluetooth peripherals from waking a closed MacBook and restore connections cleanly.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.1.title">Thermal &amp; temperature research</h3>
+            <p data-i18n="roadmap.items.1.desc">Explore lightweight, public-API-friendly monitoring of thermal state and temperature alongside sleep and workload diagnostics.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.2.title">Expanded multi-monitor support</h3>
+            <p data-i18n="roadmap.items.2.desc">Physical verification and refinement of Cursor Portal and Dock Lock on setups with three or more displays and complex layouts.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.3.title">Dock Lock improvements</h3>
+            <p data-i18n="roadmap.items.3.desc">Continue refining edge behavior, target display selection, and reliability with minimal energy overhead and no private APIs.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.4.title">Custom profiles</h3>
+            <p data-i18n="roadmap.items.4.desc">Create and edit custom profiles combining Caffeine modes, lid-close policies, and module toggles.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.5.title">Automatic profile switching</h3>
+            <p data-i18n="roadmap.items.5.desc">Event-driven profile switching based on power source, connected monitors, or context rules without background polling.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.6.title">Global keyboard shortcuts</h3>
+            <p data-i18n="roadmap.items.6.desc">Optional user-defined hotkeys for toggling Caffeine, switching profiles, or triggering Sleep Now.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.7.title">Apple Shortcuts integration</h3>
+            <p data-i18n="roadmap.items.7.desc">Expose core MacDeskKit actions to Apple Shortcuts for personal macOS automations.</p>
+          </li>
+          <li class="roadmap-item reveal">
+            <h3 data-i18n="roadmap.items.8.title">Extended sleep statistics</h3>
+            <p data-i18n="roadmap.items.8.desc">Longer local history windows, clearer trend summaries, and refined wake-reason breakdowns — kept 100% local.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Documentation & Feedback -->
+    <section class="section" id="docs">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="docs.eyebrow">Resources</p>
+          <h2 class="section-title" data-i18n="docs.title">Documentation &amp; feedback</h2>
+          <p class="section-lead" data-i18n="docs.lead">
+            Explore the full manuals, inspect the open-source codebase, or share a bug report or feature idea on GitHub.
+          </p>
+        </div>
+
+        <div class="links-grid reveal">
+          <div class="link-group">
+            <h3 data-i18n="docs.groups.releases">Releases &amp; Source</h3>
+            <ul>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.latestRelease">Latest GitHub Release</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/releases" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.allReleases">All Releases</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.sourceCode">Source Code on GitHub</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
+                  <span>CHANGELOG.md</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="link-group">
+            <h3 data-i18n="docs.groups.guides">Guides &amp; Roadmap</h3>
+            <ul>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.guideEn">User Guide (English)</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/blob/main/docs/USER_GUIDE.ru.md" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.guideRu">Руководство пользователя (Русский)</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a id="roadmap-doc-link" href="https://github.com/aleksandr88p/MacDeskKit/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.roadmap">Roadmap</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="link-group">
+            <h3 data-i18n="docs.groups.feedback">Feedback</h3>
+            <ul>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.bugReport">Bug Report</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/aleksandr88p/MacDeskKit/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="docs.links.featureRequest">Feature Request</span>
+                  <span class="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="Assets/AppIcon.png" alt="" width="24" height="24" />
+        <span>MacDeskKit</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.author">Author: Aleksandr Pylaev</span>
+        <span class="pill-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/aleksandr88p/MacDeskKit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
+        <span class="pill-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/aleksandr88p/MacDeskKit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-header">
+        <div>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-desc" id="lightbox-desc"></p>
+        </div>
+        <button type="button" class="icon-btn lightbox-close" data-lightbox-close aria-label="Close preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" class="icon-btn lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <button type="button" class="icon-btn lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
