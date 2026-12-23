@@ -16,6 +16,11 @@
 
 MacDeskKit is a lightweight, single-process macOS menu bar utility for MacBook. It helps your MacBook sleep reliably when you close the lid with an external monitor connected, keeps your Mac or screen awake on demand (Caffeine), moves your cursor smoothly across mismatched monitors (**Cursor Portal**), generates local sleep reports, and includes an experimental **Dock Lock**.
 
+**Download:** [Latest DMG on GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest) (macOS 14.0+, Apple Silicon `arm64`)
+
+> [!IMPORTANT]
+> **First launch (no Apple notarization):** MacDeskKit is an independent, free, open-source app and is not notarized by Apple, so macOS may display a security warning on first launch. Download MacDeskKit only from the official [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest) page and follow the [step-by-step installation guide](docs/USER_GUIDE.md#installation-and-first-launch) (also available on the [website](https://aleksandr88p.github.io/MacDeskKit/#install)).
+
 ## Why MacDeskKit?
 
 - **Reliable lid-close sleep & Desktop mode**: Request system sleep when closing the lid even on AC power with an external monitor, or switch to **Desktop** to keep working with the lid closed. Five built-in profiles (`Normal`, `Work`, `Desktop`, `Background`, `Night`) cover everyday setups.
@@ -44,16 +49,17 @@ MacDeskKit is a lightweight, single-process macOS menu bar utility for MacBook. 
 
 ## Download and installation
 
-MacDeskKit is distributed free and open-source via **GitHub Releases** (DMG) without an Apple Developer ID certificate or Apple notarization.
+MacDeskKit is distributed free and open-source via official **[GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest)** (DMG) without Apple notarization.
 
-### From a DMG (GitHub Releases)
+> [!NOTE]
+> Because MacDeskKit is not notarized by Apple, macOS will block the first launch until you allow it in **System Settings → Privacy & Security**. See the full **[step-by-step installation guide with screenshots](docs/USER_GUIDE.md#installation-and-first-launch)** (or on the [official website](https://aleksandr88p.github.io/MacDeskKit/#install)).
 
-1. Download `MacDeskKit-1.0.0.dmg` (or the latest `MacDeskKit-<version>.dmg`) from [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest).
-2. Open the DMG and drag `MacDeskKit.app` into `Applications`.
-3. Launch `MacDeskKit.app`. Because the app uses ad-hoc signing without Apple notarization, macOS Gatekeeper may block the first launch:
-   - Open **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to MacDeskKit, and confirm.
-   - Do **not** disable Gatekeeper or macOS system protections.
-4. Look for the monochrome apple-and-gear icon in the menu bar.
+### Quick steps (DMG)
+
+1. Download the latest `MacDeskKit-<version>.dmg` from official [GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest).
+2. Open the DMG, drag `MacDeskKit.app` into `Applications`, and try to launch it.
+3. Click **Done** on the **“MacDeskKit” Not Opened** dialog, then open **System Settings → Privacy & Security → Security**, click **Open Anyway** next to MacDeskKit, and confirm **Open Anyway** in the confirmation dialog. Do **not** disable Gatekeeper.
+4. Look for the monochrome apple-and-gear icon in the menu bar. For **Cursor Portal** and **Dock Lock**, separately grant Accessibility permission in **System Settings → Privacy & Security → Accessibility** (see [Accessibility permission](docs/USER_GUIDE.md#accessibility-permission-for-cursor-portal-and-dock-lock)).
 
 ### Build from source
 

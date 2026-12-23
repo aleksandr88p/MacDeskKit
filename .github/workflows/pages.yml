@@ -31,7 +31,7 @@ jobs:
           mkdir -p _site/Assets _site/docs/screenshots
           cp -r website/. _site/
           cp Assets/AppIcon.png _site/Assets/AppIcon.png
-          cp docs/screenshots/*.png _site/docs/screenshots/
+          cp -r docs/screenshots/. _site/docs/screenshots/
           touch _site/.nojekyll
 
       - name: Setup Pages

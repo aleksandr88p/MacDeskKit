@@ -161,6 +161,23 @@
             </span>
           </p>
 
+          <div class="hero-notice" role="note" aria-label="First launch notice">
+            <svg class="hero-notice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div class="hero-notice-body">
+              <p class="hero-notice-text" data-i18n="hero.notarizationNotice">
+                <strong>First launch note:</strong> MacDeskKit is not notarized by Apple, so macOS may show a security warning on first launch.
+              </p>
+              <a class="hero-notice-link" href="#install">
+                <span data-i18n="hero.installGuideLink">Step-by-step installation guide</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
           <ul class="hero-badges" aria-label="Key specifications">
             <li>macOS 14+</li>
             <li>Apple Silicon</li>
@@ -206,19 +223,44 @@
         </div>
 
         <div class="features-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="8" height="16" rx="1.5"></rect>
-                <rect x="14" y="7" width="8" height="10" rx="1.5"></rect>
-                <path d="M10 12h4"></path>
-                <polyline points="12.5 10.5 14 12 12.5 13.5"></polyline>
-              </svg>
+          <article class="feature-card feature-card-featured reveal" id="cursor-portal">
+            <div class="feature-split">
+              <div class="feature-split-copy">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="8" height="16" rx="1.5"></rect>
+                    <rect x="14" y="7" width="8" height="10" rx="1.5"></rect>
+                    <path d="M10 12h4"></path>
+                    <polyline points="12.5 10.5 14 12 12.5 13.5"></polyline>
+                  </svg>
+                </div>
+                <h3 data-i18n="features.cursorPortal.title">Cursor Portal</h3>
+                <p data-i18n="features.cursorPortal.desc">
+                  Move the cursor proportionally across the entire opposing edge of neighboring monitors (0% → 0% to 100% → 100%), even when screens differ in size or alignment — including while dragging windows. Enabled by default and toggleable anytime.
+                </p>
+              </div>
+              <figure class="feature-video-figure">
+                <div class="feature-video-frame">
+                  <video
+                    id="cursor-portal-video"
+                    class="feature-video"
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="media/cursor-portal-poster.jpg"
+                    width="1280"
+                    height="720"
+                  >
+                    <source src="media/cursor-portal-demo.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption class="feature-video-caption" data-i18n="features.cursorPortal.videoCaption">
+                  Animated demonstration of Cursor Portal
+                </figcaption>
+              </figure>
             </div>
-            <h3 data-i18n="features.cursorPortal.title">Cursor Portal</h3>
-            <p data-i18n="features.cursorPortal.desc">
-              Move the cursor proportionally across the entire opposing edge of neighboring monitors (0% → 0% to 100% → 100%), even when screens differ in size or alignment — including while dragging windows. Enabled by default and toggleable anytime.
-            </p>
           </article>
 
           <article class="feature-card reveal">
@@ -449,49 +491,118 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow" data-i18n="install.eyebrow">Getting Started</p>
-          <h2 class="section-title" data-i18n="install.title">Installation &amp; requirements</h2>
+          <h2 class="section-title" data-i18n="install.title">Installation &amp; first launch</h2>
           <p class="section-lead" data-i18n="install.lead">
-            MacDeskKit is distributed free as a signed-locally (ad-hoc) DMG on GitHub Releases, or you can build it from source.
+            Download the DMG from GitHub Releases and follow the four steps below to open MacDeskKit for the first time.
           </p>
         </div>
 
-        <div class="install-steps reveal">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h3 data-i18n="install.steps.0.title">Download the DMG</h3>
-            <p data-i18n="install.steps.0.desc">
-              Get the latest release image for Apple Silicon from GitHub Releases.
-            </p>
+        <aside class="developer-note reveal" aria-labelledby="developer-note-title">
+          <div class="developer-note-head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <h3 id="developer-note-title" data-i18n="install.developerNote.title">A note from the developer</h3>
+          </div>
+          <div class="developer-note-body">
+            <p data-i18n="install.developerNote.p1">MacDeskKit is an independent, free and open-source project that I originally built to solve problems in my own daily Mac workflow.</p>
+            <p data-i18n="install.developerNote.p2">Currently, the app is not notarized by Apple, as I am not enrolled in Apple's paid Developer Program. Because of this, macOS may display a security warning on first launch.</p>
+            <p data-i18n="install.developerNote.p3">If the project gains a wider audience, I may consider Apple notarization in the future.</p>
+            <p data-i18n="install.developerNote.p4">Please download MacDeskKit only from the official GitHub Releases page.</p>
+          </div>
+          <div class="developer-note-actions">
             <a class="btn btn-primary btn-sm js-download-link" href="https://github.com/aleksandr88p/MacDeskKit/releases/latest" rel="noopener">
               <span data-i18n="install.downloadBtn">Download DMG</span>
               <span class="btn-meta js-version-label" hidden></span>
             </a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/aleksandr88p/MacDeskKit/releases" target="_blank" rel="noopener noreferrer" data-i18n="install.releasesPageBtn">
+              Official GitHub Releases
+            </a>
           </div>
+        </aside>
 
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h3 data-i18n="install.steps.1.title">Install to Applications</h3>
+        <div class="install-steps-guide" id="install-steps">
+          <article class="step-guide-card reveal">
+            <div class="step-guide-head">
+              <span class="step-num">1</span>
+              <h3 data-i18n="install.steps.0.title">Move to Applications and launch</h3>
+            </div>
+            <p data-i18n="install.steps.0.desc">
+              Open the downloaded DMG, drag <strong>MacDeskKit</strong> into the <strong>Applications</strong> folder, and try to open it.
+            </p>
+            <button type="button" class="step-shot-trigger" data-lightbox-group="install" data-lightbox-index="0" aria-label="Zoom step 1 screenshot">
+              <img src="docs/screenshots/install-step-1-applications.jpg" alt="DMG window with MacDeskKit app icon and Applications folder" width="864" height="504" loading="lazy" />
+            </button>
+          </article>
+
+          <article class="step-guide-card reveal">
+            <div class="step-guide-head">
+              <span class="step-num">2</span>
+              <h3 data-i18n="install.steps.1.title">Click “Done” on the macOS warning</h3>
+            </div>
             <p data-i18n="install.steps.1.desc">
-              Open the downloaded DMG and drag MacDeskKit.app into your Applications folder.
+              macOS will display <strong>“MacDeskKit” Not Opened</strong> because the app is not notarized by Apple. Click <strong>Done</strong> (do not move it to Bin).
             </p>
-          </div>
+            <button type="button" class="step-shot-trigger" data-lightbox-group="install" data-lightbox-index="1" aria-label="Zoom step 2 screenshot">
+              <img src="docs/screenshots/install-step-2-not-opened.jpg" alt="macOS dialog showing MacDeskKit Not Opened with Done and Move to Bin buttons" width="514" height="450" loading="lazy" />
+            </button>
+          </article>
 
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3 data-i18n="install.steps.2.title">First launch (no notarization)</h3>
+          <article class="step-guide-card reveal">
+            <div class="step-guide-head">
+              <span class="step-num">3</span>
+              <h3 data-i18n="install.steps.2.title">Allow in Privacy &amp; Security</h3>
+            </div>
             <p data-i18n="install.steps.2.desc">
-              MacDeskKit is free and open-source without an Apple Developer ID or notarization. If Gatekeeper blocks the first launch, open System Settings → Privacy &amp; Security → Security and click “Open Anyway”. Do not disable Gatekeeper.
+              Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to MacDeskKit if you trust the source.
             </p>
-          </div>
+            <button type="button" class="step-shot-trigger" data-lightbox-group="install" data-lightbox-index="2" aria-label="Zoom step 3 screenshot">
+              <img src="docs/screenshots/install-step-3-privacy-security.jpg" alt="System Settings Privacy and Security pane showing Open Anyway button for MacDeskKit" width="692" height="206" loading="lazy" />
+            </button>
+          </article>
 
-          <div class="step-card">
-            <span class="step-num">4</span>
-            <h3 data-i18n="install.steps.3.title">Accessibility permission</h3>
+          <article class="step-guide-card reveal">
+            <div class="step-guide-head">
+              <span class="step-num">4</span>
+              <h3 data-i18n="install.steps.3.title">Confirm first launch</h3>
+            </div>
             <p data-i18n="install.steps.3.desc">
-              Grant Accessibility access in System Settings → Privacy &amp; Security → Accessibility to use Cursor Portal and Dock Lock. All other features work without Accessibility.
+              In the <strong>Open “MacDeskKit”?</strong> dialog, click <strong>Open Anyway</strong> (authenticate if prompted). You only need to do this once — the icon will appear in the menu bar.
             </p>
-          </div>
+            <button type="button" class="step-shot-trigger" data-lightbox-group="install" data-lightbox-index="3" aria-label="Zoom step 4 screenshot">
+              <img src="docs/screenshots/install-step-4-open-anyway.jpg" alt="Confirmation dialog Open MacDeskKit with Open Anyway button" width="256" height="323" loading="lazy" />
+            </button>
+          </article>
         </div>
+
+        <article class="accessibility-card reveal" id="accessibility-permission">
+          <div class="accessibility-head">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2"></circle>
+                <path d="M5 9h14"></path>
+                <path d="M12 9v5"></path>
+                <path d="M9 20l3-6 3 6"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="tag-badge accessibility-badge" data-i18n="install.accessibility.badge">Separate permission</span>
+              <h3 data-i18n="install.accessibility.title">Accessibility permission (for Cursor Portal &amp; Dock Lock)</h3>
+            </div>
+          </div>
+          <p class="accessibility-lead" data-i18n="install.accessibility.lead">
+            Granting Accessibility access is separate from the first-launch approval above. It is required only for <strong>Cursor Portal</strong> and <strong>Dock Lock</strong>; all other features (profiles, lid-close sleep, Caffeine, local sleep reports) work without it.
+          </p>
+          <p class="accessibility-path">
+            <strong data-i18n="install.accessibility.pathLabel">Path in System Settings:</strong>
+            <code data-i18n="install.accessibility.pathValue">System Settings → Privacy &amp; Security → Accessibility</code>
+          </p>
+          <ol class="accessibility-steps">
+            <li data-i18n="install.accessibility.steps.0">Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</li>
+            <li data-i18n="install.accessibility.steps.1">Find <strong>MacDeskKit</strong> in the list and switch the toggle <strong>on</strong> (or click <strong>+</strong> and select <code>MacDeskKit.app</code> from <code>Applications</code>).</li>
+            <li data-i18n="install.accessibility.steps.2">Confirm with your macOS password or Touch ID if prompted. Because the app is ad-hoc signed, macOS may ask you to re-enable this toggle after updating.</li>
+          </ol>
+        </article>
 
         <div class="info-grid">
           <article class="info-card reveal">

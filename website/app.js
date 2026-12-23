@@ -20,6 +20,13 @@
     { src: 'docs/screenshots/about-window.png', width: 319, height: 268 }
   ];
 
+  var INSTALL_IMAGES = [
+    { src: 'docs/screenshots/install-step-1-applications.jpg', width: 864, height: 504 },
+    { src: 'docs/screenshots/install-step-2-not-opened.jpg', width: 514, height: 450 },
+    { src: 'docs/screenshots/install-step-3-privacy-security.jpg', width: 692, height: 206 },
+    { src: 'docs/screenshots/install-step-4-open-anyway.jpg', width: 256, height: 323 }
+  ];
+
   var TRANSLATIONS = {
     en: {
       meta: {
@@ -51,6 +58,8 @@
         description: 'A lightweight macOS menu bar utility for MacBook. Reliable lid-close sleep with external monitors, flexible Caffeine, proportional Cursor Portal, local sleep reports, and experimental Dock Lock — all in one quiet, native app.',
         download: 'Download for macOS',
         github: 'View on GitHub',
+        notarizationNotice: '<strong>First launch note:</strong> MacDeskKit is not notarized by Apple, so macOS may show a security warning on first launch.',
+        installGuideLink: 'Step-by-step installation guide',
         badgeOpenSource: 'Free & Open Source',
         badgeLicense: 'MIT License'
       },
@@ -67,7 +76,8 @@
         lead: 'The MacDeskKit macOS app is event-driven, single-process, and completely local — no background polling, no network requests from the app, and no input logging.',
         cursorPortal: {
           title: 'Cursor Portal',
-          desc: 'Move the cursor proportionally across the entire opposing edge of neighboring monitors (0% → 0% to 100% → 100%), even when screens differ in size or alignment — including while dragging windows. Enabled by default and toggleable anytime.'
+          desc: 'Move the cursor proportionally across the entire opposing edge of neighboring monitors (0% → 0% to 100% → 100%), even when screens differ in size or alignment — including while dragging windows. Enabled by default and toggleable anytime.',
+          videoCaption: 'Animated demonstration of Cursor Portal'
         },
         dockLock: {
           title: 'Dock Lock',
@@ -117,15 +127,47 @@
       },
       install: {
         eyebrow: 'Getting Started',
-        title: 'Installation & requirements',
-        lead: 'MacDeskKit is distributed free as a signed-locally (ad-hoc) DMG on GitHub Releases, or you can build it from source.',
+        title: 'Installation & first launch',
+        lead: 'Download the DMG from GitHub Releases and follow the four steps below to open MacDeskKit for the first time.',
         downloadBtn: 'Download DMG',
+        releasesPageBtn: 'Official GitHub Releases',
+        developerNote: {
+          title: 'A note from the developer',
+          p1: 'MacDeskKit is an independent, free and open-source project that I originally built to solve problems in my own daily Mac workflow.',
+          p2: 'Currently, the app is not notarized by Apple, as I am not enrolled in Apple\'s paid Developer Program. Because of this, macOS may display a security warning on first launch.',
+          p3: 'If the project gains a wider audience, I may consider Apple notarization in the future.',
+          p4: 'Please download MacDeskKit only from the official GitHub Releases page.'
+        },
         steps: [
-          { title: 'Download the DMG', desc: 'Get the latest release image for Apple Silicon from GitHub Releases.' },
-          { title: 'Install to Applications', desc: 'Open the downloaded DMG and drag MacDeskKit.app into your Applications folder.' },
-          { title: 'First launch (no notarization)', desc: 'MacDeskKit is free and open-source without an Apple Developer ID or notarization. If Gatekeeper blocks the first launch, open System Settings → Privacy & Security → Security and click “Open Anyway”. Do not disable Gatekeeper.' },
-          { title: 'Accessibility permission', desc: 'Grant Accessibility access in System Settings → Privacy & Security → Accessibility to use Cursor Portal and Dock Lock. All other features work without Accessibility.' }
+          {
+            title: 'Move to Applications and launch',
+            desc: 'Open the downloaded DMG, drag <strong>MacDeskKit</strong> into the <strong>Applications</strong> folder, and try to open it.'
+          },
+          {
+            title: 'Click “Done” on the macOS warning',
+            desc: 'macOS will display <strong>“MacDeskKit” Not Opened</strong> because the app is not notarized by Apple. Click <strong>Done</strong> (do not move it to Bin).'
+          },
+          {
+            title: 'Allow in Privacy & Security',
+            desc: 'Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to MacDeskKit if you trust the source.'
+          },
+          {
+            title: 'Confirm first launch',
+            desc: 'In the <strong>Open “MacDeskKit”?</strong> dialog, click <strong>Open Anyway</strong> (authenticate if prompted). You only need to do this once — the icon will appear in the menu bar.'
+          }
         ],
+        accessibility: {
+          badge: 'Separate permission',
+          title: 'Accessibility permission (for Cursor Portal & Dock Lock)',
+          lead: 'Granting Accessibility access is separate from the first-launch approval above. It is required only for <strong>Cursor Portal</strong> and <strong>Dock Lock</strong>; all other features (profiles, lid-close sleep, Caffeine, local sleep reports) work without it.',
+          pathLabel: 'Path in System Settings:',
+          pathValue: 'System Settings → Privacy & Security → Accessibility',
+          steps: [
+            'Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.',
+            'Find <strong>MacDeskKit</strong> in the list and switch the toggle <strong>on</strong> (or click <strong>+</strong> and select <code>MacDeskKit.app</code> from <code>Applications</code>).',
+            'Confirm with your macOS password or Touch ID if prompted. Because the app is ad-hoc signed, macOS may ask you to re-enable this toggle after updating.'
+          ]
+        },
         requirements: {
           title: 'System requirements',
           items: [
@@ -217,6 +259,8 @@
         description: 'Лёгкая утилита строки меню macOS для MacBook. Надёжный сон при закрытии крышки с внешним монитором, гибкий Caffeine, плавный Cursor Portal, локальные отчёты сна и экспериментальный Dock Lock — в одном тихом нативном приложении.',
         download: 'Скачать для macOS',
         github: 'Открыть на GitHub',
+        notarizationNotice: '<strong>Перед первым запуском:</strong> приложение не имеет нотариализации Apple, поэтому при первом запуске macOS может показать предупреждение безопасности.',
+        installGuideLink: 'Пошаговая инструкция установки',
         badgeOpenSource: 'Бесплатно и Open Source',
         badgeLicense: 'Лицензия MIT'
       },
@@ -233,7 +277,8 @@
         lead: 'Приложение MacDeskKit для macOS работает событийно в одном процессе и полностью локально — без фонового опроса, сетевых запросов со стороны приложения и логирования ввода.',
         cursorPortal: {
           title: 'Cursor Portal',
-          desc: 'Пропорционально переводит курсор по всей границе между соседними мониторами (0% → 0% … 100% → 100%), даже если экраны различаются по размеру или смещены — включая перетаскивание окон. Включён по умолчанию и отключается в один клик.'
+          desc: 'Пропорционально переводит курсор по всей границе между соседними мониторами (0% → 0% … 100% → 100%), даже если экраны различаются по размеру или смещены — включая перетаскивание окон. Включён по умолчанию и отключается в один клик.',
+          videoCaption: 'Анимированная демонстрация работы Cursor Portal'
         },
         dockLock: {
           title: 'Dock Lock',
@@ -283,15 +328,47 @@
       },
       install: {
         eyebrow: 'Начало работы',
-        title: 'Установка и требования',
-        lead: 'MacDeskKit распространяется бесплатно в виде DMG с локальной (ad-hoc) подписью через GitHub Releases; при желании его можно собрать из исходного кода.',
+        title: 'Установка и первый запуск',
+        lead: 'Скачайте DMG со страницы GitHub Releases и выполните четыре простых шага ниже для первого запуска MacDeskKit.',
         downloadBtn: 'Скачать DMG',
+        releasesPageBtn: 'Официальный GitHub Releases',
+        developerNote: {
+          title: 'От автора',
+          p1: 'MacDeskKit — независимый, бесплатный проект с открытым исходным кодом, который я изначально создал для решения проблем, возникающих у меня при повседневной работе на Mac.',
+          p2: 'Сейчас приложение не имеет нотариализации Apple, поскольку я не участвую в платной программе Apple Developer. Поэтому при первом запуске macOS может показать предупреждение безопасности.',
+          p3: 'Если аудитория проекта вырастет, я рассмотрю возможность нотариализации в будущем.',
+          p4: 'Скачивайте MacDeskKit только с официальной страницы GitHub Releases.'
+        },
         steps: [
-          { title: 'Скачайте DMG', desc: 'Загрузите актуальный образ релиза для Apple Silicon со страницы GitHub Releases.' },
-          { title: 'Перенесите в Applications', desc: 'Откройте скачанный DMG и перетащите MacDeskKit.app в папку «Программы» (Applications).' },
-          { title: 'Первый запуск (без нотариализации)', desc: 'Приложение бесплатное и распространяется без Apple Developer ID и нотариализации. Если Gatekeeper заблокирует первый запуск, откройте «Системные настройки → Конфиденциальность и безопасность → Безопасность» и нажмите «Открыть всё равно». Не отключайте Gatekeeper.' },
-          { title: 'Разрешение Accessibility', desc: 'Для работы Cursor Portal и Dock Lock включите MacDeskKit в «Системные настройки → Конфиденциальность и безопасность → Универсальный доступ». Остальные функции работают без этого разрешения.' }
+          {
+            title: 'Перетащите в Applications и запустите',
+            desc: 'Откройте скачанный DMG, перетащите <strong>MacDeskKit</strong> в папку <strong>Applications</strong> («Программы») и попробуйте запустить приложение.'
+          },
+          {
+            title: 'Нажмите «Готово» (Done) в предупреждении macOS',
+            desc: 'macOS покажет окно <strong>«MacDeskKit» Not Opened</strong>, так как приложение не имеет нотариализации Apple. Нажмите <strong>Done</strong> («Готово»), не перемещая приложение в корзину.'
+          },
+          {
+            title: 'Разрешите запуск в Privacy & Security',
+            desc: 'Откройте <strong>Системные настройки → Конфиденциальность и безопасность</strong> (Privacy &amp; Security), прокрутите до раздела безопасности и нажмите <strong>Open Anyway</strong> («Открыть всё равно») рядом с MacDeskKit, если доверяете источнику.'
+          },
+          {
+            title: 'Подтвердите первый запуск',
+            desc: 'В окне подтверждения <strong>Open “MacDeskKit”?</strong> нажмите <strong>Open Anyway</strong> («Открыть всё равно») и при запросе введите пароль или используйте Touch ID. Это нужно сделать только один раз — иконка появится в строке меню.'
+          }
         ],
+        accessibility: {
+          badge: 'Отдельное разрешение',
+          title: 'Разрешение «Универсальный доступ» (для Cursor Portal и Dock Lock)',
+          lead: 'Предоставление доступа в «Универсальном доступе» (Accessibility) — это отдельное разрешение macOS, не связанное с подтверждением первого запуска выше. Оно требуется только для <strong>Cursor Portal</strong> и <strong>Dock Lock</strong>; все остальные функции (профили, сон при закрытии крышки, Caffeine, локальные отчёты сна) работают без него.',
+          pathLabel: 'Путь в системных настройках:',
+          pathValue: 'Системные настройки → Конфиденциальность и безопасность → Универсальный доступ',
+          steps: [
+            'Откройте <strong>Системные настройки → Конфиденциальность и безопасность → Универсальный доступ</strong> (System Settings → Privacy &amp; Security → Accessibility).',
+            'Найдите <strong>MacDeskKit</strong> в списке и включите переключатель (или нажмите <strong>+</strong> и выберите <code>MacDeskKit.app</code> из папки <code>Applications</code>).',
+            'Подтвердите действие паролем или Touch ID. Поскольку приложение подписано ad-hoc, после обновления macOS может потребовать включить этот переключатель заново.'
+          ]
+        },
         requirements: {
           title: 'Системные требования',
           items: [
@@ -358,6 +435,7 @@
   var state = {
     lang: 'en',
     theme: 'light',
+    lightboxGroup: 'gallery',
     lightboxIndex: -1,
     lastFocused: null,
     release: null
@@ -546,13 +624,25 @@
   }
 
   /* Lightbox Gallery */
-  function renderLightbox(index) {
-    var total = GALLERY_IMAGES.length;
+  function stripHtml(html) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = String(html || '');
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function renderLightbox(index, group) {
+    var activeGroup = group || state.lightboxGroup || 'gallery';
+    state.lightboxGroup = activeGroup;
+
+    var images = activeGroup === 'install' ? INSTALL_IMAGES : GALLERY_IMAGES;
+    var total = images.length;
     var safeIndex = ((index % total) + total) % total;
     state.lightboxIndex = safeIndex;
 
-    var imgMeta = GALLERY_IMAGES[safeIndex];
-    var copy = TRANSLATIONS[state.lang].gallery.items[safeIndex];
+    var imgMeta = images[safeIndex];
+    var copy = activeGroup === 'install'
+      ? TRANSLATIONS[state.lang].install.steps[safeIndex]
+      : TRANSLATIONS[state.lang].gallery.items[safeIndex];
 
     var imgEl = document.getElementById('lightbox-img');
     var titleEl = document.getElementById('lightbox-title');
@@ -564,7 +654,7 @@
       imgEl.alt = copy ? copy.title : '';
     }
     if (titleEl && copy) titleEl.textContent = copy.title;
-    if (descEl && copy) descEl.textContent = copy.desc;
+    if (descEl && copy) descEl.textContent = stripHtml(copy.desc);
     if (counterEl) counterEl.textContent = (safeIndex + 1) + ' / ' + total;
   }
 
@@ -572,9 +662,9 @@
     var modal = document.getElementById('lightbox');
     if (!modal) return;
 
-    function openLightbox(index) {
+    function openLightbox(index, group) {
       state.lastFocused = document.activeElement;
-      renderLightbox(index);
+      renderLightbox(index, group);
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       var closeBtn = modal.querySelector('.lightbox-close');
@@ -594,7 +684,17 @@
       trigger.addEventListener('click', function () {
         var idx = parseInt(trigger.getAttribute('data-gallery-index'), 10);
         if (!isNaN(idx)) {
-          openLightbox(idx);
+          openLightbox(idx, 'gallery');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-lightbox-group]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var group = trigger.getAttribute('data-lightbox-group') || 'gallery';
+        var idx = parseInt(trigger.getAttribute('data-lightbox-index'), 10);
+        if (!isNaN(idx)) {
+          openLightbox(idx, group);
         }
       });
     });
@@ -723,6 +823,95 @@
       });
   }
 
+  /* Cursor Portal Demo Video: viewport autoplay with manual pause & reduced-motion support */
+  function initCursorPortalVideo() {
+    var video = document.getElementById('cursor-portal-video');
+    if (!video) return;
+
+    video.muted = true;
+    video.loop = true;
+
+    var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (typeof window.IntersectionObserver !== 'function') {
+      return;
+    }
+
+    var userPaused = false;
+    var programmaticPause = false;
+    var programmaticPlay = false;
+    var isVisible = false;
+
+    function isReducedMotion() {
+      return Boolean(motionQuery && motionQuery.matches);
+    }
+
+    function pauseProgrammatically() {
+      if (video.paused) return;
+      programmaticPause = true;
+      video.pause();
+    }
+
+    function playProgrammatically() {
+      if (userPaused || isReducedMotion() || !video.paused) return;
+      programmaticPlay = true;
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(function () {
+          programmaticPlay = false;
+        }).catch(function () {
+          programmaticPlay = false;
+        });
+      } else {
+        programmaticPlay = false;
+      }
+    }
+
+    video.addEventListener('pause', function () {
+      if (programmaticPause) {
+        programmaticPause = false;
+        return;
+      }
+      if (!video.ended) {
+        userPaused = true;
+      }
+    });
+
+    video.addEventListener('play', function () {
+      if (!programmaticPlay) {
+        userPaused = false;
+      }
+    });
+
+    if (motionQuery) {
+      var onMotionChange = function () {
+        if (isReducedMotion()) {
+          pauseProgrammatically();
+        } else if (isVisible && !userPaused) {
+          playProgrammatically();
+        }
+      };
+      if (typeof motionQuery.addEventListener === 'function') {
+        motionQuery.addEventListener('change', onMotionChange);
+      } else if (typeof motionQuery.addListener === 'function') {
+        motionQuery.addListener(onMotionChange);
+      }
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target !== video) return;
+        isVisible = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          playProgrammatically();
+        } else {
+          pauseProgrammatically();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    observer.observe(video);
+  }
+
   /* Subtle Scroll Reveal */
   function initReveal() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -753,6 +942,7 @@
     initLanguage();
     initMobileMenu();
     initLightbox();
+    initCursorPortalVideo();
     initReveal();
     fetchLatestRelease();
   });

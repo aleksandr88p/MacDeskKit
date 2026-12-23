@@ -6,6 +6,8 @@ This guide covers all menus, profiles, settings, sleep reports, practical scenar
 
 ## Contents
 
+- [Installation and first launch](#installation-and-first-launch)
+- [Accessibility permission (for Cursor Portal and Dock Lock)](#accessibility-permission-for-cursor-portal-and-dock-lock)
 - [Main menu reference](#main-menu-reference)
 - [Profiles](#profiles)
 - [Caffeine modes and timers](#caffeine-modes-and-timers)
@@ -18,6 +20,62 @@ This guide covers all menus, profiles, settings, sleep reports, practical scenar
 - [Privacy and local storage](#privacy-and-local-storage)
 - [Building from source and tests](#building-from-source-and-tests)
 - [Known limitations](#known-limitations)
+
+## Installation and first launch
+
+MacDeskKit is an independent, free, open-source app distributed via official **[GitHub Releases](https://github.com/aleksandr88p/MacDeskKit/releases/latest)** without Apple notarization. Because of this, macOS displays a standard security warning on first launch. Please download MacDeskKit only from the official GitHub Releases page, and do **not** disable Gatekeeper.
+
+### Step 1 — Drag MacDeskKit into Applications and try to open it
+
+Open the downloaded `MacDeskKit-<version>.dmg`, drag **MacDeskKit** into the **Applications** folder, and try to launch it from **Applications**.
+
+<p align="center">
+  <img src="screenshots/install-step-1-applications.jpg" alt="DMG window with MacDeskKit and Applications icons" width="480" /><br />
+  <sub><em>Drag MacDeskKit into Applications and try to open it.</em></sub>
+</p>
+
+### Step 2 — Click “Done” on the macOS security warning
+
+macOS will display **“MacDeskKit” Not Opened** because Apple cannot verify an app without notarization. Click **Done** (do **not** click *Move to Bin*).
+
+<p align="center">
+  <img src="screenshots/install-step-2-not-opened.jpg" alt="macOS warning dialog MacDeskKit Not Opened with Done button" width="320" /><br />
+  <sub><em>Standard macOS warning for non-notarized apps. Click Done.</em></sub>
+</p>
+
+### Step 3 — Allow MacDeskKit in Privacy & Security
+
+Open **System Settings → Privacy & Security** and scroll down to the **Security** section. If you downloaded MacDeskKit from the official GitHub Releases page and trust the source, click **Open Anyway** next to *"MacDeskKit" was blocked to protect your Mac*.
+
+<p align="center">
+  <img src="screenshots/install-step-3-privacy-security.jpg" alt="System Settings Privacy and Security pane with Open Anyway button for MacDeskKit" width="520" /><br />
+  <sub><em>Allow this specific app in System Settings → Privacy &amp; Security.</em></sub>
+</p>
+
+### Step 4 — Confirm first launch
+
+macOS will show a final confirmation dialog **Open “MacDeskKit”?**. Click **Open Anyway** (authenticate with your password or Touch ID if prompted). You only need to do this once — the monochrome apple-and-gear icon will appear in your menu bar.
+
+<p align="center">
+  <img src="screenshots/install-step-4-open-anyway.jpg" alt="Confirmation dialog Open MacDeskKit with Open Anyway button" width="240" /><br />
+  <sub><em>Confirm first launch by clicking Open Anyway.</em></sub>
+</p>
+
+## Accessibility permission (for Cursor Portal and Dock Lock)
+
+Granting **Accessibility** access is a **separate** macOS permission from the first-launch security approval above.
+
+- **When it is needed:** Required only for **Cursor Portal** and **Dock Lock**.
+- **When it is not needed:** Profiles, lid-close sleep control, Caffeine, Sleep Now, and local sleep reports work without Accessibility permission.
+- **Path in System Settings:** **System Settings → Privacy & Security → Accessibility**
+
+To enable it:
+
+1. Open **System Settings → Privacy & Security → Accessibility**.
+2. Find **MacDeskKit** in the list and switch the toggle **on** (if it is not listed yet, click **+** and select `MacDeskKit.app` from `Applications`).
+3. Confirm with your macOS password or Touch ID if prompted.
+
+> Because MacDeskKit uses ad-hoc signing, macOS ties Accessibility permission to the specific app binary. After updating or moving the app, you may need to toggle Accessibility off and back on (or re-add `MacDeskKit.app`).
 
 ## Main menu reference
 
